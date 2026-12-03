@@ -17,3 +17,6 @@ docs/
 *.csv
 docs
 /examples/figures_old/*
+audit_response/
+Python_Code.zip
+Rplots.pdf

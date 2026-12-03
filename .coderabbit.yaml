@@ -1,0 +1,11 @@
+language: en-US
+tone_instructions: "Be brief and direct. Report correctness problems only. No praise."
+reviews:
+  profile: chill
+  poem: false
+  path_filters:
+    - "!man/**"
+    - "!docs/**"
+    - "!old_codes/**"
+    - "!original_codes/**"
+    - "!examples/**"
