@@ -31,6 +31,7 @@ jobs:
         with:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
+          cran: ${{ matrix.config.rspm || 'https://cloud.r-project.org' }}
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
