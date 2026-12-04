@@ -113,7 +113,8 @@ diurnality <- function(data,
   offset <- lubridate::period_to_seconds(hms_night_start)
   zoo::index(X_night) <- zoo::index(X_night) - offset
   shifted_night_range <- sprintf(
-    "T00:00:00/T%02d:%02d:00", night_length %/% 3600, night_length %% 3600 %/% 60
+    "T00:00:00/T%02d:%02d:%02d", night_length %/% 3600,
+    night_length %% 3600 %/% 60, night_length %% 60
   )
   X_night <- X_night[shifted_night_range]
   night_val <- xts::period.apply(X_night, xts::endpoints(X_night, "days"), function(x) mean(x))
