@@ -14,7 +14,6 @@ test_that("windows run from the first day to the last day", {
 })
 
 test_that("the last day of a window is part of it", {
-  skip_known_issue("7-day windows")
   data <- make_signal(days = 9)
   day7 <- day_of(data) == unique(day_of(data))[7]
   data$activity[day7] <- data$activity[day7] + rnorm(sum(day7), sd = 30)
