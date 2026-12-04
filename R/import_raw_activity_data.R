@@ -169,7 +169,10 @@ import_raw_activity_data <- function(filename,
     zoo::coredata(data_xts_sampled)
   )
 
-  df$datetime <- lubridate::floor_date(df$datetime, paste0(sampling, " mins"))
+  df$datetime <- as.POSIXct(
+    as.numeric(df$datetime) %/% (sampling * 60) * sampling * 60,
+    origin = "1970-01-01", tz = target_tz
+  )
 
   # Skipping days. A day is skipped if it contains 80% less data that is
   # supposed to contains (respecting the sampling value). For example, if the
@@ -186,6 +189,7 @@ import_raw_activity_data <- function(filename,
     ))
   }
   df$date <- lubridate::date(df$datetime)
+  edge_days <- range(df$date)
 
   if (trim_first_day) {
     n_samples_day1 <- df %>%
@@ -215,8 +219,7 @@ import_raw_activity_data <- function(filename,
   }
 
   if (trim_middle_days) {
-    days <- unique(df$date)
-    for (day in days[-c(1, length(days))]) {
+    for (day in setdiff(unique(df$date), edge_days)) {
       n_samples_middle_day <- df %>%
         dplyr::filter(date == day) %>%
         dplyr::tally()
