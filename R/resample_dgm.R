@@ -19,13 +19,20 @@
 #' new_sampling <- 30
 #' new_dgm <- resample_dgm(df, new_sampling)
 resample_dgm <- function(data, new_sampling) {
+  if (is.null(new_sampling)) {
+    stop("The new sampling cannot be NULL")
+  }
+
   xts_data <- xts::xts(
     x = data[, c(2:ncol(data)), drop = FALSE],
     order.by = data[, 1]
   )
 
 
-  original_sampling <- xts::periodicity(xts_data)$frequency
+  original_sampling <- as.numeric(
+    stats::median(diff(zoo::index(xts_data))),
+    units = "mins"
+  )
 
   if ((new_sampling %% original_sampling) != 0) {
     stop("The new sampling should be a multiple of the current sampling in
@@ -34,10 +41,6 @@ resample_dgm <- function(data, new_sampling) {
 
   if (new_sampling < original_sampling) {
     stop("The new sampling should be bigger than the current sampling")
-  }
-
-  if (is.null(new_sampling)) {
-    stop("The new sampling cannot be NULL")
   }
 
   if (new_sampling <= 0) {

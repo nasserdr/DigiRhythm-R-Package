@@ -56,8 +56,8 @@
 #'   skipLines = 7,
 #'   act.cols.names = c("Date", "Time", "Motion Index", "Steps"),
 #'   sep = ",",
-#'   original_tz = "CET",
-#'   target_tz = "CET",
+#'   original_tz = "Europe/Zurich",
+#'   target_tz = "Europe/Zurich",
 #'   date_format = "%d.%m.%Y",
 #'   time_format = "%H:%M:%S",
 #'   sampling = 15,
@@ -81,8 +81,8 @@ import_raw_activity_data <- function(filename,
                                      date_format = "%d.%m.%Y",
                                      time_format = "%H:%M:%S",
                                      sep = ",",
-                                     original_tz = "CET",
-                                     target_tz = "CET",
+                                     original_tz = "Europe/Zurich",
+                                     target_tz = "Europe/Zurich",
                                      sampling = 15,
                                      trim_first_day = TRUE,
                                      trim_middle_days = TRUE,
@@ -169,7 +169,7 @@ import_raw_activity_data <- function(filename,
     zoo::coredata(data_xts_sampled)
   )
 
-  df$datetime <- lubridate::round_date(df$datetime, paste0(sampling, " mins"))
+  df$datetime <- lubridate::floor_date(df$datetime, paste0(sampling, " mins"))
 
   # Skipping days. A day is skipped if it contains 80% less data that is
   # supposed to contains (respecting the sampling value). For example, if the
@@ -215,7 +215,8 @@ import_raw_activity_data <- function(filename,
   }
 
   if (trim_middle_days) {
-    for (day in unique(df$date)) {
+    days <- unique(df$date)
+    for (day in days[-c(1, length(days))]) {
       n_samples_middle_day <- df %>%
         dplyr::filter(date == day) %>%
         dplyr::tally()

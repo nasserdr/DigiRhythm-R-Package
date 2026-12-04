@@ -28,7 +28,6 @@ test_that("incomplete first and last days are removed by default", {
 })
 
 test_that("an incomplete first day is kept when trimming is off", {
-  skip_known_issue("import")
   data <- import_raw_activity_data(write_raw("2024-03-04 14:00:00", 3 * 1440),
     trim_first_day = FALSE
   )
@@ -42,4 +41,10 @@ test_that("times are converted to the target time zone", {
   )
   expect_equal(attr(data$datetime, "tzone"), "Europe/Zurich")
   expect_equal(format(data$datetime[1], "%H"), "01")
+})
+
+test_that("complete days are imported with all their samples from midnight", {
+  data <- import_raw_activity_data(write_raw("2024-03-04 00:00:00", 3 * 1440))
+  expect_equal(as.numeric(table(day_of(data))), rep(96, 3))
+  expect_equal(format(data$datetime[1], "%H:%M"), "00:00")
 })

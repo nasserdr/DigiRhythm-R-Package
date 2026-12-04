@@ -14,12 +14,10 @@ test_that("invalid samplings are rejected", {
 })
 
 test_that("a NULL sampling gives a clear error", {
-  skip_known_issue("resample")
   expect_error(resample_dgm(make_signal(days = 2), NULL), "NULL")
 })
 
 test_that("hourly data can be resampled", {
-  skip_known_issue("resample")
   hourly <- resample_dgm(make_signal(days = 2), 60)
   expect_equal(nrow(resample_dgm(hourly, 120)), nrow(hourly) / 2)
 })
