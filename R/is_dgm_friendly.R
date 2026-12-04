@@ -36,13 +36,17 @@ is_dgm_friendly <- function(data, verbose = FALSE) {
 
 
     # Checking if data contains at least 2 days of data
-    if (length(unique(as.Date(data[, 1]))) >= 2) {
-      message <- paste0(crayon::green("v Number of days good for DFC: "), length(unique(as.Date(data[, 1]))), " days >= 2 days")
-      print_v(message, verbose)
-    } else {
-      message <- paste0(crayon::red("x Number of days NOT good for DFC: "), length(unique(as.Date(data[, 1]))), " days < 2 days (minimum of 2 days is required to compute the DFC, but other functionalities will still work.)")
-      print_v(message, verbose)
-      is_dgm <- FALSE
+    if (is_dgm) {
+      n_days <- length(unique(lubridate::date(data[, 1])))
+      if (n_days >= 2) {
+        message <- paste0(crayon::green("v Number of days good for DFC: "), n_days, " days >= 2 days")
+        print_v(message, verbose)
+      } else {
+        warning(
+          "The data contain ", n_days, " day: a minimum of 2 days is required ",
+          "to compute the DFC, but other functionalities will still work."
+        )
+      }
     }
 
     # Checking if we have more than one column
@@ -65,6 +69,7 @@ is_dgm_friendly <- function(data, verbose = FALSE) {
             "==>", colnames(data)[i]
           ))
           print_v(message, verbose)
+          is_dgm <- FALSE
         }
       }
     }
