@@ -24,7 +24,7 @@ test_that("less than 2 days is accepted with a warning", {
 
 test_that("days are counted in the time zone of the data", {
   skip_known_issue("is_dgm_friendly")
-  expect_warning(is_dgm_friendly(make_signal(days = 1, tz = "CET")), "2 days")
+  expect_warning(is_dgm_friendly(make_signal(days = 1, tz = "Europe/Zurich")), "2 days")
 })
 
 test_that("nothing is printed by default", {

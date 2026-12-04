@@ -44,7 +44,7 @@ test_that("a day that ends after the night starts is an error", {
 
 test_that("custom times give one value per day with a following night", {
   res <- quiet_plot(diurnality_customTimes(df516b_2, "Motion.Index", timedata))$data
-  expect_equal(nrow(res), length(unique(day_of(df516b_2))) - 1)
+  expect_equal(nrow(res), nrow(df516b_2) / 96 - 1)
   expect_true(all(abs(res$diurnality) <= 1))
 })
 

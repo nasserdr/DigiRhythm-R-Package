@@ -37,9 +37,9 @@ test_that("an incomplete first day is kept when trimming is off", {
 
 test_that("times are converted to the target time zone", {
   data <- import_raw_activity_data(write_raw("2024-03-04 00:00:00", 3 * 1440, tz = "UTC"),
-    original_tz = "UTC", target_tz = "CET", trim_first_day = FALSE, trim_last_day = FALSE,
+    original_tz = "UTC", target_tz = "Europe/Zurich", trim_first_day = FALSE, trim_last_day = FALSE,
     trim_middle_days = FALSE
   )
-  expect_equal(attr(data$datetime, "tzone"), "CET")
+  expect_equal(attr(data$datetime, "tzone"), "Europe/Zurich")
   expect_equal(format(data$datetime[1], "%H"), "01")
 })

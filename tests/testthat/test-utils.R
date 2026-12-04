@@ -10,7 +10,7 @@ test_that("the sampling period is detected", {
 
 test_that("the summary counts days in the time zone of the data", {
   skip_known_issue("local dates")
-  data <- make_signal(days = 2, tz = "CET")
+  data <- make_signal(days = 2, tz = "Europe/Zurich")
   out <- capture.output(df_act_info(data))
   expect_match(out, "contains 2 Days", all = FALSE)
   expect_match(out, paste("Starting date is:", min(day_of(data))), all = FALSE)

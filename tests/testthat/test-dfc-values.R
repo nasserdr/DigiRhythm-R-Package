@@ -38,10 +38,10 @@ test_that("the spectrum stops at the cutoff whatever the window length", {
   }
 })
 
-test_that("the same data in CET and in UTC give the same result", {
+test_that("the same data in local time and in UTC give the same result", {
   skip_known_issue("local dates")
   expect_equal(
-    run_dfc(make_signal(days = 10, tz = "CET"))$data,
+    run_dfc(make_signal(days = 10, tz = "Europe/Zurich"))$data,
     run_dfc(make_signal(days = 10))$data
   )
 })
