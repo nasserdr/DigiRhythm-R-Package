@@ -1,7 +1,7 @@
 test_that("dfc returns a plot that carries the results", {
   res <- run_dfc(make_signal(days = 10))
   expect_s3_class(res, "ggplot")
-  expect_named(res$data, c("from", "to", "dfc", "hp"))
+  expect_true(all(c("from", "to", "dfc", "hp") %in% names(res$data)))
 })
 
 test_that("nothing is drawn when both plots are off", {

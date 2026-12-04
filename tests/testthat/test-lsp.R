@@ -42,7 +42,7 @@ test_that("a cutoff above the sampling limit gives a warning", {
 })
 
 test_that("data that are not digiRhythm friendly are rejected", {
-  expect_error(run_lsp(data.frame(a = 1:10, b = 1:10)), "not digiRhythm friendly")
+  expect_error(run_lsp(make_signal(days = 7)[, 1, drop = FALSE]), "not digiRhythm friendly")
 })
 
 test_that("power does not depend on the calendar date", {

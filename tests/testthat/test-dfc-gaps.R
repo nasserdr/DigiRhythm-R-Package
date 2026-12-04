@@ -5,13 +5,13 @@ test_that("complete windows report their samples and coverage", {
   expect_equal(res$coverage, rep(1, nrow(res)))
 })
 
-test_that("only windows with the missing day inside are left out", {
+test_that("only windows that contain the missing day are left out", {
   skip_known_issue("gaps")
   data <- make_signal(days = 15)
   missing <- unique(day_of(data))[8]
   complete <- run_dfc(data)$data
   gap <- run_dfc(drop_days(data, 8))$data
-  inside <- gap$from < missing & gap$to > missing
+  inside <- gap$from <= missing & gap$to >= missing
   expect_true(all(is.na(gap$dfc[inside])))
   expect_equal(gap[!inside, c("dfc", "hp")], complete[!inside, c("dfc", "hp")])
 })

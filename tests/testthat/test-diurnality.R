@@ -13,11 +13,13 @@ by_hour <- function(active) {
 
 test_that("activity only during the day gives 1", {
   res <- quiet_plot(diurnality(by_hour(function(h) h >= 7 & h < 16), "activity"))$data
+  expect_gt(nrow(res), 0)
   expect_equal(res$diurnality, rep(1, nrow(res)))
 })
 
 test_that("activity only at night gives -1", {
   res <- quiet_plot(diurnality(by_hour(function(h) h >= 19 | h < 4), "activity"))$data
+  expect_gt(nrow(res), 0)
   expect_equal(res$diurnality, rep(-1, nrow(res)))
 })
 
@@ -27,12 +29,13 @@ test_that("constant activity gives 0 on every day", {
   expect_equal(res$diurnality, rep(0, nrow(res)))
 })
 
-test_that("minutes in the day and night times are used", {
+test_that("the last half hour of the night counts as night", {
   skip_known_issue("diurnality")
-  res <- quiet_plot(diurnality(constant_data(), "activity",
-    night_time = c("18:30:00", "05:30:00")
-  ))$data
-  expect_equal(res$diurnality, rep(0, nrow(res)))
+  data <- by_hour(function(h) h >= 7 & h < 16)
+  data$activity[format(data$datetime, "%H:%M") %in% c("05:15", "05:30")] <- 10
+  res <- quiet_plot(diurnality(data, "activity", night_time = c("18:30:00", "05:30:00")))$data
+  expect_gt(nrow(res), 0)
+  expect_true(all(res$diurnality < 1))
 })
 
 test_that("a day that ends after the night starts is an error", {
