@@ -35,7 +35,7 @@ test_that("times are shown in the time zone of the data", {
 })
 
 test_that("the wrap plot is saved when save is given", {
-  skip_if_not(capabilities("tiff") || requireNamespace("ragg", quietly = TRUE))
+  skip_if_not(capabilities("tiff"))
   files <- in_tempdir({
     do.call(daily_activity_wrap_plot, c(plot_args, 15, 2, save = "wrap"))
     list.files()
