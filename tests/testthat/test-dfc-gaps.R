@@ -80,3 +80,20 @@ test_that("a sampling period that does not divide a day is accepted", {
   expect_false(anyNA(res$dfc))
   expect_true(is.na(run_dfc(data[-700, ], sampling = 7)$data$dfc))
 })
+
+test_that("a first day without activity values is dropped with a message", {
+  data <- make_signal(days = 10)
+  data$activity[day_of(data) == min(day_of(data))] <- NA
+  expect_message(
+    res <- dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
+    "incomplete"
+  )
+  expect_equal(res$data$from[1], unique(day_of(data))[2])
+})
+
+test_that("a window left with a single day is not computed", {
+  data <- make_signal(days = 5)
+  data$activity[day_of(data) == unique(day_of(data))[3]] <- NA
+  res <- run_dfc(data, rolling_window = 2, allow_missing_days = TRUE)$data
+  expect_equal(is.na(res$dfc), c(FALSE, TRUE, TRUE, FALSE))
+})

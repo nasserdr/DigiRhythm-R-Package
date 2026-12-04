@@ -99,7 +99,6 @@ dfc <- function(
   }
 
   data <- data[order(data[, 1], na.last = NA), ]
-  data <- data[!is.na(data[, activity]), ]
   index_col_date <- length(data) + 1
   data[, index_col_date] <- lubridate::date(data[,1])
 
@@ -109,9 +108,10 @@ dfc <- function(
 
   midnight <- as.POSIXct(format(c(days, days[length(days)] + 1)),
                          tz = lubridate::tz(data[, 1]))
-  day_expected <- diff(ceiling(
-    as.numeric(difftime(midnight, data[1, 1], units = "mins")) / sampling
-  ))
+  day_expected <- diff(ceiling(round(
+    as.numeric(difftime(midnight, data[1, 1], units = "mins")) / sampling, 6
+  )))
+  data <- data[!is.na(data[, activity]), ]
   day_samples <- as.numeric(table(factor(format(data[, index_col_date]),
                                          levels = format(days))))
   edge <- unique(c(1, length(days)))
@@ -178,7 +178,7 @@ dfc <- function(
     samples <- sum(day_samples[w])
     coverage <- samples / sum(day_expected[w])
     missing <- days[w][day_samples[w] == 0]
-    if (samples == 0 ||
+    if (sum(day_samples[w] > 0) < 2 ||
       samples / sum(day_expected[w][day_samples[w] > 0]) < min_coverage ||
       (length(missing) > 0 && !allow_missing_days)) {
       dfc[i, ] <- c(
