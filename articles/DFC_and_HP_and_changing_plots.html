@@ -115,10 +115,6 @@ function and its output, then we go to the dfc function.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">672</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="va">activity</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">my_lsp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram</a></span><span class="op">(</span><span class="va">df</span>, alpha <span class="op">=</span> <span class="fl">0.01</span>, plot <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>8 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span>
 <span><span class="co">#&gt; Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use the `linewidth` argument instead.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">digiRhythm</span> package.</span></span>
@@ -161,223 +157,9 @@ graph. Both variables are percentages.</p>
 <span><span class="co">#&gt; 4 2020-08-24 22:45:00           29    18</span></span>
 <span><span class="co">#&gt; 5 2020-08-24 23:00:00           83    26</span></span>
 <span><span class="co">#&gt; 6 2020-08-24 23:15:00           50    23</span></span>
-<span><span class="co">#&gt; [1] 43</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>4 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre></div>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; <span style="color: #00BB00;">v Correct time format: </span>First column has a POSIXct Format </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Number of days good for DFC: </span>5 days &gt;= 2 days </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">v Correct numeric format - Column 2 ==&gt; Steps</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">The data is digiRhythm friendly</span></span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-43.png" class="r-plt" alt="" width="672"></p>
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<span><span class="co">#&gt; [1] 43</span></span></code></pre></div>
+<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-43.png" class="r-plt" alt="" width="672"></p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Setting plot to TRUE will visualize all the LSP plots (like the one above)</span></span>
 <span><span class="co"># during each sliding window. Rather used for deeper investigation and</span></span>
 <span><span class="co"># debugging.</span></span>
@@ -385,7 +167,7 @@ graph. Both variables are percentages.</p>
 <p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-44.png" class="r-plt" alt="" width="672">
 # Accessing output data and changing the plots using DigiRhythm</p>
 <p>The DFC function returns a object of type ggplot:</p>
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "ggplot2::ggplot" "ggplot"          "ggplot2::gg"     "S7_object"      </span></span>
 <span><span class="co">#&gt; [5] "gg"</span></span></code></pre></div>
@@ -394,15 +176,15 @@ Access the data of DFC or HP directly from the returned object. - Add
 aesthetics layer to the plot as needed.</p>
 <p>To access the data, user has to use the <em>data</em> component of
 the DFC object. We illustrate this in the below code:</p>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         from         to       dfc        hp</span></span>
-<span><span class="co">#&gt; 1 2020-08-24 2020-08-28 0.4133693 0.4133693</span></span>
-<span><span class="co">#&gt; 2 2020-08-25 2020-08-29 0.4285961 0.4285961</span></span>
-<span><span class="co">#&gt; 3 2020-08-26 2020-08-30 0.3321607 0.3321607</span></span>
-<span><span class="co">#&gt; 4 2020-08-27 2020-08-31 0.2479205 0.2479205</span></span>
-<span><span class="co">#&gt; 5 2020-08-28 2020-09-01 0.2471319 0.2471319</span></span>
-<span><span class="co">#&gt; 6 2020-08-29 2020-09-02 0.2584179 0.2584179</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2020-08-24 2020-08-28 0.4140985 0.4140985</span></span>
+<span><span class="co">#&gt; 2 2020-08-25 2020-08-29 0.4287180 0.4287180</span></span>
+<span><span class="co">#&gt; 3 2020-08-26 2020-08-30 0.3323182 0.3323182</span></span>
+<span><span class="co">#&gt; 4 2020-08-27 2020-08-31 0.2479552 0.2479552</span></span>
+<span><span class="co">#&gt; 5 2020-08-28 2020-09-01 0.2471559 0.2471559</span></span>
+<span><span class="co">#&gt; 6 2020-08-29 2020-09-02 0.2584237 0.2584237</span></span></code></pre></div>
 <p>As shown, we can access a dataframe where the first comlumn is the
 date and the second two columns are the DFC and HP respectively. This
 will allow the users to be able to use the returned data in further
@@ -410,14 +192,14 @@ studies such as modelling.</p>
 <p>Users can also change the aesthetics of the plot directly if they
 wish. This is possible by adding a ggplot layer to the returned DFC
 object. For instance, this is the original plot returned by the DFC:</p>
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">)</span></span></code></pre></div>
 <p><img src="DFC_and_HP_and_changing_plots_files/figure-html/og_plot-1.png" class="r-plt" alt="" width="672">
 As an illustrative example, in the below code we add a new aesthetic
 layer to the ggplot object. This layer does nothing but increasing the
 width of the x-axis. Users can add any other aesthetic layer as they
 wish; the immagination is the only limit.</p>
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="va">new_plot</span> <span class="op">&lt;-</span> <span class="va">my_dfc</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>

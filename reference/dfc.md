@@ -123,59 +123,31 @@ my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
 #> 6 1970-01-01 01:15:00  5.730305
 #> [1] 7
 #> Processing dates  1970-01-01  until  1970-01-07 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
 #>         from         to dfc                hp
 #> 1 1970-01-01 1970-01-07   1 0.926751063253253
 #> Processing dates  1970-01-02  until  1970-01-08 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
 #>         from         to dfc                hp
-#> 2 1970-01-02 1970-01-08   1 0.930778742658236
+#> 2 1970-01-02 1970-01-08   1 0.930764973646032
 #> Processing dates  1970-01-03  until  1970-01-09 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
 #>         from         to dfc                hp
-#> 3 1970-01-03 1970-01-09   1 0.926485524819562
+#> 3 1970-01-03 1970-01-09   1 0.926479616779384
 #> Processing dates  1970-01-04  until  1970-01-10 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
 #>         from         to dfc                hp
 #> 4 1970-01-04 1970-01-10   1 0.924585352413831
 #> Processing dates  1970-01-05  until  1970-01-11 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
-#>         from         to dfc                hp
-#> 5 1970-01-05 1970-01-11   1 0.916675184571833
+#>         from         to dfc              hp
+#> 5 1970-01-05 1970-01-11   1 0.9166774915657
 #> Processing dates  1970-01-06  until  1970-01-12 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
 #>         from         to dfc                hp
-#> 6 1970-01-06 1970-01-12   1 0.920137037581897
+#> 6 1970-01-06 1970-01-12   1 0.920140008796658
 #> Processing dates  1970-01-07  until  1970-01-13 
-#> v Correct time format: First column has a POSIXct Format 
-#> v Number of days good for DFC: 7 days >= 2 days 
-#> v Correct numeric format - Column 2 ==> activity 
-#> The data is digiRhythm friendly 
 
 #>         from         to dfc                hp
-#> 7 1970-01-07 1970-01-13   1 0.914420347701569
+#> 7 1970-01-07 1970-01-13   1 0.914420347701568
 ```
