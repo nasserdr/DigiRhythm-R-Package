@@ -36,7 +36,7 @@ actogram <- function(
     activity_alias,
     start,
     end,
-    save = "actogram") {
+    save = NULL) {
   start <- lubridate::date(start)
   end <- lubridate::date(end)
 
@@ -46,10 +46,7 @@ actogram <- function(
   data_to_plot <- df %>%
     filter(lubridate::date(datetime) >= start) %>%
     filter(lubridate::date(datetime) <= end)
-  data_to_plot$time <- format(data_to_plot$datetime,
-    format = "%H:%M",
-    tz = "CET"
-  )
+  data_to_plot$time <- format(data_to_plot$datetime, format = "%H:%M")
   data_to_plot <- data_to_plot %>% select(-datetime)
 
   data_to_plot$date_numeric <- xtfrm(as.Date(data_to_plot$date,

@@ -30,7 +30,7 @@
 #' start <- "2020-05-01" # year-month-day
 #' end <- "2020-05-07" # year-month-day
 #' ncols <- 3
-#' sampling_rate <- 30
+#' sampling_rate <- 15
 #' my_dwp <- daily_activity_wrap_plot(
 #'   df, activity, activity_alias, start, end, sampling_rate,
 #'   ncols
@@ -43,7 +43,7 @@ daily_activity_wrap_plot <- function(
     end,
     sampling_rate,
     ncols,
-    save = "daily_wrap_plot") {
+    save = NULL) {
   start <- lubridate::date(start)
   end <- lubridate::date(end)
 
@@ -52,10 +52,7 @@ daily_activity_wrap_plot <- function(
     filter(date >= start) %>%
     filter(date <= end)
 
-  data_to_plot$time <- format(data_to_plot$datetime,
-    format = "%H:%M",
-    tz = "CET"
-  )
+  data_to_plot$time <- format(data_to_plot$datetime, format = "%H:%M")
 
 
 
@@ -65,8 +62,8 @@ daily_activity_wrap_plot <- function(
   # batch1 <- data_to_plot %>% filter(data_to_plot$date <= days[l])
   # batch2 <- data_to_plot %>% filter(data_to_plot$date > days[l])
 
-  time2 <- rep(1:(24 * 60 / sampling_rate), length(unique(data_to_plot$date)))
-  data_to_plot$time2 <- time2[1:dim(data_to_plot)[1]]
+  data_to_plot$time2 <- (lubridate::hour(data_to_plot$datetime) * 60 +
+    lubridate::minute(data_to_plot$datetime)) / sampling_rate + 1
 
   avg_plot <- ggplot(data_to_plot, aes(
     x = time2,
@@ -103,6 +100,19 @@ daily_activity_wrap_plot <- function(
       labels = c("03:00", "09:00", "15:00", "21:00")
     )
 
+
+  if (!is.null(save)) {
+    cat("Saving image in :", save, "\n")
+    ggsave(
+      paste0(save, ".tiff"),
+      avg_plot,
+      device = "tiff",
+      width = 15,
+      height = 6,
+      units = "cm",
+      dpi = 600
+    )
+  }
 
   print(avg_plot)
   return(avg_plot)
