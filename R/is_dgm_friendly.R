@@ -37,15 +37,18 @@ is_dgm_friendly <- function(data, verbose = FALSE) {
 
     # Checking if data contains at least 2 days of data
     if (is_dgm) {
-      n_days <- length(unique(lubridate::date(data[, 1])))
+      n_days <- sum(!is.na(unique(lubridate::date(data[, 1]))))
       if (n_days >= 2) {
         message <- paste0(crayon::green("v Number of days good for DFC: "), n_days, " days >= 2 days")
         print_v(message, verbose)
-      } else {
+      } else if (n_days == 1) {
         warning(
           "The data contain ", n_days, " day: a minimum of 2 days is required ",
           "to compute the DFC, but other functionalities will still work."
         )
+      } else {
+        print_v(crayon::red("x The dataset contains no day of data"), verbose)
+        is_dgm <- FALSE
       }
     }
 

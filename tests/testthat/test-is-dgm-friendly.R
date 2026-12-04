@@ -5,6 +5,7 @@ test_that("a datetime column with numeric activity is accepted", {
 test_that("invalid structures are rejected", {
   expect_false(is_dgm_friendly(NULL))
   expect_false(is_dgm_friendly(make_signal(days = 3)[, 1, drop = FALSE]))
+  expect_false(is_dgm_friendly(make_signal(days = 3)[0, ]))
 })
 
 test_that("a first column that is not a datetime is rejected", {
