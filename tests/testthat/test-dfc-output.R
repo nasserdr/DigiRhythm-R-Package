@@ -5,9 +5,9 @@ test_that("dfc returns a plot that carries the results", {
 })
 
 test_that("nothing is drawn when both plots are off", {
-  grDevices::graphics.off()
+  before <- grDevices::dev.list()
   run_dfc(make_signal(days = 10))
-  expect_null(grDevices::dev.list())
+  expect_identical(grDevices::dev.list(), before)
 })
 
 test_that("nothing is printed when verbose is off", {
