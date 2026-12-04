@@ -46,13 +46,24 @@ test_that("data that are not digiRhythm friendly are rejected", {
 })
 
 test_that("power does not depend on the calendar date", {
-  skip_known_issue("periodogram")
   early <- make_signal(days = 7, start = "2000-01-03")
   late <- make_signal(days = 7, start = "2024-03-04")
   expect_equal(run_lsp(early)$lsp_data$power, run_lsp(late)$lsp_data$power)
+  expect_equal(
+    run_lsp(early, harm_cutoff = 48)$lsp_data$power,
+    run_lsp(late, harm_cutoff = 48)$lsp_data$power
+  )
+})
+
+test_that("a small sine component at the Nyquist frequency is kept", {
+  data <- make_signal(days = 7)
+  data$activity <- 0
+  data$activity[300] <- 1
+  data$datetime[300] <- data$datetime[300] + 0.01
+  power <- run_lsp(data, harm_cutoff = 48)$lsp_data
+  expect_gt(power$power[which.min(abs(power$period_hours - 0.5))], 0.99)
 })
 
 test_that("the periodogram prints nothing", {
-  skip_known_issue("periodogram")
   expect_output(lomb_scargle_periodogram(make_signal(days = 7), plot = FALSE), NA)
 })
