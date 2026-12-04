@@ -23,7 +23,13 @@ test_that("fewer days than the rolling window is an error", {
 })
 
 test_that("row order of the input does not matter", {
-  skip_known_issue("input order")
   data <- make_signal(days = 10)
   expect_equal(run_dfc(data[nrow(data):1, ])$data, run_dfc(data)$data)
+})
+
+test_that("a row without a timestamp is ignored", {
+  data <- make_signal(days = 10)
+  broken <- data
+  broken$datetime[500] <- NA
+  expect_equal(run_dfc(broken)$data, run_dfc(data[-500, ])$data)
 })
