@@ -127,7 +127,7 @@ dfc <- function(
     pvalue = numeric()
   ) # The data frame for SPEC
 
-  n_days_scanned <- length(days) - rolling_window - 1
+  n_days_scanned <- length(days) - rolling_window + 1
   print(n_days_scanned)
   for (i in 1:n_days_scanned) {
     index_start_day <- i

@@ -1,11 +1,9 @@
 test_that("there is one window per possible start day", {
-  skip_known_issue("window count")
   expect_equal(nrow(run_dfc(make_signal(days = 15))$data), 15 - 7 + 1)
   expect_equal(nrow(run_dfc(make_signal(days = 10), rolling_window = 3)$data), 10 - 3 + 1)
 })
 
 test_that("windows run from the first day to the last day", {
-  skip_known_issue("window count")
   data <- make_signal(days = 15)
   res <- run_dfc(data)$data
   expect_equal(res$from[1], min(day_of(data)))
