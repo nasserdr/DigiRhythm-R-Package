@@ -94,15 +94,7 @@ my_dfc <- dfc(data, # The dataset
   harm_cutoff = 12, # up till the harmonic 24/12 which is two hours
   plot = FALSE, verbose = FALSE
 )
-#>              datetime Motion.Index Steps
-#> 1 2020-08-24 22:00:00           20     8
-#> 2 2020-08-24 22:15:00           52    46
-#> 3 2020-08-24 22:30:00           61    39
-#> 4 2020-08-24 22:45:00           29    18
-#> 5 2020-08-24 23:00:00           83    26
-#> 6 2020-08-24 23:15:00           50    23
 #> Dropped incomplete day: 2020-08-24, 2020-10-11
-#> [1] 43
 ```
 
 ![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-43.png)
@@ -137,13 +129,13 @@ object. We illustrate this in the below code:
 ``` r
 
 head(my_dfc$data)
-#>         from         to       dfc        hp samples coverage
-#> 1 2020-08-25 2020-08-29 0.3616304 0.3616304     480        1
-#> 2 2020-08-26 2020-08-30 0.2790040 0.2790040     480        1
-#> 3 2020-08-27 2020-08-31 0.2716774 0.2716774     480        1
-#> 4 2020-08-28 2020-09-01 0.2313843 0.2313843     480        1
-#> 5 2020-08-29 2020-09-02 0.2678976 0.2678976     480        1
-#> 6 2020-08-30 2020-09-03 0.3059275 0.3059275     480        1
+#>         from         to       dfc        hp samples coverage calculable
+#> 1 2020-08-25 2020-08-29 0.3616304 0.3616304     480        1       TRUE
+#> 2 2020-08-26 2020-08-30 0.2790040 0.2790040     480        1       TRUE
+#> 3 2020-08-27 2020-08-31 0.2716774 0.2716774     480        1       TRUE
+#> 4 2020-08-28 2020-09-01 0.2313843 0.2313843     480        1       TRUE
+#> 5 2020-08-29 2020-09-02 0.2678976 0.2678976     480        1       TRUE
+#> 6 2020-08-30 2020-09-03 0.3059275 0.3059275     480        1       TRUE
 ```
 
 As shown, we can access a dataframe where the first comlumn is the date

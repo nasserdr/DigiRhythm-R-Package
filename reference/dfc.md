@@ -139,34 +139,34 @@ my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
 #> [1] 8
 #> Processing dates  1970-01-01  until  1970-01-07 
 
-#>         from         to dfc                hp samples coverage
-#> 1 1970-01-01 1970-01-07   1 0.936195986445716     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 1 1970-01-01 1970-01-07   1 0.936195986445716     672        1       TRUE
 #> Processing dates  1970-01-02  until  1970-01-08 
 
-#>         from         to dfc                hp samples coverage
-#> 2 1970-01-02 1970-01-08   1 0.933510048031833     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 2 1970-01-02 1970-01-08   1 0.933510048031833     672        1       TRUE
 #> Processing dates  1970-01-03  until  1970-01-09 
 
-#>         from         to dfc                hp samples coverage
-#> 3 1970-01-03 1970-01-09   1 0.934898426032701     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 3 1970-01-03 1970-01-09   1 0.934898426032701     672        1       TRUE
 #> Processing dates  1970-01-04  until  1970-01-10 
 
-#>         from         to dfc               hp samples coverage
-#> 4 1970-01-04 1970-01-10   1 0.93057068820358     672        1
+#>         from         to dfc               hp samples coverage calculable
+#> 4 1970-01-04 1970-01-10   1 0.93057068820358     672        1       TRUE
 #> Processing dates  1970-01-05  until  1970-01-11 
 
-#>         from         to dfc                hp samples coverage
-#> 5 1970-01-05 1970-01-11   1 0.932538212131868     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 5 1970-01-05 1970-01-11   1 0.932538212131868     672        1       TRUE
 #> Processing dates  1970-01-06  until  1970-01-12 
 
-#>         from         to dfc                hp samples coverage
-#> 6 1970-01-06 1970-01-12   1 0.927490035557486     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 6 1970-01-06 1970-01-12   1 0.927490035557486     672        1       TRUE
 #> Processing dates  1970-01-07  until  1970-01-13 
 
-#>         from         to dfc                hp samples coverage
-#> 7 1970-01-07 1970-01-13   1 0.928489326233319     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 7 1970-01-07 1970-01-13   1 0.928489326233319     672        1       TRUE
 #> Processing dates  1970-01-08  until  1970-01-14 
 
-#>         from         to dfc                hp samples coverage
-#> 8 1970-01-08 1970-01-14   1 0.923403254011371     672        1
+#>         from         to dfc                hp samples coverage calculable
+#> 8 1970-01-08 1970-01-14   1 0.923403254011371     672        1       TRUE
 ```
