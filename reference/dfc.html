@@ -93,7 +93,9 @@ as follows:</p>
 <span>  plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  plot_harmonic_part <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  plot_lsp <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  plot_lsp <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  min_coverage <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  allow_missing_days <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -143,6 +145,18 @@ An integer equal to 1, 2, 3, ... Default is 12.</p></dd>
 
 <dt id="arg-plot-lsp">plot_lsp<a class="anchor" aria-label="anchor" href="#arg-plot-lsp"></a></dt>
 <dd><p>if TRUE, the LSP of each sliding week will be plotted</p></dd>
+
+
+<dt id="arg-min-coverage">min_coverage<a class="anchor" aria-label="anchor" href="#arg-min-coverage"></a></dt>
+<dd><p>The share of the expected samples that the days of a
+window must contain for the window to be computed. Default is 1: a window
+with any missing sample gets NA. The same threshold decides whether the
+first and the last day of the data are kept.</p></dd>
+
+
+<dt id="arg-allow-missing-days">allow_missing_days<a class="anchor" aria-label="anchor" href="#arg-allow-missing-days"></a></dt>
+<dd><p>if TRUE, a window that lacks a whole day is
+computed from its other days, with a warning. Default is FALSE: it gets NA.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -194,44 +208,41 @@ HP &lt;- SSH / SUMALL</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 1970-01-01 00:45:00  2.112359</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 1970-01-01 01:00:00  4.037201</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 1970-01-01 01:15:00  5.730305</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 9</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Dropped incomplete day: 1970-01-15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-01  until  1970-01-07 </span>
 <span class="r-plt img"><img src="dfc-1.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1970-01-01 1970-01-07   1 0.936195986445716</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1970-01-01 1970-01-07   1 0.936195986445716     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-02  until  1970-01-08 </span>
 <span class="r-plt img"><img src="dfc-2.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1970-01-02 1970-01-08   1 0.933510048031833</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1970-01-02 1970-01-08   1 0.933510048031833     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-03  until  1970-01-09 </span>
 <span class="r-plt img"><img src="dfc-3.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 1970-01-03 1970-01-09   1 0.934898426032701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 1970-01-03 1970-01-09   1 0.934898426032701     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-04  until  1970-01-10 </span>
 <span class="r-plt img"><img src="dfc-4.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc               hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1970-01-04 1970-01-10   1 0.93057068820358</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc               hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1970-01-04 1970-01-10   1 0.93057068820358     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-05  until  1970-01-11 </span>
 <span class="r-plt img"><img src="dfc-5.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1970-01-05 1970-01-11   1 0.932538212131868</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1970-01-05 1970-01-11   1 0.932538212131868     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-06  until  1970-01-12 </span>
 <span class="r-plt img"><img src="dfc-6.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 1970-01-06 1970-01-12   1 0.927490035557486</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 1970-01-06 1970-01-12   1 0.927490035557486     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-07  until  1970-01-13 </span>
 <span class="r-plt img"><img src="dfc-7.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7 1970-01-07 1970-01-13   1 0.928489326233319</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7 1970-01-07 1970-01-13   1 0.928489326233319     672        1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-08  until  1970-01-14 </span>
 <span class="r-plt img"><img src="dfc-8.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8 1970-01-08 1970-01-14   1 0.923403254011371</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Processing dates  1970-01-09  until  1970-01-15 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc                hp samples coverage</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8 1970-01-08 1970-01-14   1 0.923403254011371     672        1</span>
 <span class="r-plt img"><img src="dfc-9.png" alt="" width="700" height="433"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         from         to dfc              hp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9 1970-01-09 1970-01-15   1 0.9174829589895</span>
-<span class="r-plt img"><img src="dfc-10.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

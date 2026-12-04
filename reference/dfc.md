@@ -28,7 +28,9 @@ dfc(
   plot = TRUE,
   plot_harmonic_part = TRUE,
   verbose = TRUE,
-  plot_lsp = TRUE
+  plot_lsp = TRUE,
+  min_coverage = 1,
+  allow_missing_days = FALSE
 )
 ```
 
@@ -77,6 +79,18 @@ dfc(
 
   if TRUE, the LSP of each sliding week will be plotted
 
+- min_coverage:
+
+  The share of the expected samples that the days of a window must
+  contain for the window to be computed. Default is 1: a window with any
+  missing sample gets NA. The same threshold decides whether the first
+  and the last day of the data are kept.
+
+- allow_missing_days:
+
+  if TRUE, a window that lacks a whole day is computed from its other
+  days, with a warning. Default is FALSE: it gets NA.
+
 ## Value
 
 A list containing 2 dataframe. DFC dataframe that contain the results of
@@ -121,41 +135,38 @@ my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
 #> 4 1970-01-01 00:45:00  2.112359
 #> 5 1970-01-01 01:00:00  4.037201
 #> 6 1970-01-01 01:15:00  5.730305
-#> [1] 9
+#> Dropped incomplete day: 1970-01-15
+#> [1] 8
 #> Processing dates  1970-01-01  until  1970-01-07 
 
-#>         from         to dfc                hp
-#> 1 1970-01-01 1970-01-07   1 0.936195986445716
+#>         from         to dfc                hp samples coverage
+#> 1 1970-01-01 1970-01-07   1 0.936195986445716     672        1
 #> Processing dates  1970-01-02  until  1970-01-08 
 
-#>         from         to dfc                hp
-#> 2 1970-01-02 1970-01-08   1 0.933510048031833
+#>         from         to dfc                hp samples coverage
+#> 2 1970-01-02 1970-01-08   1 0.933510048031833     672        1
 #> Processing dates  1970-01-03  until  1970-01-09 
 
-#>         from         to dfc                hp
-#> 3 1970-01-03 1970-01-09   1 0.934898426032701
+#>         from         to dfc                hp samples coverage
+#> 3 1970-01-03 1970-01-09   1 0.934898426032701     672        1
 #> Processing dates  1970-01-04  until  1970-01-10 
 
-#>         from         to dfc               hp
-#> 4 1970-01-04 1970-01-10   1 0.93057068820358
+#>         from         to dfc               hp samples coverage
+#> 4 1970-01-04 1970-01-10   1 0.93057068820358     672        1
 #> Processing dates  1970-01-05  until  1970-01-11 
 
-#>         from         to dfc                hp
-#> 5 1970-01-05 1970-01-11   1 0.932538212131868
+#>         from         to dfc                hp samples coverage
+#> 5 1970-01-05 1970-01-11   1 0.932538212131868     672        1
 #> Processing dates  1970-01-06  until  1970-01-12 
 
-#>         from         to dfc                hp
-#> 6 1970-01-06 1970-01-12   1 0.927490035557486
+#>         from         to dfc                hp samples coverage
+#> 6 1970-01-06 1970-01-12   1 0.927490035557486     672        1
 #> Processing dates  1970-01-07  until  1970-01-13 
 
-#>         from         to dfc                hp
-#> 7 1970-01-07 1970-01-13   1 0.928489326233319
+#>         from         to dfc                hp samples coverage
+#> 7 1970-01-07 1970-01-13   1 0.928489326233319     672        1
 #> Processing dates  1970-01-08  until  1970-01-14 
 
-#>         from         to dfc                hp
-#> 8 1970-01-08 1970-01-14   1 0.923403254011371
-#> Processing dates  1970-01-09  until  1970-01-15 
-
-#>         from         to dfc              hp
-#> 9 1970-01-09 1970-01-15   1 0.9174829589895
+#>         from         to dfc                hp samples coverage
+#> 8 1970-01-08 1970-01-14   1 0.923403254011371     672        1
 ```
