@@ -92,7 +92,7 @@ dfc <- function(
 
   data <- as.data.frame(data, row.names = NULL)
 
-  print(utils::head(data))
+  if (verbose) print(utils::head(data))
   if (!is_dgm_friendly(data)) {
     stop("The data is not digiRhythm friendly. type ?is_dgm_friendly in your
          console for more information")
@@ -148,7 +148,8 @@ dfc <- function(
     dfc = numeric(),
     hp = numeric(),
     samples = numeric(),
-    coverage = numeric()
+    coverage = numeric(),
+    calculable = logical()
   ) # The data frame for DFC
 
   spec <- data.frame(
@@ -162,7 +163,7 @@ dfc <- function(
   used_missing <- days[0]
   skipped <- 0
   n_days_scanned <- length(days) - rolling_window + 1
-  print(n_days_scanned)
+  if (verbose) print(n_days_scanned)
   for (i in 1:n_days_scanned) {
     index_start_day <- i
     index_end_day <- i + rolling_window - 1
@@ -185,7 +186,7 @@ dfc <- function(
       (length(missing) > 0 && !allow_missing_days)) {
       dfc[i, ] <- c(
         format(days[index_start_day]), format(days[index_end_day]),
-        NA, NA, samples, coverage
+        NA, NA, samples, coverage, NA
       )
       skipped <- skipped + 1
       next
@@ -237,21 +238,21 @@ dfc <- function(
     )]) # sum of all significant
 
     HP <- ssh / sumall
-    DFC <- ssh / sumsig
+    DFC <- if (sumsig > 0) ssh / sumsig else NA
 
     spec <- rbind(spec, data.frame(
-      rep(paste0(
+      fromtodate = rep(paste0(
         format(days[index_start_day]), "_to_",
         format(days[index_end_day])
       ), len),
-      1:len,
-      (1:len) / 7,
-      lsp_data$power,
-      lsp_data$p_values
+      sample = 1:len,
+      freq = lsp_data$frequency_hz * 86400,
+      power = lsp_data$power,
+      pvalue = lsp_data$p_values
     ))
     dfc[i, ] <- c(
       format(days[index_start_day]), format(days[index_end_day]),
-      DFC, HP, samples, coverage
+      DFC, HP, samples, coverage, sumsig > 0
     )
     if (verbose) {
       print(dfc[i, ])
@@ -263,6 +264,7 @@ dfc <- function(
   dfc$hp <- as.numeric(dfc$hp)
   dfc$samples <- as.numeric(dfc$samples)
   dfc$coverage <- as.numeric(dfc$coverage)
+  dfc$calculable <- as.logical(dfc$calculable)
 
   if (skipped > 0) {
     warning(
@@ -282,7 +284,7 @@ dfc <- function(
     dfc_plot <- ggplot(dfc, aes(x = from)) +
       geom_line(aes(y = dfc, linetype = "Degree of functional coupling")) +
       geom_line(aes(y = hp, linetype = "Harmonic part")) +
-      ylab("Percentage") +
+      ylab("Ratio") +
       xlab("Date") +
       theme(
         axis.text.x = element_text(size = rel(1), color = "black"),
@@ -300,7 +302,7 @@ dfc <- function(
   } else {
     dfc_plot <- ggplot(dfc, aes(x = from)) +
       geom_line(aes(y = dfc, linetype = "Degree of functional coupling")) +
-      ylab("Percentage") +
+      ylab("Ratio") +
       xlab("Date") +
       theme(
         axis.text.x = element_text(size = rel(1), color = "black"),

@@ -18,7 +18,6 @@ test_that("hp never exceeds dfc and both stay between 0 and 1", {
 })
 
 test_that("noise is flagged as not calculable", {
-  skip_known_issue("output")
   res <- run_dfc(make_signal(days = 10, amplitudes = c(0, 0)))$data
   expect_true(all(is.na(res$dfc)))
   expect_identical(res$calculable, rep(FALSE, nrow(res)))

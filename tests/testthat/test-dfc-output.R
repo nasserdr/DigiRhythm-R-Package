@@ -13,7 +13,6 @@ test_that("nothing is drawn when both plots are off", {
 })
 
 test_that("nothing is printed when verbose is off", {
-  skip_known_issue("output")
   expect_output(
     suppressWarnings(dfc(make_signal(days = 10), "activity",
       plot = FALSE, verbose = FALSE, plot_lsp = FALSE
@@ -23,12 +22,10 @@ test_that("nothing is printed when verbose is off", {
 })
 
 test_that("the y axis is not labelled as a percentage", {
-  skip_known_issue("output")
   expect_false(identical(run_dfc(make_signal(days = 10))$labels$y, "Percentage"))
 })
 
 test_that("the spectrum has named columns with frequencies in cycles per day", {
-  skip_known_issue("output")
   window <- 3
   spec <- run_dfc(make_signal(days = 10), rolling_window = window)$spec
   expect_true(all(c("freq", "power", "pvalue") %in% names(spec)))
