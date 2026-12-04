@@ -55,6 +55,15 @@ test_that("power does not depend on the calendar date", {
   )
 })
 
+test_that("a small sine component at the Nyquist frequency is kept", {
+  data <- make_signal(days = 7)
+  data$activity <- 0
+  data$activity[300] <- 1
+  data$datetime[300] <- data$datetime[300] + 0.01
+  power <- run_lsp(data, harm_cutoff = 48)$lsp_data
+  expect_gt(power$power[which.min(abs(power$period_hours - 0.5))], 0.99)
+})
+
 test_that("the periodogram prints nothing", {
   expect_output(lomb_scargle_periodogram(make_signal(days = 7), plot = FALSE), NA)
 })
