@@ -13,13 +13,13 @@ df_act_info <- function(df) {
   print("Last days of the data set: ")
   print(utils::tail(df))
 
-  print(paste("The dataset contains", length(unique(as.Date(df[, 1]))), "Days"))
+  print(paste("The dataset contains", length(unique(lubridate::date(df[, 1]))), "Days"))
 
-  first <- as.Date(df[1, 1])
+  first <- lubridate::date(df[1, 1])
 
   print(paste("Starting date is:", first))
 
-  last <- as.Date(df[nrow(df), 1])
+  last <- lubridate::date(df[nrow(df), 1])
   print(paste("Last date is:", last))
 }
 
