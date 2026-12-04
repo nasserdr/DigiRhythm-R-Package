@@ -34,7 +34,6 @@ diurnality_customTimes <- function(data,
 
   dates <- unique(lubridate::date(data[, 1]))
   X <- xts::xts(x = data[[activity]], order.by = data[, 1])
-  sampling <- dgm_periodicity(data)[["frequency"]]
 
   # Formatting time range of day and night
   timedata <- subset(timedata, lubridate::date(timedata$night_end) >=
@@ -46,44 +45,19 @@ diurnality_customTimes <- function(data,
     timedata$night_end[2:nrow(timedata)]
   )
 
-  # Compute the range of samples for the day and the night (Td & Tn)
-  hms_day_start <- lubridate::hms(substr(timedata$day_start, 12, 19))
-  hms_day_end <- lubridate::hms(substr(timedata$day_end, 12, 19))
-  sample_size <- lubridate::hms(paste0("00:", sampling, ":00"))
-  Td <- abs((hms_day_end - hms_day_start) / sample_size)
-
-  hms_night_start <- lubridate::hms(substr(timedata$night_start[1:nrow(timedata)
-  - 1], 12, 19))
-  hms_midnight <- lubridate::hms("00:00:00")
-  hms_24t <- lubridate::hms("24:00:00")
-  hms_night_end <- lubridate::hms(substr(
-    timedata$night_end[2:nrow(timedata)],
-    12, 19
-  ))
-  Tn <- (hms_24t - hms_night_start + hms_night_end - hms_midnight) / sample_size
-
-  # Computing Cd
-  X_day <- X[day_range]
-  Cd <- xts::period.apply(X_day, xts::endpoints(X_day, "days"), sum)
-
   # Computing day value
-  day_val <- Cd / Td
+  X_day <- X[day_range]
+  day_val <- xts::period.apply(X_day, xts::endpoints(X_day, "days"), function(x) mean(x))
 
-  # Computing Cn
+  # Computing night value
   X_night <- X[night_range]
   offset <- 3600 * lubridate::hour(lubridate::hms("12:00:00"))
   zoo::index(X_night) <- zoo::index(X_night) - offset
-  Cn <- xts::period.apply(
-    X_night, xts::endpoints(X_night, "days"),
-    sum
-  )
-
-  # Computing night value
-  night_val <- Cn / Tn
+  night_val <- xts::period.apply(X_night, xts::endpoints(X_night, "days"), function(x) mean(x))
 
   # Putting indices in date format to account for missing days
-  zoo::index(day_val) <- base::as.Date(zoo::index(day_val))
-  zoo::index(night_val) <- base::as.Date(zoo::index(night_val))
+  zoo::index(day_val) <- lubridate::date(zoo::index(day_val))
+  zoo::index(night_val) <- lubridate::date(zoo::index(night_val))
 
   common_dates_series <- xts::merge.xts(day_val, night_val, join = "inner")
 

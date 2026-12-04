@@ -24,13 +24,11 @@ test_that("activity only at night gives -1", {
 })
 
 test_that("constant activity gives 0 on every day", {
-  skip_known_issue("diurnality")
   res <- quiet_plot(diurnality(constant_data(), "activity"))$data
   expect_equal(res$diurnality, rep(0, nrow(res)))
 })
 
 test_that("the last half hour of the night counts as night", {
-  skip_known_issue("diurnality")
   data <- by_hour(function(h) h >= 7 & h < 16)
   data$activity[format(data$datetime, "%H:%M") %in% c("05:15", "05:30")] <- 10
   res <- quiet_plot(diurnality(data, "activity", night_time = c("18:30:00", "05:30:00")))$data
@@ -52,7 +50,6 @@ test_that("custom times give one value per day with a following night", {
 })
 
 test_that("custom times work when a day is missing", {
-  skip_known_issue("diurnality")
   data <- drop_days(df516b_2, 10)
   expect_no_error(quiet_plot(diurnality_customTimes(data, "Motion.Index", timedata)))
 })

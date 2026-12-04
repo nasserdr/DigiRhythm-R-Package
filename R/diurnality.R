@@ -37,8 +37,6 @@ diurnality <- function(data,
     order.by = data[, 1]
   )
 
-  sampling <- dgm_periodicity(data)[["frequency"]]
-
   # Code Addition 1
   # Formatting the time range of the day
   start_day <- paste0(
@@ -81,14 +79,14 @@ diurnality <- function(data,
   # Compute the range of samples for the day and the night
   hms_day_start <- lubridate::hms(day_time[1])
   hms_day_end <- lubridate::hms(day_time[2])
-  sample_size <- lubridate::hms(paste0("00:", sampling, ":00"))
-  Td <- abs((hms_day_end - hms_day_start) / sample_size)
 
   hms_night_start <- lubridate::hms(night_time[1])
   hms_midnight <- lubridate::hms("00:00:00")
   hms_24t <- lubridate::hms("24:00:00")
   hms_night_end <- lubridate::hms(night_time[2])
-  Tn <- (hms_24t - hms_night_start + hms_night_end - hms_midnight) / sample_size
+  night_length <- lubridate::period_to_seconds(
+    hms_24t - hms_night_start + hms_night_end - hms_midnight
+  )
 
   # Check conditions about the day and night time (overlapping, misplacement)
   if (hms_day_end > hms_night_start) {
@@ -105,32 +103,25 @@ diurnality <- function(data,
   }
 
   X_day <- X[day_range]
-  Cd <- xts::period.apply(X_day, xts::endpoints(X_day, "days"), sum)
-
-  # Computing Td for the motion index
-  # Td <- 40 # 40 samples * 15 minutes = 10 hours
-  day_val <- Cd / Td
+  day_val <- xts::period.apply(X_day, xts::endpoints(X_day, "days"), function(x) mean(x))
 
   # Computing Cn for the motion index
   X_night <- X[paste0(dates[1], "T12:00:00", "/", last(dates))]
   X_night <- X_night[night_range]
   X_night <- X[night_range]
 
-  offset <- 3600 * lubridate::hour(hms_night_start)
+  offset <- lubridate::period_to_seconds(hms_night_start)
   zoo::index(X_night) <- zoo::index(X_night) - offset
-  shift <- lubridate::hour(hms_24t - hms_night_start +
-    hms_night_end - hms_midnight)
-  shifted_night_range <- paste0("T00:00:00/T", shift, ":00:00")
+  shifted_night_range <- sprintf(
+    "T00:00:00/T%02d:%02d:%02d", night_length %/% 3600,
+    night_length %% 3600 %/% 60, night_length %% 60
+  )
   X_night <- X_night[shifted_night_range]
-  Cn <- xts::period.apply(X_night, xts::endpoints(X_night, "days"), sum)
-
-  # Computing Tn for the motion index
-  # Tn <- 44 #44 samples * 15 minutes = 11 hours
-  night_val <- Cn / Tn
+  night_val <- xts::period.apply(X_night, xts::endpoints(X_night, "days"), function(x) mean(x))
 
   # Putting indices in date format to account for missing days
-  zoo::index(day_val) <- base::as.Date(zoo::index(day_val))
-  zoo::index(night_val) <- base::as.Date(zoo::index(night_val))
+  zoo::index(day_val) <- lubridate::date(zoo::index(day_val))
+  zoo::index(night_val) <- lubridate::date(zoo::index(night_val))
 
   common_dates_series <- xts::merge.xts(day_val, night_val, join = "inner")
 
@@ -153,6 +144,7 @@ diurnality <- function(data,
   )
   names(df) <- c("date", "diurnality")
   df <- na.omit(df)
+  df <- df[df$date < max(dates), ]
 
   diurnality <- ggplot(data = df, aes(x = date, y = diurnality)) +
     geom_line() +
