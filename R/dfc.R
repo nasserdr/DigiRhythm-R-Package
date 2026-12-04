@@ -112,8 +112,10 @@ dfc <- function(
     as.numeric(difftime(midnight, data[1, 1], units = "mins")) / sampling, 6
   )))
   data <- data[!is.na(data[, activity]), ]
-  day_samples <- as.numeric(table(factor(format(data[, index_col_date]),
-                                         levels = format(days))))
+  day_samples <- as.numeric(table(factor(
+    format(data[!duplicated(data[, 1]), index_col_date]),
+    levels = format(days)
+  )))
   edge <- unique(c(1, length(days)))
   incomplete <- edge[day_samples[edge] / day_expected[edge] < min_coverage]
   if (length(incomplete) > 0) {

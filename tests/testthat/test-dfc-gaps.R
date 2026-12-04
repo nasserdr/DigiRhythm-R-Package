@@ -97,3 +97,11 @@ test_that("a window left with a single day is not computed", {
   res <- run_dfc(data, rolling_window = 2, allow_missing_days = TRUE)$data
   expect_equal(is.na(res$dfc), c(FALSE, TRUE, TRUE, FALSE))
 })
+
+test_that("a repeated timestamp does not stand in for a missing sample", {
+  data <- make_signal(days = 7)
+  data <- data[c(1:299, 301, 301:nrow(data)), ]
+  res <- run_dfc(data)$data
+  expect_equal(res$samples, 7 * 96 - 1)
+  expect_true(is.na(res$dfc))
+})
