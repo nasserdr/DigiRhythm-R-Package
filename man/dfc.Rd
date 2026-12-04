@@ -16,7 +16,9 @@ dfc(
   plot = TRUE,
   plot_harmonic_part = TRUE,
   verbose = TRUE,
-  plot_lsp = TRUE
+  plot_lsp = TRUE,
+  min_coverage = 1,
+  allow_missing_days = FALSE
 )
 }
 \arguments{
@@ -43,6 +45,14 @@ An integer equal to 1, 2, 3, ... Default is 12.}
 \item{verbose}{if TRUE, print weekly progress.}
 
 \item{plot_lsp}{if TRUE, the LSP of each sliding week will be plotted}
+
+\item{min_coverage}{The share of the expected samples that the days of a
+window must contain for the window to be computed. Default is 1: a window
+with any missing sample gets NA. The same threshold decides whether the
+first and the last day of the data are kept.}
+
+\item{allow_missing_days}{if TRUE, a window that lacks a whole day is
+computed from its other days, with a warning. Default is FALSE: it gets NA.}
 }
 \value{
 A list containing 2 dataframe. DFC dataframe that contain the
