@@ -16,10 +16,16 @@ test_that("only windows that contain the missing day are left out", {
   expect_equal(gap[!inside, c("dfc", "hp")], complete[!inside, c("dfc", "hp")])
 })
 
-test_that("allow_missing_days computes windows with a missing day", {
+test_that("allow_missing_days computes windows with a missing day and warns", {
   skip_known_issue("gaps")
-  res <- run_dfc(drop_days(make_signal(days = 15), 8), allow_missing_days = TRUE)$data
-  expect_false(anyNA(res$hp))
+  data <- drop_days(make_signal(days = 15), 8)
+  expect_warning(
+    res <- dfc(data, "activity",
+      plot = FALSE, verbose = FALSE, plot_lsp = FALSE, allow_missing_days = TRUE
+    ),
+    "missing day"
+  )
+  expect_false(anyNA(res$data$hp))
 })
 
 test_that("an incomplete first day is dropped with a message", {
