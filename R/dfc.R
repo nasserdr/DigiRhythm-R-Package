@@ -109,7 +109,9 @@ dfc <- function(
 
   midnight <- as.POSIXct(format(c(days, days[length(days)] + 1)),
                          tz = lubridate::tz(data[, 1]))
-  day_expected <- floor(as.numeric(diff(midnight), units = "mins") / sampling)
+  day_expected <- diff(ceiling(
+    as.numeric(difftime(midnight, data[1, 1], units = "mins")) / sampling
+  ))
   day_samples <- as.numeric(table(factor(format(data[, index_col_date]),
                                          levels = format(days))))
   edge <- unique(c(1, length(days)))

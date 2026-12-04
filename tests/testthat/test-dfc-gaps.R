@@ -74,6 +74,9 @@ test_that("a day without activity values counts as a missing day", {
 })
 
 test_that("a sampling period that does not divide a day is accepted", {
-  res <- run_dfc(make_signal(days = 7, sampling = 7), sampling = 7)$data
+  data <- make_signal(days = 7, sampling = 7)
+  res <- run_dfc(data, sampling = 7)$data
+  expect_equal(res$coverage, 1)
   expect_false(anyNA(res$dfc))
+  expect_true(is.na(run_dfc(data[-700, ], sampling = 7)$data$dfc))
 })
