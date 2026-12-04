@@ -1,0 +1,58 @@
+run_lsp <- function(data, ...) {
+  out <- NULL
+  utils::capture.output(out <- lomb_scargle_periodogram(data, plot = FALSE, ...))
+  out
+}
+
+significant_periods <- function(lsp) {
+  lsp$lsp_data$period_hours[lsp$lsp_data$power >= lsp$sig.level.power]
+}
+
+test_that("the periodogram returns the spectrum and the significance level", {
+  lsp <- run_lsp(make_signal(days = 7))
+  expect_named(lsp, c("lsp_data", "sig.level.power", "alpha"))
+  expect_true(all(c("power", "frequency_hz", "p_values", "period_hours", "status_harmonic") %in%
+    names(lsp$lsp_data)))
+})
+
+test_that("the strongest period of a daily signal is 24 hours", {
+  lsp <- run_lsp(make_signal(days = 7, amplitudes = c(5, 0)))$lsp_data
+  expect_equal(lsp$period_hours[which.max(lsp$power)], 24)
+})
+
+test_that("harmonics are labelled up to the cutoff", {
+  for (cutoff in c(6, 12)) {
+    lsp <- run_lsp(make_signal(days = 7), harm_cutoff = cutoff)$lsp_data
+    harmonic <- lsp$period_hours[lsp$status_harmonic == "Harmonic"]
+    expect_equal(harmonic, 24 / seq_len(cutoff))
+  }
+})
+
+test_that("the periods of the signal are significant", {
+  expect_true(all(c(24, 12) %in% significant_periods(run_lsp(make_signal(days = 7)))))
+})
+
+test_that("noise has no significant period", {
+  noise <- make_signal(days = 7, amplitudes = c(0, 0))
+  expect_length(significant_periods(run_lsp(noise)), 0)
+})
+
+test_that("a cutoff above the sampling limit gives a warning", {
+  expect_warning(run_lsp(make_signal(days = 7), harm_cutoff = 60), "harmonic cutoff")
+})
+
+test_that("data that are not digiRhythm friendly are rejected", {
+  expect_error(run_lsp(data.frame(a = 1:10, b = 1:10)), "not digiRhythm friendly")
+})
+
+test_that("power does not depend on the calendar date", {
+  skip_known_issue("periodogram")
+  early <- make_signal(days = 7, start = "2000-01-03")
+  late <- make_signal(days = 7, start = "2024-03-04")
+  expect_equal(run_lsp(early)$lsp_data$power, run_lsp(late)$lsp_data$power)
+})
+
+test_that("the periodogram prints nothing", {
+  skip_known_issue("periodogram")
+  expect_output(lomb_scargle_periodogram(make_signal(days = 7), plot = FALSE), NA)
+})

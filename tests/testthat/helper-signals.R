@@ -11,7 +11,32 @@ make_signal <- function(days = 14, sampling = 15, amplitudes = c(5, 3),
   data.frame(datetime = datetime, activity = activity)
 }
 
+add_rhythm <- function(data, period_hours, amplitude = 5) {
+  hours <- as.numeric(difftime(data$datetime, data$datetime[1], units = "hours"))
+  data$activity <- data$activity + amplitude * sin(2 * pi * hours / period_hours)
+  data
+}
+
+day_of <- function(data) {
+  as.Date(data$datetime, tz = attr(data$datetime, "tzone"))
+}
+
 drop_days <- function(data, days) {
-  dates <- as.Date(data$datetime, tz = attr(data$datetime, "tzone"))
-  data[!dates %in% unique(dates)[days], ]
+  data[!day_of(data) %in% unique(day_of(data))[days], ]
+}
+
+quiet <- function(expr) {
+  out <- NULL
+  utils::capture.output(out <- suppressWarnings(expr))
+  out
+}
+
+run_dfc <- function(data, ...) {
+  quiet(dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE, ...))
+}
+
+quiet_plot <- function(expr) {
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  quiet(expr)
 }
