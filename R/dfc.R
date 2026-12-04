@@ -90,6 +90,7 @@ dfc <- function(
          console for more information")
   }
 
+  data <- data[order(data[, 1]), ]
   index_col_date <- length(data) + 1
   data[, index_col_date] <- lubridate::date(data[,1])
 
