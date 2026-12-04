@@ -37,7 +37,7 @@ lomb_scargle_periodogram <- function(data,
                                      sampling = 15,
                                      plot = TRUE,
                                      extra_info_plot = TRUE) {
-  if (!is_dgm_friendly(data, verbose = TRUE)) {
+  if (!is_dgm_friendly(data)) {
     stop("The data is not digiRhythm friendly. type ?is_dgm_friendly in your
          console for more information")
   }
@@ -131,7 +131,7 @@ lomb_scargle_periodogram <- function(data,
   PN <- rep(0, n.out)
   for (i in 1:n.out) {
     wi <- w[i]
-    tau <- 0.5 * atan2(sum(sin(wi * t)), sum(cos(wi * t))) / wi
+    tau <- 0.5 * atan2(sum(sin(2 * wi * t)), sum(cos(2 * wi * t))) / wi
     arg <- wi * (t - tau)
     cs <- cos(arg)
     sn <- sin(arg)
