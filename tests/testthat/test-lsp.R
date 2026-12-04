@@ -49,6 +49,10 @@ test_that("power does not depend on the calendar date", {
   early <- make_signal(days = 7, start = "2000-01-03")
   late <- make_signal(days = 7, start = "2024-03-04")
   expect_equal(run_lsp(early)$lsp_data$power, run_lsp(late)$lsp_data$power)
+  expect_equal(
+    run_lsp(early, harm_cutoff = 48)$lsp_data$power,
+    run_lsp(late, harm_cutoff = 48)$lsp_data$power
+  )
 })
 
 test_that("the periodogram prints nothing", {

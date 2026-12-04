@@ -139,7 +139,7 @@ lomb_scargle_periodogram <- function(data,
     B <- sum(cs * cs)
     C <- (sum(y * sn))^2
     D <- sum(sn * sn)
-    PN[i] <- A / B + C / D
+    PN[i] <- A / B + if (D > sqrt(.Machine$double.eps)) C / D else 0
   }
 
   PN <- norm * PN
