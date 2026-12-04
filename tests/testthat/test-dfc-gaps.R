@@ -63,3 +63,17 @@ test_that("a day shortened by a clock change is complete", {
   expect_equal(res$samples[1], 7 * 96 - 4)
   expect_false(anyNA(res$dfc))
 })
+
+test_that("a day without activity values counts as a missing day", {
+  data <- make_signal(days = 15)
+  missing <- unique(day_of(data))[8]
+  data$activity[day_of(data) == missing] <- NA
+  res <- run_dfc(data)$data
+  expect_equal(is.na(res$dfc), res$from <= missing & res$to >= missing)
+  expect_equal(res$samples[is.na(res$dfc)], rep(6 * 96, sum(is.na(res$dfc))))
+})
+
+test_that("a sampling period that does not divide a day is accepted", {
+  res <- run_dfc(make_signal(days = 7, sampling = 7), sampling = 7)$data
+  expect_false(anyNA(res$dfc))
+})

@@ -99,6 +99,7 @@ dfc <- function(
   }
 
   data <- data[order(data[, 1], na.last = NA), ]
+  data <- data[!is.na(data[, activity]), ]
   index_col_date <- length(data) + 1
   data[, index_col_date] <- lubridate::date(data[,1])
 
@@ -108,7 +109,7 @@ dfc <- function(
 
   midnight <- as.POSIXct(format(c(days, days[length(days)] + 1)),
                          tz = lubridate::tz(data[, 1]))
-  day_expected <- as.numeric(diff(midnight), units = "mins") / sampling
+  day_expected <- floor(as.numeric(diff(midnight), units = "mins") / sampling)
   day_samples <- as.numeric(table(factor(format(data[, index_col_date]),
                                          levels = format(days))))
   edge <- unique(c(1, length(days)))
