@@ -35,6 +35,12 @@
 #' @param verbose if TRUE, print weekly progress.
 #' @param plot_harmonic_part if TRUE, it shows the harmonic part in the DFC plot
 #' @param plot_lsp if TRUE, the LSP of each sliding week will be plotted
+#' @param min_coverage The share of the expected samples that the days of a
+#' window must contain for the window to be computed. Default is 1: a window
+#' with any missing sample gets NA. The same threshold decides whether the
+#' first and the last day of the data are kept.
+#' @param allow_missing_days if TRUE, a window that lacks a whole day is
+#' computed from its other days, with a warning. Default is FALSE: it gets NA.
 #'
 #' @return A list containing 2 dataframe. DFC dataframe that contain the
 #' results of a DFC computation and SPEC Dataframe that contains the result of
@@ -80,7 +86,9 @@ dfc <- function(
     plot = TRUE,
     plot_harmonic_part = TRUE,
     verbose = TRUE,
-    plot_lsp = TRUE) {
+    plot_lsp = TRUE,
+    min_coverage = 1,
+    allow_missing_days = FALSE) {
 
   data <- as.data.frame(data, row.names = NULL)
 
@@ -97,6 +105,22 @@ dfc <- function(
   days <- seq(from = data[1,index_col_date],
               to = data[nrow(data), index_col_date],
               by = 1)
+
+  midnight <- as.POSIXct(format(c(days, days[length(days)] + 1)),
+                         tz = lubridate::tz(data[, 1]))
+  day_expected <- as.numeric(diff(midnight), units = "mins") / sampling
+  day_samples <- as.numeric(table(factor(format(data[, index_col_date]),
+                                         levels = format(days))))
+  edge <- unique(c(1, length(days)))
+  incomplete <- edge[day_samples[edge] / day_expected[edge] < min_coverage]
+  if (length(incomplete) > 0) {
+    message("Dropped incomplete day: ",
+            paste(format(days[incomplete]), collapse = ", "))
+    data <- data[!data[, index_col_date] %in% days[incomplete], ]
+    days <- days[-incomplete]
+    day_expected <- day_expected[-incomplete]
+    day_samples <- day_samples[-incomplete]
+  }
 
   if (length(days) < 2) {
     stop("You need at least 2 days of data to run the Degree of Functional
@@ -117,7 +141,9 @@ dfc <- function(
     from = character(),
     to = character(),
     dfc = numeric(),
-    hp = numeric()
+    hp = numeric(),
+    samples = numeric(),
+    coverage = numeric()
   ) # The data frame for DFC
 
   spec <- data.frame(
@@ -128,6 +154,8 @@ dfc <- function(
     pvalue = numeric()
   ) # The data frame for SPEC
 
+  used_missing <- days[0]
+  skipped <- 0
   n_days_scanned <- length(days) - rolling_window + 1
   print(n_days_scanned)
   for (i in 1:n_days_scanned) {
@@ -142,6 +170,22 @@ dfc <- function(
     }
 
     samples_per_day <- 24 * 60 / sampling # The number of data points per day
+
+    w <- index_start_day:index_end_day
+    samples <- sum(day_samples[w])
+    coverage <- samples / sum(day_expected[w])
+    missing <- days[w][day_samples[w] == 0]
+    if (samples == 0 ||
+      samples / sum(day_expected[w][day_samples[w] > 0]) < min_coverage ||
+      (length(missing) > 0 && !allow_missing_days)) {
+      dfc[i, ] <- c(
+        format(days[index_start_day]), format(days[index_end_day]),
+        NA, NA, samples, coverage
+      )
+      skipped <- skipped + 1
+      next
+    }
+    used_missing <- c(used_missing, missing)
 
     # Filtering the next seven days by date (not by index - in case of missing
     # data, filtering by index would make errors)
@@ -202,7 +246,7 @@ dfc <- function(
     ))
     dfc[i, ] <- c(
       format(days[index_start_day]), format(days[index_end_day]),
-      DFC, HP
+      DFC, HP, samples, coverage
     )
     if (verbose) {
       print(dfc[i, ])
@@ -212,6 +256,22 @@ dfc <- function(
   dfc$to <- as.Date(dfc$to, format("%Y-%m-%d"))
   dfc$dfc <- as.numeric(dfc$dfc)
   dfc$hp <- as.numeric(dfc$hp)
+  dfc$samples <- as.numeric(dfc$samples)
+  dfc$coverage <- as.numeric(dfc$coverage)
+
+  if (skipped > 0) {
+    warning(
+      skipped, " of ", nrow(dfc), " windows not computed: a day ",
+      "is missing or the coverage is under min_coverage (lowest coverage ",
+      round(min(dfc$coverage), 3), "). See min_coverage and allow_missing_days."
+    )
+  }
+  if (length(used_missing) > 0) {
+    warning(
+      "Windows computed with a missing day: ",
+      paste(format(unique(used_missing)), collapse = ", ")
+    )
+  }
 
   if (plot_harmonic_part) {
     dfc_plot <- ggplot(dfc, aes(x = from)) +

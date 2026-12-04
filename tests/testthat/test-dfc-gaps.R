@@ -1,12 +1,18 @@
+test_that("complete data give no warning", {
+  expect_no_warning(
+    dfc(make_signal(days = 10, amplitudes = c(0, 0)), "activity",
+      plot = FALSE, verbose = FALSE, plot_lsp = FALSE
+    )
+  )
+})
+
 test_that("complete windows report their samples and coverage", {
-  skip_known_issue("gaps")
   res <- run_dfc(make_signal(days = 10))$data
   expect_equal(res$samples, rep(7 * 96, nrow(res)))
   expect_equal(res$coverage, rep(1, nrow(res)))
 })
 
 test_that("only windows that contain the missing day are left out", {
-  skip_known_issue("gaps")
   data <- make_signal(days = 15)
   missing <- unique(day_of(data))[8]
   complete <- run_dfc(data)$data
@@ -17,7 +23,6 @@ test_that("only windows that contain the missing day are left out", {
 })
 
 test_that("allow_missing_days computes windows with a missing day and warns", {
-  skip_known_issue("gaps")
   data <- drop_days(make_signal(days = 15), 8)
   expect_warning(
     res <- dfc(data, "activity",
@@ -29,7 +34,6 @@ test_that("allow_missing_days computes windows with a missing day and warns", {
 })
 
 test_that("an incomplete first day is dropped with a message", {
-  skip_known_issue("gaps")
   data <- make_signal(days = 10)
   second_day <- unique(day_of(data))[2]
   data <- data[day_of(data) >= second_day | format(data$datetime, "%H") >= "14", ]
@@ -40,12 +44,22 @@ test_that("an incomplete first day is dropped with a message", {
   expect_equal(res$data$from[1], second_day)
 })
 
-test_that("low coverage gives a warning", {
-  skip_known_issue("gaps")
+test_that("windows with missing samples are left out unless min_coverage allows them", {
+  set.seed(1)
   data <- make_signal(days = 10)
   data <- data[sort(sample(nrow(data), 0.7 * nrow(data))), ]
   expect_warning(
-    dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
+    res <- dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
     "coverage"
   )
+  expect_true(all(is.na(res$data$dfc)))
+  expect_false(anyNA(run_dfc(data, min_coverage = 0.5)$data$dfc))
+})
+
+test_that("a day shortened by a clock change is complete", {
+  data <- make_signal(days = 10, start = "2024-03-27", tz = "Europe/Zurich")
+  res <- run_dfc(data)$data
+  expect_equal(res$coverage, rep(1, nrow(res)))
+  expect_equal(res$samples[1], 7 * 96 - 4)
+  expect_false(anyNA(res$dfc))
 })
