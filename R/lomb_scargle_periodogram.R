@@ -58,9 +58,9 @@ lomb_scargle_periodogram <- function(data,
   }
 
   x <- data
-  start <- as.Date(x[1, 1])
+  start <- lubridate::date(x[1, 1])
   # print(start)
-  end <- as.Date(x[nrow(x), 1])
+  end <- lubridate::date(x[nrow(x), 1])
   # print(end)
 
   from_to <- paste(
