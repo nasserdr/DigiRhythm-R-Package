@@ -101,10 +101,10 @@ my_dfc <- dfc(data, # The dataset
 #> 4 2020-08-24 22:45:00           29    18
 #> 5 2020-08-24 23:00:00           83    26
 #> 6 2020-08-24 23:15:00           50    23
-#> [1] 43
+#> [1] 45
 ```
 
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-43.png)
+![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-43.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-44.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-45.png)
 
 ``` r
 
@@ -114,7 +114,7 @@ my_dfc <- dfc(data, # The dataset
 print(my_dfc)
 ```
 
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-44.png) \#
+![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-46.png) \#
 Accessing output data and changing the plots using DigiRhythm
 
 The DFC function returns a object of type ggplot:
@@ -137,12 +137,12 @@ object. We illustrate this in the below code:
 
 head(my_dfc$data)
 #>         from         to       dfc        hp
-#> 1 2020-08-24 2020-08-28 0.4140985 0.4140985
-#> 2 2020-08-25 2020-08-29 0.4287180 0.4287180
-#> 3 2020-08-26 2020-08-30 0.3323182 0.3323182
-#> 4 2020-08-27 2020-08-31 0.2479552 0.2479552
-#> 5 2020-08-28 2020-09-01 0.2471559 0.2471559
-#> 6 2020-08-29 2020-09-02 0.2584237 0.2584237
+#> 1 2020-08-24 2020-08-28 0.4101862 0.4101862
+#> 2 2020-08-25 2020-08-29 0.3616304 0.3616304
+#> 3 2020-08-26 2020-08-30 0.2790040 0.2790040
+#> 4 2020-08-27 2020-08-31 0.2716774 0.2716774
+#> 5 2020-08-28 2020-09-01 0.2313843 0.2313843
+#> 6 2020-08-29 2020-09-02 0.2678976 0.2678976
 ```
 
 As shown, we can access a dataframe where the first comlumn is the date

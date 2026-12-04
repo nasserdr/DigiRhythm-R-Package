@@ -86,7 +86,7 @@ data <- import_raw_activity_data(destination,
   trim_last_day = TRUE,
   verbose = TRUE
 )
-#> [1] "Reading the CSV file /tmp/RtmpYLrePc/516b_2.csv"
+#> [1] "Reading the CSV file /tmp/Rtmpx3U5oc/516b_2.csv"
 #> Removing the following columns because they are not numeric
 #> [1] "First data points ... "
 #>              datetime Motion.Index Steps
