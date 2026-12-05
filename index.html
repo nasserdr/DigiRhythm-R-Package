@@ -55,11 +55,54 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="digirhythm">digiRhythm<a class="anchor" aria-label="anchor" href="#digirhythm"></a>
+<div class="page-header"><h1 id="digirhythm-">digiRhythm <a href="https://nasserdr.github.io/DigiRhythm-R-Package/"><img src="reference/figures/readme-spectrum.png" align="right" width="330" alt="Spectrum of one week of activity, harmonics of 24 hours highlighted"></a>
+<a class="anchor" aria-label="anchor" href="#digirhythm-"></a>
 </h1></div>
-<p>digiRhythm is an R package developed at Agroscope. It provides tools to analyze and visualize the rhythmic behavior of animals from activity data. Its main output is the Degree of Functional Coupling (DFC, between 0 and 1) and the Harmonic Part (HP), two measures used to assess how well the activity of an animal follows the 24-hour day. The package also computes the diurnality index and draws actograms and average activity plots.</p>
-<p>This repository holds the most recent version. The released version and its vignettes are on <a href="https://cran.r-project.org/package=digiRhythm" class="external-link">CRAN</a>.</p>
-<p>The library is still under development and we are working on adding more functionalities to it. If you have any suggestions or you want to contribute to the library, please feel free to contact us. Email: <a href="mailto:hassan-roland.nasser@agroscope.admin.ch" class="email">hassan-roland.nasser@agroscope.admin.ch</a> or <a href="mailto:hassan.nasser@me.com" class="email">hassan.nasser@me.com</a></p>
+<p><a href="https://cran.r-project.org/package=digiRhythm" class="external-link"><img src="https://www.r-pkg.org/badges/version/digiRhythm" alt="CRAN version"></a> <a href="https://github.com/nasserdr/DigiRhythm-R-Package/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/nasserdr/DigiRhythm-R-Package/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://www.gnu.org/licenses/gpl-3.0" class="external-link"><img src="https://img.shields.io/badge/license-GPL--3-blue.svg" alt="License: GPL-3"></a> <a href="https://doi.org/10.1016/j.softx.2025.102184" class="external-link"><img src="https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2025.102184-orange.svg" alt="Article"></a></p>
+<p>digiRhythm is an R package developed at Agroscope. It analyzes and visualizes the rhythmic behavior of animals from activity data. Its main outputs are the <strong>Degree of Functional Coupling</strong> (DFC) and the <strong>Harmonic Part</strong> (HP), two measures between 0 and 1 that say how much of the activity is carried by the harmonics of 24 hours. It also computes the diurnality index and draws actograms and average activity plots.</p>
+<div class="section level2">
+<h2 id="where-to-go">Where to go<a class="anchor" aria-label="anchor" href="#where-to-go"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<tbody>
+<tr>
+<td><strong>Website</strong></td>
+<td><a href="https://nasserdr.github.io/DigiRhythm-R-Package/" class="uri">https://nasserdr.github.io/DigiRhythm-R-Package/</a></td>
+</tr>
+<tr>
+<td><strong>Function reference</strong></td>
+<td><a href="https://nasserdr.github.io/DigiRhythm-R-Package/reference/index.html">All functions, with examples</a></td>
+</tr>
+<tr>
+<td><strong>Vignettes</strong></td>
+<td>
+<a href="https://nasserdr.github.io/DigiRhythm-R-Package/articles/Loading_and_preprocessing_data_in_DigiRhythm.html">Loading and preparing data</a>, <a href="https://nasserdr.github.io/DigiRhythm-R-Package/articles/DFC_and_HP_and_changing_plots.html">DFC and HP</a>, <a href="https://nasserdr.github.io/DigiRhythm-R-Package/articles/Actgram_diurnality_avg_activity.html">Actogram, average activity and diurnality</a>, <a href="https://nasserdr.github.io/DigiRhythm-R-Package/articles/Visualisation.html">Daily activity plots</a>
+</td>
+</tr>
+<tr>
+<td><strong>Tutorial</strong></td>
+<td>
+<a href="https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/tutorial/digiRhythm_tutorial.pdf" class="external-link">“digiRhythm from the ground up” (PDF, 23 pages)</a>: periodograms, sampling, DFC, HP and the harmonic cutoff, with figures</td>
+</tr>
+<tr>
+<td><strong>What changed</strong></td>
+<td><a href="NEWS.html">NEWS</a></td>
+</tr>
+<tr>
+<td><strong>Released version</strong></td>
+<td><a href="https://cran.r-project.org/package=digiRhythm" class="external-link">CRAN</a></td>
+</tr>
+<tr>
+<td><strong>Article</strong></td>
+<td><a href="https://doi.org/10.1016/j.softx.2025.102184" class="external-link">Nasser, Cockburn and Schneider (2025), SoftwareX</a></td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -75,7 +118,7 @@
 <h2 id="a-first-example">A first example<a class="anchor" aria-label="anchor" href="#a-first-example"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/nasserdr/DigiRhythm-R-Package" class="external-link">digiRhythm</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://nasserdr.github.io/DigiRhythm-R-Package/">digiRhythm</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"df516b_2"</span>, package <span class="op">=</span> <span class="st">"digiRhythm"</span><span class="op">)</span></span>
 <span></span>
@@ -87,7 +130,14 @@
 <span></span>
 <span><span class="co"># Diurnality index</span></span>
 <span><span class="fu"><a href="reference/diurnality.html">diurnality</a></span><span class="op">(</span><span class="va">df516b_2</span>, <span class="st">"Motion.Index"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/readme-dfc-hp.png" width="720" alt="DFC and HP of the example cow over the recording"></p>
 <p>The data must be “digiRhythm friendly”: a date-time column first, then numeric activity columns. <code><a href="reference/is_dgm_friendly.html">is_dgm_friendly()</a></code> checks this, and <code><a href="reference/import_raw_activity_data.html">import_raw_activity_data()</a></code> builds such a table from a raw file.</p>
+</div>
+<div class="section level2">
+<h2 id="the-idea-in-one-figure">The idea in one figure<a class="anchor" aria-label="anchor" href="#the-idea-in-one-figure"></a>
+</h2>
+<p>An activity pattern that repeats every day, whatever its shape, can be rebuilt from the harmonics of 24 hours (24 h, 12 h, 8 h, …) and from nothing else. digiRhythm computes the spectrum of the activity and measures how much of it sits on those harmonics.</p>
+<p><img src="reference/figures/readme-harmonics.png" width="720" alt="A daily pattern with two activity bouts, rebuilt from 1, 3 and 8 harmonics of 24 hours"></p>
 </div>
 <div class="section level2">
 <h2 id="the-harmonic-cutoff">The harmonic cutoff<a class="anchor" aria-label="anchor" href="#the-harmonic-cutoff"></a>
@@ -122,40 +172,128 @@
 </tr>
 </tbody>
 </table>
+<p><img src="reference/figures/readme-cutoff.png" width="720" alt="Mean DFC and HP of the example cow for harmonic cutoffs from 2 to 48"></p>
+<p>Why the two react so differently:</p>
+<ul>
+<li>
+<strong>DFC = significant harmonic power / significant power.</strong> Only frequencies that rise above the significance level enter this ratio, in the numerator or in the denominator. Raising the cutoff adds frequencies to the range, but a frequency changes DFC only if it is significant. In activity data the significant frequencies are few and slow: on these data, 6 of the 185 significant frequencies found over all windows lie above 12 cycles per day, and all six are harmonics (the 13th and 14th), so DFC is the same at 12, 13 and 48. Noise never enters DFC, because noise is not significant.</li>
+<li>
+<strong>HP = significant harmonic power / all the power up to the cutoff.</strong> The denominator counts every frequency, significant or not. Each frequency added by a higher cutoff brings its share of noise into the denominator, while the numerator stays as it is. With 15-minute data, three quarters of the frequencies of the full spectrum lie between 12 and 48 cycles per day, so HP is roughly halved.</li>
+</ul>
+<p>DFC is not immune: a significant rhythm above the cutoff is ignored, and including it raises DFC if it is a harmonic and lowers it if it is not.</p>
 <p>Compare HP values only between analyses that used the same cutoff.</p>
 </div>
 <div class="section level2">
 <h2 id="missing-data-and-clock-changes">Missing data and clock changes<a class="anchor" aria-label="anchor" href="#missing-data-and-clock-changes"></a>
 </h2>
 <ul>
-<li>A window with a missing sample is not computed by default: its DFC and HP are <code>NA</code>, and the columns <code>samples</code> and <code>coverage</code> show how much data it had. <code>min_coverage</code> and <code>allow_missing_days</code> relax this.</li>
+<li>A window with a missing sample is not computed by default: its DFC and HP are <code>NA</code>, and the columns <code>samples</code> and <code>coverage</code> show how much data it had. <code>min_coverage</code> and <code>allow_missing_days</code> relax this. A first or last day of the data that is incomplete is dropped before the windows are formed, with a message, so the remaining data must still cover the rolling window.</li>
 <li>Days are taken in the time zone of the data. A day shortened or lengthened by a daylight saving change counts as complete. Such a change is part of the data: the routine of the animals moves by one hour against the elapsed time. Work in UTC to avoid it.</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="version-history">Version history<a class="anchor" aria-label="anchor" href="#version-history"></a>
 </h2>
-<ul>
-<li>
-<strong>3.0.0</strong> (this repository): corrections of the window count, the harmonic cutoff, missing data, time zones, the diurnality index and the import, with a test suite. Several results change. See <a href="NEWS.html">NEWS.md</a> for every change and its size.</li>
-<li>
-<strong>2.5</strong> (GitHub only).</li>
-<li>
-<strong>2.4</strong> (CRAN).</li>
-</ul>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr>
+<th>Version</th>
+<th>Date</th>
+<th>Where</th>
+<th>Main change</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>3.0.0</td>
+<td>in preparation</td>
+<td>this repository</td>
+<td>Corrections of the window count, the harmonic cutoff, missing data, time zones, the diurnality index and the import, with a test suite. Several results change.</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>19 Dec 2024</td>
+<td>this repository only, never on CRAN</td>
+<td>Date handling in <code><a href="reference/dfc.html">dfc()</a></code> changed after an update of lubridate. This version computed each window on 6 days instead of 7, corrected in 3.0.0.</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>19 Dec 2024</td>
+<td>CRAN, current release</td>
+<td>Correction of a build problem on one of the CRAN check systems.</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>7 Nov 2024</td>
+<td>CRAN</td>
+<td>
+<code>sliding_DI()</code> renamed <code><a href="reference/diurnality_customTimes.html">diurnality_customTimes()</a></code>.</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>31 Jul 2024</td>
+<td>CRAN</td>
+<td>
+<code><a href="reference/dfc.html">dfc()</a></code> passed the default sampling to the periodogram whatever the user gave. Corrected.</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>25 Jul 2024</td>
+<td>CRAN</td>
+<td>Correction in the periodogram plot. Code restyled.</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>17 Jul 2024</td>
+<td>CRAN</td>
+<td>Rolling window of any length from 2 days, no longer fixed at 7.</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>5 Apr 2024</td>
+<td>CRAN</td>
+<td>Maintainer and build updates.</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>15 Nov 2022</td>
+<td>CRAN</td>
+<td>Updates for a new version of R. Fonts and colours of the plots.</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>12 Aug 2022</td>
+<td>CRAN</td>
+<td>First release.</td>
+</tr>
+</tbody>
+</table>
+<p>The dates are those of publication on CRAN, and for 2.5 the date of the commit. <a href="NEWS.html">NEWS.md</a> lists every change of version 3.0.0 with its size.</p>
 </div>
 <div class="section level2">
-<h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
+<h2 id="how-to-cite">How to cite<a class="anchor" aria-label="anchor" href="#how-to-cite"></a>
 </h2>
-<p>The vignettes cover loading and preparing data, the DFC and HP, the actogram, the average activity, the diurnality index and the daily activity plots. They are available on <a href="https://cran.r-project.org/package=digiRhythm" class="external-link">CRAN</a> and with <code>browseVignettes("digiRhythm")</code>.</p>
+<p>If you use digiRhythm, please cite the article that describes it:</p>
+<blockquote>
+<p>Nasser, H.-R., Cockburn, M., &amp; Schneider, M. (2025). DigiRhythm: An R package for evaluating circadian rhythmicity in animals using the degree of functional coupling. <em>SoftwareX</em>, 30, 102184. <a href="https://doi.org/10.1016/j.softx.2025.102184" class="external-link uri">https://doi.org/10.1016/j.softx.2025.102184</a></p>
+</blockquote>
+</div>
+<div class="section level2">
+<h2 id="contact">Contact<a class="anchor" aria-label="anchor" href="#contact"></a>
+</h2>
+<p>The library is still under development and we are working on adding more functionalities to it. If you have any suggestions or you want to contribute to the library, please feel free to contact us. Email: <a href="mailto:hassan-roland.nasser@agroscope.admin.ch" class="email">hassan-roland.nasser@agroscope.admin.ch</a> or <a href="mailto:hassan.nasser@me.com" class="email">hassan.nasser@me.com</a></p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Scheibe, K.-M., Berger, A., Langbein, J., Streich, W. J., &amp; Eichhorn, K. (1999). Comparative analysis of ultradian and circadian behavioural rhythms for diagnosis of biorhythmic state of animals. <em>Biological Rhythm Research</em>, 30(2), 216-233.</p>
+<p>Scheibe, K.-M., Berger, A., Langbein, J., Streich, W. J., &amp; Eichhorn, K. (1999). Comparative analysis of ultradian and circadian behavioural rhythms for diagnosis of biorhythmic state of animals. <em>Biological Rhythm Research</em>, 30(2), 216-233. <a href="https://doi.org/10.1076/brhm.30.2.216.1420" class="external-link uri">https://doi.org/10.1076/brhm.30.2.216.1420</a></p>
 <p>Berger, A., Scheibe, K.-M., Michaelis, S., &amp; Streich, W. J. (2003). Evaluation of living conditions of free-ranging animals by automated chronobiological analysis of behavior. <em>Behavior Research Methods, Instruments, &amp; Computers</em>, 35(3), 458-466.</p>
 <p>Fuchs, P., Adrion, F., Shafiullah, A. Z. M., Bruckmaier, R. M., &amp; Umstätter, C. (2022). Detecting ultra- and circadian activity rhythms of dairy cows in automatic milking systems using the degree of functional coupling: a pilot study. <em>Frontiers in Animal Science</em>, 3, 839906.</p>
-<p>Nasser, H.-R., Cockburn, M., &amp; Schneider, M. (2025). DigiRhythm: An R package for evaluating circadian rhythmicity in animals using the degree of functional coupling. <em>SoftwareX</em>, 30, 102184.</p>
+<p>Nasser, H.-R., Cockburn, M., &amp; Schneider, M. (2025). DigiRhythm: An R package for evaluating circadian rhythmicity in animals using the degree of functional coupling. <em>SoftwareX</em>, 30, 102184. <a href="https://doi.org/10.1016/j.softx.2025.102184" class="external-link uri">https://doi.org/10.1016/j.softx.2025.102184</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

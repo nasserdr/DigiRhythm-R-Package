@@ -17,12 +17,12 @@ Source:
 
 Nasser H, Schneider M, Stachowicz J, Umstaetter C (2026). *digiRhythm:
 Analyzing Animal's Rhythmicity*. R package version 2.5,
-<https://github.com/nasserdr/DigiRhythm-R-Package>.
+<https://nasserdr.github.io/DigiRhythm-R-Package/>.
 
     @Manual{,
       title = {digiRhythm: Analyzing Animal's Rhythmicity},
       author = {Hassan-Roland Nasser and Marie Schneider and Joanna Stachowicz and Christina Umstaetter},
       year = {2026},
       note = {R package version 2.5},
-      url = {https://github.com/nasserdr/DigiRhythm-R-Package},
+      url = {https://nasserdr.github.io/DigiRhythm-R-Package/},
     }

@@ -57,10 +57,11 @@ problems, namely the following:
 - If the date and time are in two separate columns.
 - If the user wants to change the timezone of the data (by using the
   arguments original_tz and target_tz).
-- If the user wants to change the sampling period directly. Each sample
-  of the result is stamped with the start of its interval: with a
-  sampling of 15 minutes, the minutes 00:00 to 00:14 form the sample
-  00:00, so a complete day runs from 00:00 to 23:45.
+- If the user wants to change the sampling period directly. In the
+  result of import_raw_activity_data, each sample is stamped with the
+  start of its interval: with a sampling of 15 minutes, the minutes
+  00:00 to 00:14 form the sample 00:00, so a complete day runs from
+  00:00 to 23:45.
 - If the user wants to remove the dates that do not contains a whole day
   recording by using trim_first_day or trim_last_day or
   trim_middle_days. If one of these arguments is TRUE, then the function
@@ -89,7 +90,7 @@ data <- import_raw_activity_data(destination,
   trim_last_day = TRUE,
   verbose = TRUE
 )
-#> [1] "Reading the CSV file /tmp/RtmpfFntPx/516b_2.csv"
+#> [1] "Reading the CSV file /tmp/RtmpTVuq5V/516b_2.csv"
 #> Removing the following columns because they are not numeric
 #> [1] "First data points ... "
 #>              datetime Motion.Index Steps
@@ -111,8 +112,8 @@ about the data loading process. We particularly mention the following
 output: Minimum Required number of samples per day 76. The 76 is
 obtained by computing 80% of the hypothetical data samples. In fact, if
 the sampling period is 15 min, then we are supposed to have 96 samples
-per day. 80% of the 96 samples is equal to 76, therefore, days with less
-than 76 data points are removed.
+per day. 80% of the 96 samples is 76.8, which is rounded down to 76:
+days with less than 76 data points are removed.
 
 ## Checking if the data is digiRhythm friendly
 
@@ -120,10 +121,14 @@ Imposing a specific format on the dataset is a design choice. We wanted
 to avoid future possible errors that might happen when user use the
 library. A digiRhythm friendly dataset has the following properties: -
 It has at least two columns. - The first column should be of a POSIX
-format (datetime). - All other columns should be numeric. - The dataset
-should contain at least 2 days. With less, the function gives a warning:
-the DFC cannot be computed, but the other functions work. The DFC itself
-needs as many days as its rolling window, 7 by default.
+format (datetime). - All other columns should be numeric.
+
+A dataset that meets these conditions but holds less than 2 days is
+still friendly: the function returns TRUE and gives a warning, because
+the DFC cannot be computed on it. The DFC needs as many days as its
+rolling window, 7 by default. The other functions run on such data, but
+some need more to give a result: the diurnality index of a day, for
+example, needs the night that follows it.
 
 The function \[is_dgm_friendly()\] returns a boolean. If verbose is set
 to TRUE, it will output details about why or why not the data is not
@@ -172,6 +177,10 @@ some algorithms like the degree of functional coupling. The library
 offers resampling function as it is useful in this case. However, here
 are two considerations:
 
+- Unlike import_raw_activity_data, resample_dgm stamps each sample of
+  its result with the time of the last observation of the interval:
+  1-minute data resampled to 15 minutes give the samples 00:14, 00:29,
+  and so on.
 - The sampling period can be increased but not decreased. For instance,
   we can transform data from 1 min sampling period to 15 minutes
   sampling period.

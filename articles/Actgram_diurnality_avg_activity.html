@@ -93,7 +93,7 @@ result with balanced day and night activity is 0.</p></li>
 remove the outliers and resample it to 15 min. We choose one activity to
 study.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/nasserdr/DigiRhythm-R-Package" class="external-link">digiRhythm</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://nasserdr.github.io/DigiRhythm-R-Package/">digiRhythm</a></span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">digiRhythm</span><span class="fu">::</span><span class="va"><a href="../reference/df691b_1.html">df691b_1</a></span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/remove_activity_outliers.html">remove_activity_outliers</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/resample_dgm.html">resample_dgm</a></span><span class="op">(</span><span class="va">data</span>, <span class="fl">15</span><span class="op">)</span></span>

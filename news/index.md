@@ -4,10 +4,11 @@
 
 Version 3.0.0 corrects the computation of DFC and HP and several other
 functions, after an audit of
-[`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md) by Abu
-Zar Shafiullah (Thünen Institute, 11 November 2026). Several results
-change: each entry gives the size of the change where it was measured.
-The package now has a test suite and requires R 4.2.0 or later.
+[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+by Abu Zar Shafiullah (Thünen Institute, 11 November 2026). Several
+results change: each entry gives the size of the change where it was
+measured. The package now has a test suite and requires R 4.2.0 or
+later.
 
 ### The harmonic cutoff in `dfc()`
 
@@ -30,12 +31,12 @@ The package now has a test suite and requires R 4.2.0 or later.
   change, it was 0.427. Mean DFC is 0.987 at every cutoff, against 0.973
   before.
 - The plot of
-  [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md)
+  [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md)
   labels the first 12 harmonics only.
 - With missing samples the spectrum ends below the limit of the
   sampling. Only the harmonics that the spectrum reaches are labelled as
   harmonic.
-- [`highest_possible_harm_cutoff()`](https://nasserdr.github.io/digiRhythm/reference/highest_possible_harm_cutoff.md)
+- [`highest_possible_harm_cutoff()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/highest_possible_harm_cutoff.md)
   is no longer capped at harmonic 1000, which was too low for samplings
   under one minute.
 
@@ -53,8 +54,9 @@ The package now has a test suite and requires R 4.2.0 or later.
   computed without notice, which lowered HP. With the new argument
   `allow_missing_days = TRUE` it is computed from its other days, with a
   warning that names the missing days.
-- An incomplete first or last day of the data is dropped, with a
-  message.
+- A first or last day of the data whose coverage is under `min_coverage`
+  is dropped before the windows are formed, with a message. With the
+  default, that is any first or last day with a missing sample.
 
 ### Output of `dfc()`
 
@@ -67,7 +69,8 @@ The package now has a test suite and requires R 4.2.0 or later.
   and `calculable` is `FALSE` (reported by Abu Zar Shafiullah).
 - The y axis of the plot is labelled “Ratio” instead of “Percentage”:
   DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).
-- With `verbose = FALSE` nothing is printed.
+- With `verbose = FALSE` the data preview and the progress of the
+  windows are no longer printed.
 
 ### Changes in `import_raw_activity_data()`
 
@@ -85,100 +88,161 @@ The package now has a test suite and requires R 4.2.0 or later.
 ### Changes in the plot functions
 
 - `save = NULL` is the default in
-  [`actogram()`](https://nasserdr.github.io/digiRhythm/reference/actogram.md),
-  [`daily_average_activity()`](https://nasserdr.github.io/digiRhythm/reference/daily_average_activity.md),
-  [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md),
-  [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md)
+  [`actogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/actogram.md),
+  [`daily_average_activity()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_average_activity.md),
+  [`daily_activity_wrap_plot()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_activity_wrap_plot.md),
+  [`diurnality()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality.md)
   and
-  [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md):
+  [`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md):
   no file is written unless a name is given. Before,
-  [`actogram()`](https://nasserdr.github.io/digiRhythm/reference/actogram.md)
+  [`actogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/actogram.md)
   wrote “actogram.tiff” on every call and
-  [`daily_average_activity()`](https://nasserdr.github.io/digiRhythm/reference/daily_average_activity.md)
+  [`daily_average_activity()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_average_activity.md)
   had no default.
-- [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md)
+- [`daily_activity_wrap_plot()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_activity_wrap_plot.md)
   saves the plot when `save` is given. Before, the argument was ignored.
-- [`actogram()`](https://nasserdr.github.io/digiRhythm/reference/actogram.md)
+- [`actogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/actogram.md)
   and
-  [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md)
+  [`daily_activity_wrap_plot()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_activity_wrap_plot.md)
   show the times in the time zone of the data instead of CET.
-- [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md)
+- [`daily_activity_wrap_plot()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_activity_wrap_plot.md)
   places each sample by its time of day. Before, it assumed 96 samples
   in every day, so the days after a clock change or a gap were drawn
   shifted.
-- [`daily_average_activity()`](https://nasserdr.github.io/digiRhythm/reference/daily_average_activity.md)
+- [`daily_average_activity()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_average_activity.md)
   selects the days in the time zone of the data instead of UTC.
 
 ### Corrections
 
-- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): a
-  rolling window now contains all its days. In version 2.5 on GitHub the
-  last day of each window contributed only its first sample, so DFC and
-  HP were computed on 6 days. Values computed with 2.5 change.
-- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): one
-  window per possible start day. The last two windows were missing: 15
-  days with a 7-day window gave 7 windows instead of 9 (reported by Abu
-  Zar Shafiullah).
-- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): the
-  rows of the input are sorted by time first. Data in reverse order
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  a rolling window now contains all its days. In version 2.5 on GitHub
+  the last day of each window contributed only its first sample, so DFC
+  and HP were computed on 6 days. Values computed with 2.5 change.
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  one window per possible start day. The last two windows were missing:
+  15 days with a 7-day window gave 7 windows instead of 9 (reported by
+  Abu Zar Shafiullah).
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  the rows of the input are sorted by time first. Data in reverse order
   stopped with an error (reported by Abu Zar Shafiullah). Rows without a
   timestamp are dropped.
-- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md) and
-  [`df_act_info()`](https://nasserdr.github.io/digiRhythm/reference/df_act_info.md):
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  and
+  [`df_act_info()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/df_act_info.md):
   days are counted in the time zone of the data instead of UTC. Data in
   local time no longer start one day early.
-- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): the
-  expected number of samples per day is counted on the sampling grid,
-  which does not depend on how the system converts a local midnight that
-  a clock change removes.
-- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md):
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  the expected number of samples per day is counted on the sampling
+  grid, which does not depend on how the system converts a local
+  midnight that a clock change removes.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md):
   the time offset of the periodogram used the frequency where the
   Lomb-Scargle formula uses twice the frequency, so the power depended
   on the starting date and time of the data. The same line is in `lsp()`
   of the lomb package (2.5.0), from which the function was adapted.
   Powers change slightly, and HP with them.
-- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md):
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md):
   at the Nyquist frequency (`harm_cutoff = 48` with 15-minute data) the
   sine term is left out when its denominator is no larger than the
   rounding error.
-- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md)
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md)
   no longer prints the data check on every call.
-- [`is_dgm_friendly()`](https://nasserdr.github.io/digiRhythm/reference/is_dgm_friendly.md):
+- [`is_dgm_friendly()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/is_dgm_friendly.md):
   returns `FALSE` instead of stopping with an error when the first
   column is not a datetime, and returns `FALSE` when a column after the
   first is not numeric. Data with less than 2 days are accepted with a
   warning, so the functions other than
-  [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md) work
-  on them. Data without any day are rejected. Days are counted in the
-  time zone of the data.
-- [`remove_activity_outliers()`](https://nasserdr.github.io/digiRhythm/reference/remove_activity_outliers.md):
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  work on them. Data without any day are rejected. Days are counted in
+  the time zone of the data.
+- [`remove_activity_outliers()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/remove_activity_outliers.md):
   an outlier is replaced by the mean of the values that are not
   outliers. Before, the mean included the outliers themselves. Missing
   values no longer stop the function and are kept.
-- [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md)
+- [`diurnality()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality.md)
   and
-  [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md):
+  [`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md):
   day and night activity are the mean of the samples of each period.
   Before, the sum was divided by a theoretical number of samples that
   did not match the samples selected, so constant activity gave 0.0011
   instead of 0. On the example data the values change by up to 0.0011
   for
-  [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md)
+  [`diurnality()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality.md)
   and up to 0.015 for
-  [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md).
-- [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md):
+  [`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md).
+- [`diurnality()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality.md):
   the last day of the data is no longer reported, because its night
   lacks the following morning. On the example data that value was 0.446,
   against 0.11 the day before. Minutes in `night_time` are taken into
   account.
-- [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md):
+- [`diurnality()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality.md):
   each night sample is assigned to its night by the clock. Before, the
   timestamps were moved back by a fixed duration, so on the day of the
   spring clock change the first hour of the night fell on the previous
   date and was lost.
-- [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md)
+- [`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md)
   no longer stops when a day is missing in the data.
-- [`resample_dgm()`](https://nasserdr.github.io/digiRhythm/reference/resample_dgm.md):
+- [`resample_dgm()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/resample_dgm.md):
   a `NULL` sampling gives a clear error, and data sampled in hours can
   be resampled. The current sampling was read as 1 minute for hourly
   data.
+
+## digiRhythm 2.5
+
+Never released on CRAN. Date handling in
+[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+changed after an update of lubridate. This version computed each window
+on 6 days instead of 7, which version 3.0.0 corrects.
+
+## digiRhythm 2.4
+
+CRAN release: 2024-12-19
+
+Correction of a build problem on one of the CRAN check systems.
+
+## digiRhythm 2.3
+
+CRAN release: 2024-11-07
+
+`sliding_DI()` renamed
+[`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md).
+
+## digiRhythm 2.2
+
+CRAN release: 2024-07-31
+
+[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+passed the default sampling to the periodogram whatever the user gave.
+Corrected.
+
+## digiRhythm 2.1
+
+CRAN release: 2024-07-25
+
+Correction in the periodogram plot. Code restyled.
+
+## digiRhythm 2.0
+
+CRAN release: 2024-07-16
+
+Rolling window of any length from 2 days in
+[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md),
+no longer fixed at 7.
+
+## digiRhythm 1.2
+
+CRAN release: 2024-04-04
+
+Maintainer and build updates.
+
+## digiRhythm 1.1
+
+CRAN release: 2022-11-15
+
+Updates for a new version of R. Fonts and colours of the plots.
+
+## digiRhythm 1.0
+
+CRAN release: 2022-08-12
+
+First release on CRAN.

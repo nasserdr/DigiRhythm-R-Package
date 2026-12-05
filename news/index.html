@@ -60,7 +60,7 @@
 <ul><li>The result has two new columns, <code>samples</code> and <code>coverage</code>: the number of samples of each window and its share of the expected number. The expected number follows the clock, so a day shortened or lengthened by a clock change counts as complete.</li>
 <li>New argument <code>min_coverage</code>, default 1. A window with any missing sample gets <code>NA</code> for DFC and HP, with one warning that gives the number of windows left out and the lowest coverage. Lower <code>min_coverage</code> to compute windows with scattered missing samples.</li>
 <li>A window that lacks a whole day gets <code>NA</code>. In earlier versions it was computed without notice, which lowered HP. With the new argument <code>allow_missing_days = TRUE</code> it is computed from its other days, with a warning that names the missing days.</li>
-<li>An incomplete first or last day of the data is dropped, with a message.</li>
+<li>A first or last day of the data whose coverage is under <code>min_coverage</code> is dropped before the windows are formed, with a message. With the default, that is any first or last day with a missing sample.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="output-of-dfc-3-0-0">Output of <code>dfc()</code>
@@ -68,7 +68,7 @@
 <ul><li>The spectrum returned in <code>$spec</code> has named columns: <code>fromtodate</code>, <code>sample</code>, <code>freq</code>, <code>power</code>, <code>pvalue</code>. <code>freq</code> is the frequency in cycles per day. Before, the columns had no names and the frequency was the bin number divided by 7 whatever the window length (reported by Abu Zar Shafiullah).</li>
 <li>New column <code>calculable</code>. When no frequency is significant, DFC is <code>NA</code> and <code>calculable</code> is <code>FALSE</code> (reported by Abu Zar Shafiullah).</li>
 <li>The y axis of the plot is labelled “Ratio” instead of “Percentage”: DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).</li>
-<li>With <code>verbose = FALSE</code> nothing is printed.</li>
+<li>With <code>verbose = FALSE</code> the data preview and the progress of the windows are no longer printed.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-in-import_raw_activity_data-3-0-0">Changes in <code>import_raw_activity_data()</code>
@@ -124,6 +124,42 @@
 <li>
 <code><a href="../reference/resample_dgm.html">resample_dgm()</a></code>: a <code>NULL</code> sampling gives a clear error, and data sampled in hours can be resampled. The current sampling was read as 1 minute for hourly data.</li>
 </ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.5" id="digirhythm-25">digiRhythm 2.5<a class="anchor" aria-label="anchor" href="#digirhythm-25"></a></h2>
+<p>Never released on CRAN. Date handling in <code><a href="../reference/dfc.html">dfc()</a></code> changed after an update of lubridate. This version computed each window on 6 days instead of 7, which version 3.0.0 corrects.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.4" id="digirhythm-24">digiRhythm 2.4<a class="anchor" aria-label="anchor" href="#digirhythm-24"></a></h2><p class="text-muted">CRAN release: 2024-12-19</p>
+<p>Correction of a build problem on one of the CRAN check systems.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.3" id="digirhythm-23">digiRhythm 2.3<a class="anchor" aria-label="anchor" href="#digirhythm-23"></a></h2><p class="text-muted">CRAN release: 2024-11-07</p>
+<p><code>sliding_DI()</code> renamed <code><a href="../reference/diurnality_customTimes.html">diurnality_customTimes()</a></code>.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.2" id="digirhythm-22">digiRhythm 2.2<a class="anchor" aria-label="anchor" href="#digirhythm-22"></a></h2><p class="text-muted">CRAN release: 2024-07-31</p>
+<p><code><a href="../reference/dfc.html">dfc()</a></code> passed the default sampling to the periodogram whatever the user gave. Corrected.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.1" id="digirhythm-21">digiRhythm 2.1<a class="anchor" aria-label="anchor" href="#digirhythm-21"></a></h2><p class="text-muted">CRAN release: 2024-07-25</p>
+<p>Correction in the periodogram plot. Code restyled.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.0" id="digirhythm-20">digiRhythm 2.0<a class="anchor" aria-label="anchor" href="#digirhythm-20"></a></h2><p class="text-muted">CRAN release: 2024-07-16</p>
+<p>Rolling window of any length from 2 days in <code><a href="../reference/dfc.html">dfc()</a></code>, no longer fixed at 7.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2" id="digirhythm-12">digiRhythm 1.2<a class="anchor" aria-label="anchor" href="#digirhythm-12"></a></h2><p class="text-muted">CRAN release: 2024-04-04</p>
+<p>Maintainer and build updates.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1" id="digirhythm-11">digiRhythm 1.1<a class="anchor" aria-label="anchor" href="#digirhythm-11"></a></h2><p class="text-muted">CRAN release: 2022-11-15</p>
+<p>Updates for a new version of R. Fonts and colours of the plots.</p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0" id="digirhythm-10">digiRhythm 1.0<a class="anchor" aria-label="anchor" href="#digirhythm-10"></a></h2><p class="text-muted">CRAN release: 2022-08-12</p>
+<p>First release on CRAN.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
