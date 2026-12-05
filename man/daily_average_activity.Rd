@@ -4,7 +4,7 @@
 \alias{daily_average_activity}
 \title{Plot daily average over a period of time for a specific variable.}
 \usage{
-daily_average_activity(df, activity, activity_alias, start, end, save)
+daily_average_activity(df, activity, activity_alias, start, end, save = NULL)
 }
 \arguments{
 \item{df}{The dataframe containing the activity data}

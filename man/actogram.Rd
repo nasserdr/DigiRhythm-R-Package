@@ -4,7 +4,7 @@
 \alias{actogram}
 \title{Plot a an single actogram over a period of time for a specific variable}
 \usage{
-actogram(df, activity, activity_alias, start, end, save = "actogram")
+actogram(df, activity, activity_alias, start, end, save = NULL)
 }
 \arguments{
 \item{df}{The dataframe containing the activity data}

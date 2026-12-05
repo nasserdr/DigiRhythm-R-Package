@@ -38,14 +38,14 @@ daily_average_activity <- function(
     activity_alias,
     start,
     end,
-    save) {
+    save = NULL) {
   index_col_date = length(df) + 1
   df[, index_col_date] <- lubridate::date(df[,1])
   # data_to_plot <- df %>%
   #   filter(lubridate::date(datetime) >= start) %>%
   #   filter(lubridate::date(datetime) <= end)
 
-  data_to_plot <- df[as.Date(df[,1]) >= start & as.Date(df[,1]) <= end, ]
+  data_to_plot <- df[df[, index_col_date] >= start & df[, index_col_date] <= end, ]
   index_col_time <- length(data_to_plot) + 1
   data_to_plot$time <- format(data_to_plot[,1], format = "%H:%M")
 
