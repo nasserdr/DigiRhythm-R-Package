@@ -11,8 +11,11 @@
 #' @param data a digiRhythm friendly dataframe of only two columns
 #' @param sampling the sampling period in minutes. default = 15 min.
 #' @param alpha the statistical significance for the false alarm
-#' @param harm_cutoff the order of the highest harmonic needed to be considered.
-#' An integer equal to 1, 2, 3, ... Default is 12.
+#' @param harm_cutoff The highest harmonic of 24 hours that is taken into
+#' account: harmonics up to it are labelled as harmonic. Default is NULL: the full spectrum up to the
+#' limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
+#' (1999) and Berger et al. (2003), with a message. Fuchs et al. (2022) used
+#' 13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.
 #' @param plot if TRUE, the LSP will be plotted
 #' @param extra_info_plot if True, extra information will be shown on the plot
 #'
@@ -33,7 +36,7 @@
 #'
 lomb_scargle_periodogram <- function(data,
                                      alpha = 0.01,
-                                     harm_cutoff = 12,
+                                     harm_cutoff = NULL,
                                      sampling = 15,
                                      plot = TRUE,
                                      extra_info_plot = TRUE) {
@@ -43,6 +46,10 @@ lomb_scargle_periodogram <- function(data,
   }
 
   theoretical_cutoff <- highest_possible_harm_cutoff(sampling)
+  if (is.null(harm_cutoff)) {
+    harm_cutoff <- theoretical_cutoff
+    full_spectrum_message(harm_cutoff, sampling)
+  }
 
   # Check if the needed cutoff harmonic is bigger than the theoretical cutoff
   if (harm_cutoff > theoretical_cutoff) {
@@ -196,7 +203,8 @@ lomb_scargle_periodogram <- function(data,
   hdata <- lsp_data %>%
     filter(status_harmonic == "Harmonic") %>%
     select(frequency_hz, power, period_hours) %>%
-    mutate(new_h = paste(round(period_hours, digits = 2), "h"))
+    mutate(new_h = paste(round(period_hours, digits = 2), "h")) %>%
+    utils::head(12)
 
   if (plot) {
     p <- ggplot(

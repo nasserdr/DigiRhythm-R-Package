@@ -27,8 +27,12 @@
 #' the Lomb Scargle Periodogram is computed.
 #' @param alpha The significance level that should be used to determine the
 #' significant frequency component.
-#' @param harm_cutoff the order of the highest harmonic needed to be considered.
-#' An integer equal to 1, 2, 3, ... Default is 12.
+#' @param harm_cutoff The highest harmonic of 24 hours that is taken into
+#' account: the sums behind DFC and HP include the frequencies up to
+#' harm_cutoff cycles per day. Default is NULL: the full spectrum up to the
+#' limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
+#' (1999) and Berger et al. (2003), with a message. Fuchs et al. (2022) used
+#' 13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.
 #' @param rolling_window The rolling window used to compute the LSP. Default is
 #' 7 days.
 #' @param plot if TRUE, the DFC/HP plot will be shown.
@@ -54,6 +58,26 @@
 #' as in the given argument @sampling
 #' Missing days are not permitted. If you have data with half day, it should be
 #' removed.
+#'
+#' @references
+#' Scheibe, K.-M., Berger, A., Langbein, J., Streich, W. J., & Eichhorn, K.
+#' (1999). Comparative analysis of ultradian and circadian behavioural rhythms
+#' for diagnosis of biorhythmic state of animals. Biological Rhythm Research,
+#' 30(2), 216-233.
+#'
+#' Berger, A., Scheibe, K.-M., Michaelis, S., & Streich, W. J. (2003).
+#' Evaluation of living conditions of free-ranging animals by automated
+#' chronobiological analysis of behavior. Behavior Research Methods,
+#' Instruments, & Computers, 35(3), 458-466.
+#'
+#' Fuchs, P., Adrion, F., Shafiullah, A. Z. M., Bruckmaier, R. M., &
+#' Umstätter, C. (2022). Detecting ultra- and circadian activity rhythms of
+#' dairy cows in automatic milking systems using the degree of functional
+#' coupling: a pilot study. Frontiers in Animal Science, 3, 839906.
+#'
+#' Nasser, H.-R., Cockburn, M., & Schneider, M. (2025). DigiRhythm: An R
+#' package for evaluating circadian rhythmicity in animals using the degree of
+#' functional coupling. SoftwareX, 30, 102184.
 #'
 #' @import ggplot2
 #' @importFrom lubridate date
@@ -81,7 +105,7 @@ dfc <- function(
     activity,
     sampling = 15, # in minutes
     alpha = 0.05,
-    harm_cutoff = 12,
+    harm_cutoff = NULL,
     rolling_window = 7,
     plot = TRUE,
     plot_harmonic_part = TRUE,
@@ -89,6 +113,11 @@ dfc <- function(
     plot_lsp = TRUE,
     min_coverage = 1,
     allow_missing_days = FALSE) {
+
+  if (is.null(harm_cutoff)) {
+    harm_cutoff <- highest_possible_harm_cutoff(sampling)
+    full_spectrum_message(harm_cutoff, sampling)
+  }
 
   data <- as.data.frame(data, row.names = NULL)
 
@@ -175,8 +204,6 @@ dfc <- function(
       )
     }
 
-    samples_per_day <- 24 * 60 / sampling # The number of data points per day
-
     w <- index_start_day:index_end_day
     samples <- sum(day_samples[w])
     coverage <- samples / sum(day_expected[w])
@@ -214,16 +241,7 @@ dfc <- function(
     # p = [1.0 - pow(1.0 - math.exp(-x), 2.0 * nout / ofac) for x in py]
 
 
-    # Adjusting the length of the vectors in case of missing data.
-    # In case of no missing data, I expect 96 samples (if sampling = 15 min),
-    # Therefore, I expect all other vector having 96 cells
-    if (length(lsp$lsp_data$power) < samples_per_day) {
-      len <- length(lsp$lsp_data$power)
-      expy <- exp(-lsp$lsp_data$power)
-    } else {
-      len <- samples_per_day
-      expy <- exp(-lsp$lsp_data$power[1:len])
-    }
+    len <- sum(lsp$lsp_data$frequency_hz * 86400 <= harm_cutoff + 1e-8)
 
     lsp_data <- lsp$lsp_data[1:len, ]
     harm_power <- lsp_data$power[
