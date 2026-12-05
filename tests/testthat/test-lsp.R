@@ -77,3 +77,10 @@ test_that("harmonics beyond the grid of gappy data are not labelled", {
   expect_equal(cpd, seq_along(cpd))
   expect_lt(max(cpd), 48)
 })
+
+test_that("a spectrum too short for any harmonic has no harmonic bin", {
+  data <- make_signal(days = 7)
+  data <- data[round(seq(1, nrow(data), length.out = 8)), ]
+  res <- suppressMessages(run_lsp(data))$lsp_data
+  expect_true(all(res$status_harmonic == "Non-Harmonic"))
+})

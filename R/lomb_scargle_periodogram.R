@@ -119,7 +119,7 @@ lomb_scargle_periodogram <- function(data,
 
   # Replace the frequencies that are the nearest to the harmonic corresponding
   # frequencies by the actual harmonic frequencies. #24h,12h, 8h, ....
-  harmonic_periods_seconds <- 24 * 3600 / seq(1, used_harmonic_cutoff)
+  harmonic_periods_seconds <- 24 * 3600 / seq_len(used_harmonic_cutoff)
 
   harmonics_frequencies_hz <- 1 / harmonic_periods_seconds
 
@@ -178,7 +178,7 @@ lomb_scargle_periodogram <- function(data,
   lsp_data <- lsp_data %>% mutate(period_seconds = (1 / frequency_hz))
   lsp_data <- lsp_data %>% mutate(period_hours = period_seconds / 3600)
 
-  harmonic_periods <- 24 / seq(1, used_harmonic_cutoff) # 24h, 12h, 8h, ....
+  harmonic_periods <- 24 / seq_len(used_harmonic_cutoff) # 24h, 12h, 8h, ....
   l <- lapply(harmonic_periods, function(x) {
     which.min(abs(x - lsp_data$period_hours))
   })
