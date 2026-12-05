@@ -16,14 +16,14 @@ Version 3.0.0 corrects the computation of DFC and HP and several other functions
 * The result has two new columns, `samples` and `coverage`: the number of samples of each window and its share of the expected number. The expected number follows the clock, so a day shortened or lengthened by a clock change counts as complete.
 * New argument `min_coverage`, default 1. A window with any missing sample gets `NA` for DFC and HP, with one warning that gives the number of windows left out and the lowest coverage. Lower `min_coverage` to compute windows with scattered missing samples.
 * A window that lacks a whole day gets `NA`. In earlier versions it was computed without notice, which lowered HP. With the new argument `allow_missing_days = TRUE` it is computed from its other days, with a warning that names the missing days.
-* An incomplete first or last day of the data is dropped, with a message.
+* A first or last day of the data whose coverage is under `min_coverage` is dropped before the windows are formed, with a message. With the default, that is any first or last day with a missing sample.
 
 ## Output of `dfc()`
 
 * The spectrum returned in `$spec` has named columns: `fromtodate`, `sample`, `freq`, `power`, `pvalue`. `freq` is the frequency in cycles per day. Before, the columns had no names and the frequency was the bin number divided by 7 whatever the window length (reported by Abu Zar Shafiullah).
 * New column `calculable`. When no frequency is significant, DFC is `NA` and `calculable` is `FALSE` (reported by Abu Zar Shafiullah).
 * The y axis of the plot is labelled "Ratio" instead of "Percentage": DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).
-* With `verbose = FALSE` nothing is printed.
+* With `verbose = FALSE` the data preview and the progress of the windows are no longer printed.
 
 ## Changes in `import_raw_activity_data()`
 

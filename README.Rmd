@@ -82,7 +82,9 @@ Compare HP values only between analyses that used the same cutoff.
 
 - A window with a missing sample is not computed by default: its DFC and HP are
   `NA`, and the columns `samples` and `coverage` show how much data it had.
-  `min_coverage` and `allow_missing_days` relax this.
+  `min_coverage` and `allow_missing_days` relax this. A first or last day of
+  the data that is incomplete is dropped before the windows are formed, with a
+  message, so the remaining data must still cover the rolling window.
 - Days are taken in the time zone of the data. A day shortened or lengthened by
   a daylight saving change counts as complete. Such a change is part of the
   data: the routine of the animals moves by one hour against the elapsed time.
@@ -90,7 +92,8 @@ Compare HP values only between analyses that used the same cutoff.
 
 ## Version history
 
-- **3.0.0** (this repository): corrections of the window count, the harmonic
+- **3.0.0** (in preparation in this repository; the version number in
+  `DESCRIPTION` is set at the release): corrections of the window count, the harmonic
   cutoff, missing data, time zones, the diurnality index and the import, with a
   test suite. Several results change. See [NEWS.md](NEWS.md) for every change
   and its size.
@@ -101,8 +104,10 @@ Compare HP values only between analyses that used the same cutoff.
 
 The vignettes cover loading and preparing data, the DFC and HP, the actogram,
 the average activity, the diurnality index and the daily activity plots. They
-are available on [CRAN](https://cran.r-project.org/package=digiRhythm) and with
-`browseVignettes("digiRhythm")`.
+are available on [CRAN](https://cran.r-project.org/package=digiRhythm) for the
+released version. `browseVignettes("digiRhythm")` lists them for a copy installed
+from CRAN; an installation from this repository does not build them unless
+`build_vignettes = TRUE` is passed to `remotes::install_github()`.
 
 ## References
 
