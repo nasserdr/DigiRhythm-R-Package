@@ -53,3 +53,10 @@ test_that("custom times work when a day is missing", {
   data <- drop_days(df516b_2, 10)
   expect_no_error(quiet_plot(diurnality_customTimes(data, "Motion.Index", timedata)))
 })
+
+test_that("the night of a clock change keeps its first hour", {
+  data <- make_signal(days = 10, start = "2024-03-27", tz = "Europe/Zurich")
+  data$activity <- ifelse(format(data$datetime, "%H") == "18", 10, 0)
+  res <- quiet_plot(diurnality(data, "activity"))$data
+  expect_equal(res$diurnality, rep(-1, 10))
+})

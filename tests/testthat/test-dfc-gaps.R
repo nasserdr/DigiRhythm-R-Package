@@ -56,12 +56,25 @@ test_that("windows with missing samples are left out unless min_coverage allows 
   expect_false(anyNA(run_dfc(data, min_coverage = 0.5)$data$dfc))
 })
 
-test_that("a day shortened by a clock change is complete", {
+test_that("days shortened or lengthened by a clock change are complete", {
   data <- make_signal(days = 10, start = "2024-03-27", tz = "Europe/Zurich")
   res <- run_dfc(data)$data
   expect_equal(res$coverage, rep(1, nrow(res)))
   expect_equal(res$samples[1], 7 * 96 - 4)
   expect_false(anyNA(res$dfc))
+
+  data <- make_signal(days = 10, start = "2024-10-23", tz = "Europe/Zurich")
+  res <- run_dfc(data)$data
+  expect_equal(res$coverage, rep(1, nrow(res)))
+  expect_equal(res$samples[1], 7 * 96 + 4)
+})
+
+test_that("a clock change at midnight does not leave windows out", {
+  for (start in c("2024-09-04", "2024-04-03")) {
+    res <- run_dfc(make_signal(days = 10, start = start, tz = "America/Santiago"))$data
+    expect_equal(res$coverage, rep(1, nrow(res)))
+    expect_false(anyNA(res$dfc))
+  }
 })
 
 test_that("a day without activity values counts as a missing day", {
