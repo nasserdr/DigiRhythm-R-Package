@@ -6,7 +6,7 @@ specified activity column
 ## Usage
 
 ``` r
-actogram(df, activity, activity_alias, start, end, save = "actogram")
+actogram(df, activity, activity_alias, start, end, save = NULL)
 ```
 
 ## Arguments

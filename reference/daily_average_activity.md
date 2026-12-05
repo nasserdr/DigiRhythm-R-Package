@@ -6,7 +6,7 @@ of the specified activity column
 ## Usage
 
 ``` r
-daily_average_activity(df, activity, activity_alias, start, end, save)
+daily_average_activity(df, activity, activity_alias, start, end, save = NULL)
 ```
 
 ## Arguments

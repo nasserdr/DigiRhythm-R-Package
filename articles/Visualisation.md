@@ -55,7 +55,7 @@ my_daily_wrap_plot <- daily_activity_wrap_plot(data, activity,
   end,
   sampling_rate,
   ncols,
-  save = Null
+  save = NULL
 )
 ```
 

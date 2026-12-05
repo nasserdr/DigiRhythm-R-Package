@@ -14,7 +14,7 @@ daily_activity_wrap_plot(
   end,
   sampling_rate,
   ncols,
-  save = "daily_wrap_plot"
+  save = NULL
 )
 ```
 
@@ -68,11 +68,9 @@ activity_alias <- "Motion Index"
 start <- "2020-05-01" # year-month-day
 end <- "2020-05-07" # year-month-day
 ncols <- 3
-sampling_rate <- 30
+sampling_rate <- 15
 my_dwp <- daily_activity_wrap_plot(
   df, activity, activity_alias, start, end, sampling_rate,
   ncols
 )
-#> Warning: Removed 336 rows containing non-finite outside the scale range
-#> (`stat_align()`).
 ```

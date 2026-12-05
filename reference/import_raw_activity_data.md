@@ -14,8 +14,8 @@ import_raw_activity_data(
   date_format = "%d.%m.%Y",
   time_format = "%H:%M:%S",
   sep = ",",
-  original_tz = "CET",
-  target_tz = "CET",
+  original_tz = "Europe/Zurich",
+  target_tz = "Europe/Zurich",
   sampling = 15,
   trim_first_day = TRUE,
   trim_middle_days = TRUE,
@@ -114,8 +114,8 @@ data <- import_raw_activity_data(
   skipLines = 7,
   act.cols.names = c("Date", "Time", "Motion Index", "Steps"),
   sep = ",",
-  original_tz = "CET",
-  target_tz = "CET",
+  original_tz = "Europe/Zurich",
+  target_tz = "Europe/Zurich",
   date_format = "%d.%m.%Y",
   time_format = "%H:%M:%S",
   sampling = 15,
@@ -141,10 +141,10 @@ data <- import_raw_activity_data(
 #> [1] "Total number of samples is 1440 - Total number of days is 15"
 print(head(data))
 #>              datetime Motion.Index Steps
-#> 1 2020-05-01 00:00:00           47    22
-#> 2 2020-05-01 00:15:00            8     5
-#> 3 2020-05-01 00:30:00           43    14
-#> 4 2020-05-01 00:45:00            5     1
-#> 5 2020-05-01 01:00:00            3     0
+#> 1 2020-05-01 00:00:00            8     5
+#> 2 2020-05-01 00:15:00           43    14
+#> 3 2020-05-01 00:30:00            5     1
+#> 4 2020-05-01 00:45:00            3     0
+#> 5 2020-05-01 01:00:00            0     0
 #> 6 2020-05-01 01:15:00            0     0
 ```

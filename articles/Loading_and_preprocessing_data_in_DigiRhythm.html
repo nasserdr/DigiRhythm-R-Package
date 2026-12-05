@@ -60,7 +60,7 @@
                         <h4 data-toc-skip class="author">Hassan-Roland
 Nasser and Marie Schneider</h4>
             
-            <h4 data-toc-skip class="date">2026-12-04</h4>
+            <h4 data-toc-skip class="date">2026-12-05</h4>
       
 
       <div class="d-none name"><code>Loading_and_preprocessing_data_in_DigiRhythm.Rmd</code></div>
@@ -151,7 +151,7 @@ less than 80% of data.</p>
 <span>  trim_last_day <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Reading the CSV file /tmp/RtmpfqVgYu/516b_2.csv"</span></span>
+<span><span class="co">#&gt; [1] "Reading the CSV file /tmp/Rtmp37Wrys/516b_2.csv"</span></span>
 <span><span class="co">#&gt; Removing the following columns because they are not numeric</span></span>
 <span><span class="co">#&gt; [1] "First data points ... "</span></span>
 <span><span class="co">#&gt;              datetime Motion.Index Steps</span></span>
@@ -209,12 +209,12 @@ lie out of the 2.5 and 97.5 percentiles are considered outliers.</p>
 <code class="sourceCode R"><span><span class="va">data_without_outliers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/remove_activity_outliers.html">remove_activity_outliers</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data_without_outliers</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              datetime Motion.Index Steps</span></span>
-<span><span class="co">#&gt; 1 2020-05-01 00:00:00            0     0</span></span>
-<span><span class="co">#&gt; 2 2020-05-01 00:15:00            7     0</span></span>
-<span><span class="co">#&gt; 3 2020-05-01 00:30:00            3     0</span></span>
-<span><span class="co">#&gt; 4 2020-05-01 00:45:00           39    13</span></span>
-<span><span class="co">#&gt; 5 2020-05-01 01:00:00           37    16</span></span>
-<span><span class="co">#&gt; 6 2020-05-01 01:15:00           33    14</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2020-05-01 00:00:00            7     0</span></span>
+<span><span class="co">#&gt; 2 2020-05-01 00:15:00            3     0</span></span>
+<span><span class="co">#&gt; 3 2020-05-01 00:30:00           39    13</span></span>
+<span><span class="co">#&gt; 4 2020-05-01 00:45:00           37    16</span></span>
+<span><span class="co">#&gt; 5 2020-05-01 01:00:00           33    14</span></span>
+<span><span class="co">#&gt; 6 2020-05-01 01:15:00           12     1</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="resampling-data">Resampling data<a class="anchor" aria-label="anchor" href="#resampling-data"></a>
@@ -244,12 +244,12 @@ all make sense.</li>
 <code class="sourceCode R"><span><span class="va">resampled_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/resample_dgm.html">resample_dgm</a></span><span class="op">(</span><span class="va">data</span>, new_sampling <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">resampled_data</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              datetime Motion.Index Steps</span></span>
-<span><span class="co">#&gt; 1 2020-05-01 00:00:00            0     0</span></span>
-<span><span class="co">#&gt; 2 2020-05-01 00:15:00            7     0</span></span>
-<span><span class="co">#&gt; 3 2020-05-01 00:30:00            3     0</span></span>
-<span><span class="co">#&gt; 4 2020-05-01 00:45:00           39    13</span></span>
-<span><span class="co">#&gt; 5 2020-05-01 01:00:00           37    16</span></span>
-<span><span class="co">#&gt; 6 2020-05-01 01:15:00           33    14</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2020-05-01 00:00:00            7     0</span></span>
+<span><span class="co">#&gt; 2 2020-05-01 00:15:00            3     0</span></span>
+<span><span class="co">#&gt; 3 2020-05-01 00:30:00           39    13</span></span>
+<span><span class="co">#&gt; 4 2020-05-01 00:45:00           37    16</span></span>
+<span><span class="co">#&gt; 5 2020-05-01 01:00:00           33    14</span></span>
+<span><span class="co">#&gt; 6 2020-05-01 01:15:00           12     1</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="periodicity-of-a-dataset">Periodicity of a dataset<a class="anchor" aria-label="anchor" href="#periodicity-of-a-dataset"></a>

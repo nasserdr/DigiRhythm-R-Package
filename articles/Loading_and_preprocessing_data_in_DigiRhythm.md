@@ -86,7 +86,7 @@ data <- import_raw_activity_data(destination,
   trim_last_day = TRUE,
   verbose = TRUE
 )
-#> [1] "Reading the CSV file /tmp/RtmpfqVgYu/516b_2.csv"
+#> [1] "Reading the CSV file /tmp/Rtmp37Wrys/516b_2.csv"
 #> Removing the following columns because they are not numeric
 #> [1] "First data points ... "
 #>              datetime Motion.Index Steps
@@ -150,12 +150,12 @@ lie out of the 2.5 and 97.5 percentiles are considered outliers.
 data_without_outliers <- remove_activity_outliers(data)
 head(data_without_outliers)
 #>              datetime Motion.Index Steps
-#> 1 2020-05-01 00:00:00            0     0
-#> 2 2020-05-01 00:15:00            7     0
-#> 3 2020-05-01 00:30:00            3     0
-#> 4 2020-05-01 00:45:00           39    13
-#> 5 2020-05-01 01:00:00           37    16
-#> 6 2020-05-01 01:15:00           33    14
+#> 1 2020-05-01 00:00:00            7     0
+#> 2 2020-05-01 00:15:00            3     0
+#> 3 2020-05-01 00:30:00           39    13
+#> 4 2020-05-01 00:45:00           37    16
+#> 5 2020-05-01 01:00:00           33    14
+#> 6 2020-05-01 01:15:00           12     1
 ```
 
 ## Resampling data
@@ -186,12 +186,12 @@ are two considerations:
 resampled_data <- resample_dgm(data, new_sampling = 15)
 head(resampled_data)
 #>              datetime Motion.Index Steps
-#> 1 2020-05-01 00:00:00            0     0
-#> 2 2020-05-01 00:15:00            7     0
-#> 3 2020-05-01 00:30:00            3     0
-#> 4 2020-05-01 00:45:00           39    13
-#> 5 2020-05-01 01:00:00           37    16
-#> 6 2020-05-01 01:15:00           33    14
+#> 1 2020-05-01 00:00:00            7     0
+#> 2 2020-05-01 00:15:00            3     0
+#> 3 2020-05-01 00:30:00           39    13
+#> 4 2020-05-01 00:45:00           37    16
+#> 5 2020-05-01 01:00:00           33    14
+#> 6 2020-05-01 01:15:00           12     1
 ```
 
 ## Periodicity of a dataset
