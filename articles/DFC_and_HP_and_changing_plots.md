@@ -53,6 +53,7 @@ function and its output, then we go to the dfc function.
 
 df <- data[1:672, c("datetime", activity)]
 my_lsp <- lomb_scargle_periodogram(df, alpha = 0.01, plot = TRUE)
+#> harm_cutoff not set: using the full spectrum up to harmonic 48, the limit for a sampling of 15 minutes, as in Scheibe et al. (1999) and Berger et al. (2003). Other studies stop earlier: harm_cutoff = 13 in Fuchs et al. (2022) and harm_cutoff = 12 in Nasser et al. (2025). HP depends strongly on this choice. Set harm_cutoff to compare with them.
 #> Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
 #> ℹ Please use the `linewidth` argument instead.
 #> ℹ The deprecated feature was likely used in the digiRhythm package.
@@ -130,12 +131,12 @@ object. We illustrate this in the below code:
 
 head(my_dfc$data)
 #>         from         to       dfc        hp samples coverage calculable
-#> 1 2020-08-25 2020-08-29 0.3615872 0.3615872     480        1       TRUE
-#> 2 2020-08-26 2020-08-30 0.2794376 0.2794376     480        1       TRUE
-#> 3 2020-08-27 2020-08-31 0.2707991 0.2707991     480        1       TRUE
-#> 4 2020-08-28 2020-09-01 0.2275634 0.2275634     480        1       TRUE
-#> 5 2020-08-29 2020-09-02 0.2548710 0.2548710     480        1       TRUE
-#> 6 2020-08-30 2020-09-03 0.2913128 0.2913128     480        1       TRUE
+#> 1 2020-08-25 2020-08-29 0.4179283 0.4179283     480        1       TRUE
+#> 2 2020-08-26 2020-08-30 0.3262101 0.3262101     480        1       TRUE
+#> 3 2020-08-27 2020-08-31 0.3233535 0.3233535     480        1       TRUE
+#> 4 2020-08-28 2020-09-01 0.2883422 0.2883422     480        1       TRUE
+#> 5 2020-08-29 2020-09-02 0.3263496 0.3263496     480        1       TRUE
+#> 6 2020-08-30 2020-09-03 0.3807117 0.3807117     480        1       TRUE
 ```
 
 As shown, we can access a dataframe where the first comlumn is the date

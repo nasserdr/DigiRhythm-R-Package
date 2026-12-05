@@ -71,7 +71,7 @@ to: https://cran.r-project.org/web/packages/lomb/</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">lomb_scargle_periodogram</span><span class="op">(</span></span>
 <span>  <span class="va">data</span>,</span>
 <span>  alpha <span class="op">=</span> <span class="fl">0.01</span>,</span>
-<span>  harm_cutoff <span class="op">=</span> <span class="fl">12</span>,</span>
+<span>  harm_cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sampling <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  plot <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  extra_info_plot <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -91,8 +91,11 @@ to: https://cran.r-project.org/web/packages/lomb/</p>
 
 
 <dt id="arg-harm-cutoff">harm_cutoff<a class="anchor" aria-label="anchor" href="#arg-harm-cutoff"></a></dt>
-<dd><p>the order of the highest harmonic needed to be considered.
-An integer equal to 1, 2, 3, ... Default is 12.</p></dd>
+<dd><p>The highest harmonic of 24 hours that is taken into
+account: harmonics up to it are labelled as harmonic. Default is NULL: the full spectrum up to the
+limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
+(1999) and Berger et al. (2003), with a message. Fuchs et al. (2022) used
+13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.</p></dd>
 
 
 <dt id="arg-sampling">sampling<a class="anchor" aria-label="anchor" href="#arg-sampling"></a></dt>

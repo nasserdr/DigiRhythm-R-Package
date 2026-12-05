@@ -23,7 +23,7 @@ dfc(
   activity,
   sampling = 15,
   alpha = 0.05,
-  harm_cutoff = 12,
+  harm_cutoff = NULL,
   rolling_window = 7,
   plot = TRUE,
   plot_harmonic_part = TRUE,
@@ -56,8 +56,12 @@ dfc(
 
 - harm_cutoff:
 
-  the order of the highest harmonic needed to be considered. An integer
-  equal to 1, 2, 3, ... Default is 12.
+  The highest harmonic of 24 hours that is taken into account: the sums
+  behind DFC and HP include the frequencies up to harm_cutoff cycles per
+  day. Default is NULL: the full spectrum up to the limit of the
+  sampling (harmonic 48 for 15 minutes), as in Scheibe et al. (1999) and
+  Berger et al. (2003), with a message. Fuchs et al. (2022) used 13 and
+  Nasser et al. (2025) used 12. HP depends strongly on this choice.
 
 - rolling_window:
 
@@ -106,6 +110,27 @@ data with half day, it should be removed.
 
 DFC \<- SSH / SUMSIG HP \<- SSH / SUMALL
 
+## References
+
+Scheibe, K.-M., Berger, A., Langbein, J., Streich, W. J., & Eichhorn, K.
+(1999). Comparative analysis of ultradian and circadian behavioural
+rhythms for diagnosis of biorhythmic state of animals. Biological Rhythm
+Research, 30(2), 216-233.
+
+Berger, A., Scheibe, K.-M., Michaelis, S., & Streich, W. J. (2003).
+Evaluation of living conditions of free-ranging animals by automated
+chronobiological analysis of behavior. Behavior Research Methods,
+Instruments, & Computers, 35(3), 458-466.
+
+Fuchs, P., Adrion, F., Shafiullah, A. Z. M., Bruckmaier, R. M., &
+Umstätter, C. (2022). Detecting ultra- and circadian activity rhythms of
+dairy cows in automatic milking systems using the degree of functional
+coupling: a pilot study. Frontiers in Animal Science, 3, 839906.
+
+Nasser, H.-R., Cockburn, M., & Schneider, M. (2025). DigiRhythm: An R
+package for evaluating circadian rhythmicity in animals using the degree
+of functional coupling. SoftwareX, 30, 102184.
+
 ## Examples
 
 ``` r
@@ -140,33 +165,33 @@ my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
 #> Processing dates  1970-01-01  until  1970-01-07 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 1 1970-01-01 1970-01-07   1 0.936195986445716     672        1       TRUE
+#> 1 1970-01-01 1970-01-07   1 0.944261825417272     672        1       TRUE
 #> Processing dates  1970-01-02  until  1970-01-08 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 2 1970-01-02 1970-01-08   1 0.933510048031833     672        1       TRUE
+#> 2 1970-01-02 1970-01-08   1 0.942250897058104     672        1       TRUE
 #> Processing dates  1970-01-03  until  1970-01-09 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 3 1970-01-03 1970-01-09   1 0.934898426032701     672        1       TRUE
+#> 3 1970-01-03 1970-01-09   1 0.944089461914963     672        1       TRUE
 #> Processing dates  1970-01-04  until  1970-01-10 
 
-#>         from         to dfc               hp samples coverage calculable
-#> 4 1970-01-04 1970-01-10   1 0.93057068820358     672        1       TRUE
+#>         from         to dfc                hp samples coverage calculable
+#> 4 1970-01-04 1970-01-10   1 0.941865986055787     672        1       TRUE
 #> Processing dates  1970-01-05  until  1970-01-11 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 5 1970-01-05 1970-01-11   1 0.932538212131868     672        1       TRUE
+#> 5 1970-01-05 1970-01-11   1 0.941424020972571     672        1       TRUE
 #> Processing dates  1970-01-06  until  1970-01-12 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 6 1970-01-06 1970-01-12   1 0.927490035557486     672        1       TRUE
+#> 6 1970-01-06 1970-01-12   1 0.937323658082885     672        1       TRUE
 #> Processing dates  1970-01-07  until  1970-01-13 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 7 1970-01-07 1970-01-13   1 0.928489326233319     672        1       TRUE
+#> 7 1970-01-07 1970-01-13   1 0.939480251268458     672        1       TRUE
 #> Processing dates  1970-01-08  until  1970-01-14 
 
 #>         from         to dfc                hp samples coverage calculable
-#> 8 1970-01-08 1970-01-14   1 0.923403254011371     672        1       TRUE
+#> 8 1970-01-08 1970-01-14   1 0.934515566395567     672        1       TRUE
 ```
