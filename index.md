@@ -22,7 +22,7 @@ plots.
 | **Website** | <https://nasserdr.github.io/DigiRhythm-R-Package/> |
 | **Function reference** | [All functions, with examples](https://nasserdr.github.io/DigiRhythm-R-Package/reference/index.html) |
 | **Vignettes** | [Loading and preparing data](https://nasserdr.github.io/DigiRhythm-R-Package/articles/Loading_and_preprocessing_data_in_DigiRhythm.html), [DFC and HP](https://nasserdr.github.io/DigiRhythm-R-Package/articles/DFC_and_HP_and_changing_plots.html), [Actogram, average activity and diurnality](https://nasserdr.github.io/DigiRhythm-R-Package/articles/Actgram_diurnality_avg_activity.html), [Daily activity plots](https://nasserdr.github.io/DigiRhythm-R-Package/articles/Visualisation.html) |
-| **Tutorial** | [“digiRhythm from the ground up” (PDF, 23 pages)](https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/tutorial/digiRhythm_tutorial.pdf): periodograms, sampling, DFC, HP and the harmonic cutoff, with figures |
+| **Tutorial** | [“digiRhythm from the ground up” (PDF)](https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/tutorial/digiRhythm_tutorial.pdf): periodograms, sampling, DFC, HP and the harmonic cutoff, with figures |
 | **What changed** | [NEWS](https://nasserdr.github.io/DigiRhythm-R-Package/NEWS.md) |
 | **Released version** | [CRAN](https://cran.r-project.org/package=digiRhythm) |
 | **Article** | [Nasser, Cockburn and Schneider (2025), SoftwareX](https://doi.org/10.1016/j.softx.2025.102184) |
