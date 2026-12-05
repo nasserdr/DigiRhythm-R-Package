@@ -16,14 +16,14 @@ Version 3.0.0 corrects the computation of DFC and HP and several other functions
 * The result has two new columns, `samples` and `coverage`: the number of samples of each window and its share of the expected number. The expected number follows the clock, so a day shortened or lengthened by a clock change counts as complete.
 * New argument `min_coverage`, default 1. A window with any missing sample gets `NA` for DFC and HP, with one warning that gives the number of windows left out and the lowest coverage. Lower `min_coverage` to compute windows with scattered missing samples.
 * A window that lacks a whole day gets `NA`. In earlier versions it was computed without notice, which lowered HP. With the new argument `allow_missing_days = TRUE` it is computed from its other days, with a warning that names the missing days.
-* An incomplete first or last day of the data is dropped, with a message.
+* A first or last day of the data whose coverage is under `min_coverage` is dropped before the windows are formed, with a message. With the default, that is any first or last day with a missing sample.
 
 ## Output of `dfc()`
 
 * The spectrum returned in `$spec` has named columns: `fromtodate`, `sample`, `freq`, `power`, `pvalue`. `freq` is the frequency in cycles per day. Before, the columns had no names and the frequency was the bin number divided by 7 whatever the window length (reported by Abu Zar Shafiullah).
 * New column `calculable`. When no frequency is significant, DFC is `NA` and `calculable` is `FALSE` (reported by Abu Zar Shafiullah).
 * The y axis of the plot is labelled "Ratio" instead of "Percentage": DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).
-* With `verbose = FALSE` nothing is printed.
+* With `verbose = FALSE` the data preview and the progress of the windows are no longer printed.
 
 ## Changes in `import_raw_activity_data()`
 
@@ -56,3 +56,39 @@ Version 3.0.0 corrects the computation of DFC and HP and several other functions
 * `diurnality()`: each night sample is assigned to its night by the clock. Before, the timestamps were moved back by a fixed duration, so on the day of the spring clock change the first hour of the night fell on the previous date and was lost.
 * `diurnality_customTimes()` no longer stops when a day is missing in the data.
 * `resample_dgm()`: a `NULL` sampling gives a clear error, and data sampled in hours can be resampled. The current sampling was read as 1 minute for hourly data.
+
+# digiRhythm 2.5
+
+Never released on CRAN. Date handling in `dfc()` changed after an update of lubridate. This version computed each window on 6 days instead of 7, which version 3.0.0 corrects.
+
+# digiRhythm 2.4
+
+Correction of a build problem on one of the CRAN check systems.
+
+# digiRhythm 2.3
+
+`sliding_DI()` renamed `diurnality_customTimes()`.
+
+# digiRhythm 2.2
+
+`dfc()` passed the default sampling to the periodogram whatever the user gave. Corrected.
+
+# digiRhythm 2.1
+
+Correction in the periodogram plot. Code restyled.
+
+# digiRhythm 2.0
+
+Rolling window of any length from 2 days in `dfc()`, no longer fixed at 7.
+
+# digiRhythm 1.2
+
+Maintainer and build updates.
+
+# digiRhythm 1.1
+
+Updates for a new version of R. Fonts and colours of the plots.
+
+# digiRhythm 1.0
+
+First release on CRAN.

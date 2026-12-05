@@ -25,3 +25,4 @@ build_cran_package.sh
 ^pkgdown$
 ^\.github$
 ^\.coderabbit\.yaml$
+^tutorial$
