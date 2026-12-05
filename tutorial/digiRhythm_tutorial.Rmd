@@ -572,6 +572,65 @@ That tail is the whole story of the cutoff:
 - It contains many small bars, so it adds a lot to SUMALL. **HP falls** as more of
   the tail is included.
 
+## Which frequencies enter each sum
+
+The three sums of chapter 5 all cover the same span: the frequencies from the lowest
+one of the window up to the harmonic cutoff. None of them goes beyond it. They differ
+only in which frequencies inside that span they add up, and they are nested:
+
+- **SUMALL** adds every frequency up to the cutoff. "All" means significant or not.
+  It does not mean regardless of the cutoff.
+- **SUMSIG** adds those among them that are significant.
+- **SSH** adds those among the significant ones that are harmonics.
+
+```{r sums-span, fig.height = 3.4}
+span <- rs$data[rs$data$cpd <= 24.01, ]
+span$sig <- span$power >= rs$level
+span$role <- ifelse(span$cpd > 12.01, "Above the cutoff: in no sum",
+  ifelse(!span$sig, "SUMALL only",
+    ifelse(span$kind == "Harmonic of 24 h", "SUMALL, SUMSIG and SSH", "SUMALL and SUMSIG")))
+role_cols <- c("Above the cutoff: in no sum" = "#E3E6E4", "SUMALL only" = "#9AA3A0",
+               "SUMALL and SUMSIG" = warn_col, "SUMALL, SUMSIG and SSH" = harm_col)
+ggplot(span, aes(cpd, power, fill = role)) +
+  geom_col(width = 0.1) +
+  geom_hline(yintercept = rs$level, linetype = "dashed", colour = warn_col, linewidth = 0.4) +
+  geom_vline(xintercept = 12, colour = harm_col, linewidth = 0.4) +
+  scale_fill_manual(values = role_cols, breaks = names(role_cols)[names(role_cols) %in% span$role]) +
+  scale_x_continuous(breaks = seq(0, 24, 2)) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(x = "Frequency (cycles per day)", y = "Power",
+       title = "The same week with a cutoff of 12: the role of each frequency")
+count_sums <- function(k) {
+  d <- rs$data[rs$data$cpd <= k + 0.01, ]
+  sig <- d$power >= rs$level
+  c(sum(!is.na(d$power)), sum(sig), sum(sig & d$kind == "Harmonic of 24 h"))
+}
+c12 <- count_sums(12); c13 <- count_sums(13); c24 <- count_sums(24); c48 <- count_sums(48)
+```
+
+For this week, a 7-day window sampled every 15 minutes, the whole spectrum has
+`r c48[1]` frequencies. The number that each sum adds up:
+
+| Harmonic cutoff | Span of the three sums | In SUMALL | In SUMSIG | In SSH |
+|---|---|---|---|---|
+| 12 | up to 12 cycles per day | `r c12[1]` | `r c12[2]` | `r c12[3]` |
+| 13 | up to 13 cycles per day | `r c13[1]` | `r c13[2]` | `r c13[3]` |
+| 24 | up to 24 cycles per day | `r c24[1]` | `r c24[2]` | `r c24[3]` |
+| 48 (full spectrum) | up to 48 cycles per day | `r c48[1]` | `r c48[2]` | `r c48[3]` |
+
+With a cutoff of 12, SUMALL adds `r c12[1]` frequencies and leaves the other
+`r c48[1] - c12[1]` out. Raising the cutoff makes SUMALL grow fast, while SUMSIG and
+SSH hardly move, because almost nothing above 12 cycles per day is significant. Since
+HP = SSH / SUMALL, HP falls. Since DFC = SSH / SUMSIG, DFC stays.
+
+The lower end of the span depends on the length of the window, because the bars are
+spaced by one over that length (chapter 4): a 3-day window holds 36 frequencies up
+to 12 cycles per day, a 7-day window 84, a 10-day window 120.
+
+Before version 3.0.0 the span was not tied to the cutoff: the sums covered the first
+96 frequencies of the spectrum whatever `harm_cutoff` said, which reached 13.7 cycles
+per day for a 7-day window, 32 for 3 days and 9.6 for 10 days.
+
 ## HP against the cutoff
 
 ```{r cutoff-curve}
