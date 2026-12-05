@@ -134,18 +134,19 @@ Compare HP values only between analyses that used the same cutoff.
 | Version | Date | Where | Main change |
 |---|---|---|---|
 | 3.0.0 | in preparation | this repository | Corrections of the window count, the harmonic cutoff, missing data, time zones, the diurnality index and the import, with a test suite. Several results change. |
-| 2.5 | 19 Dec 2024 | this repository only, never on CRAN | Date handling in `dfc()` changed after an update of lubridate. This version computed each window on 6 days instead of 7, corrected in 3.0.0. |
+| 2.5 | 19 Dec 2024 | this repository only, never on CRAN | Dates in `dfc()` handled with base R after an update of lubridate; correction in `daily_average_activity()`. Each window held 6 days instead of 7, corrected in 3.0.0. |
 | 2.4 | 19 Dec 2024 | CRAN, current release | Correction of a build problem on one of the CRAN check systems. |
-| 2.3 | 7 Nov 2024 | CRAN | `sliding_DI()` renamed `diurnality_customTimes()`. |
-| 2.2 | 31 Jul 2024 | CRAN | `dfc()` passed the default sampling to the periodogram whatever the user gave. Corrected. |
-| 2.1 | 25 Jul 2024 | CRAN | Correction in the periodogram plot. Code restyled. |
-| 2.0 | 17 Jul 2024 | CRAN | Rolling window of any length from 2 days, no longer fixed at 7. |
-| 1.2 | 5 Apr 2024 | CRAN | Maintainer and build updates. |
-| 1.1 | 15 Nov 2022 | CRAN | Updates for a new version of R. Fonts and colours of the plots. |
-| 1.0 | 12 Aug 2022 | CRAN | First release. |
+| 2.3 | 7 Nov 2024 | CRAN | `sliding_DI()` renamed `diurnality_customTimes()`. Correction in `resample_dgm()`. |
+| 2.2 | 31 Jul 2024 | CRAN | `dfc()` passes the `sampling` argument to the periodogram. Warning for a harmonic cutoff above the limit of the sampling. New function `highest_possible_harm_cutoff()`. |
+| 2.1 | 25 Jul 2024 | CRAN | Correction in the periodogram plot, new look of the DFC and HP plot, shorter example for `dfc()`, code restyled. |
+| 2.0 | 17 Jul 2024 | CRAN | Rolling window of any length from 2 days, no longer fixed at 7. Returned values documented. This version introduced the window count and frequency range errors corrected in 3.0.0. |
+| 1.2 | 5 Apr 2024 | CRAN | New function `sliding_DI()` for day and night times that differ from day to day. Correction in `actogram()`. |
+| 1.1 | 15 Nov 2022 | CRAN | Corrections in `is_dgm_friendly()`, `dgm_periodicity()` and the diurnality plot. New look of all plots. Updates for a new version of R. |
+| 1.0 | 12 Aug 2022 | CRAN | First release: import, checks, periodogram, DFC and HP, diurnality, actogram and activity plots. |
 
 The dates are those of publication on CRAN, and for 2.5 the date of the commit.
-[NEWS.md](NEWS.md) lists every change of version 3.0.0 with its size.
+[NEWS.md](NEWS.md) gives the details of every version, and for 3.0.0 the size of
+each change.
 
 ## How to cite
 
