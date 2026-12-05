@@ -1,0 +1,855 @@
+---
+title: "digiRhythm from the ground up"
+subtitle: "A tutorial on rhythms, periodograms, the degree of functional coupling and the harmonic cutoff"
+author: "Hassan-Roland Nasser"
+date: "For version 3.0.0 of the package"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    self_contained: true
+    css: tutorial.css
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE, message = FALSE, warning = FALSE,
+  fig.width = 7.2, fig.height = 3.2, dpi = 200, fig.align = "center"
+)
+if (file.exists("../DESCRIPTION") && requireNamespace("pkgload", quietly = TRUE)) {
+  pkgload::load_all("..", quiet = TRUE)
+} else {
+  library(digiRhythm)
+}
+library(ggplot2)
+
+ink <- "#1c2321"
+harm_col <- "#0072B2"
+other_col <- "#B8BDBA"
+warn_col <- "#D55E00"
+theme_set(
+  theme_minimal(base_size = 10) +
+    theme(
+      panel.grid.minor = element_blank(),
+      plot.title = element_text(face = "bold", size = 10),
+      legend.position = "bottom",
+      legend.title = element_blank()
+    )
+)
+
+# A signal made of sine waves plus noise, on a regular grid.
+make_signal <- function(days = 7, sampling = 15, periods = 24, amps = 5,
+                        noise = 0, start = "2024-03-04", seed = 1) {
+  set.seed(seed)
+  t <- seq(as.POSIXct(start, tz = "UTC"), by = sampling * 60,
+           length.out = days * 24 * 60 / sampling)
+  h <- as.numeric(difftime(t, t[1], units = "hours"))
+  y <- 10
+  for (i in seq_along(periods)) y <- y + amps[i] * sin(2 * pi * h / periods[i])
+  data.frame(datetime = t, activity = y + rnorm(length(h), sd = noise))
+}
+
+# The periodogram of a signal, as a data frame with the frequency in cycles per day.
+spectrum <- function(data, cutoff = 12, sampling = 15, alpha = 0.05) {
+  r <- NULL
+  utils::capture.output(r <- suppressWarnings(suppressMessages(
+    lomb_scargle_periodogram(data, alpha = alpha, harm_cutoff = cutoff,
+                             sampling = sampling, plot = FALSE)
+  )))
+  d <- r$lsp_data
+  d$cpd <- d$frequency_hz * 86400
+  d$kind <- ifelse(d$status_harmonic == "Harmonic", "Harmonic of 24 h", "Other frequency")
+  list(data = d, level = r$sig.level.power)
+}
+
+plot_signal <- function(data, days = 3, title = NULL) {
+  d <- data[data$datetime < data$datetime[1] + days * 86400, ]
+  ggplot(d, aes(datetime, activity)) +
+    geom_line(colour = ink, linewidth = 0.4) +
+    scale_x_datetime(date_labels = "%a %H:%M", date_breaks = "12 hours") +
+    labs(x = NULL, y = "Activity", title = title)
+}
+
+plot_spectrum <- function(s, max_cpd = 13, title = NULL, labels = TRUE) {
+  d <- s$data[s$data$cpd <= max_cpd + 0.01, ]
+  p <- ggplot(d, aes(cpd, power, fill = kind)) +
+    geom_col(width = 0.12) +
+    geom_hline(yintercept = s$level, linetype = "dashed", colour = warn_col, linewidth = 0.4) +
+    scale_fill_manual(values = c("Harmonic of 24 h" = harm_col, "Other frequency" = other_col)) +
+    scale_x_continuous(breaks = seq(0, max_cpd, by = if (max_cpd > 20) 4 else 1)) +
+    labs(x = "Frequency (cycles per day)", y = "Power", title = title)
+  if (labels) {
+    top <- d[d$power >= s$level, ]
+    if (nrow(top) > 0) {
+      top$lab <- paste0(round(top$period_hours, 1), " h")
+      top$side <- ifelse(top$kind == "Harmonic of 24 h", 1.05, -0.05)
+      p <- p + geom_text(data = top, aes(label = lab, hjust = side), vjust = -0.4,
+                         size = 2.6, colour = ink, show.legend = FALSE) +
+        expand_limits(y = max(d$power) * 1.12)
+    }
+  }
+  p
+}
+
+run_dfc <- function(data, activity = "activity", ...) {
+  r <- NULL
+  utils::capture.output(r <- suppressWarnings(suppressMessages(
+    dfc(data, activity, plot = FALSE, verbose = FALSE, plot_lsp = FALSE, ...)
+  )))
+  r
+}
+
+data("df516b_2", package = "digiRhythm")
+cow <- df516b_2
+```
+
+# What this tutorial covers
+
+The package digiRhythm turns a recording of animal activity into a small number of
+measures that say how much of the activity is carried by the harmonics of 24 hours:
+the rhythms with periods of 24/1, 24/2, 24/3, ... hours. The two central measures are
+the **degree of functional coupling** (DFC) and the **harmonic part** (HP).
+
+Both are computed from a **periodogram**. A periodogram is an estimate of the
+**spectrum** of a recording: a calculation that decomposes the recording into
+rhythms of different frequencies and gives the strength, called power, of each of
+them. The bar charts in this tutorial are plots of the result of that calculation.
+So before using DFC and HP it helps to understand four things:
+
+1. what a periodogram computes,
+2. how the sampling of the sensor limits what it can show,
+3. how DFC and HP are built from it,
+4. why the **harmonic cutoff** changes HP so much, and how to choose it.
+
+Each chapter starts from an artificial signal whose content is known, and then moves
+to the example data that ship with the package: the activity of one dairy cow,
+`df516b_2`, recorded every 15 minutes from 1 May to 14 June 2020.
+
+Every figure and every number in this document is produced by the package itself
+when the document is built. Nothing is typed in by hand.
+
+# Rhythms, periods and frequencies
+
+A rhythm is something that repeats. It has a **period**, the time one repetition
+takes, and a **frequency**, the number of repetitions in a given time. In this
+tutorial frequencies are counted in **cycles per day**:
+
+| Period | Frequency | Name used here |
+|---|---|---|
+| 24 hours | 1 cycle per day | 1st harmonic |
+| 12 hours | 2 cycles per day | 2nd harmonic |
+| 8 hours | 3 cycles per day | 3rd harmonic |
+| 6 hours | 4 cycles per day | 4th harmonic |
+| 2 hours | 12 cycles per day | 12th harmonic |
+| 30 minutes | 48 cycles per day | 48th harmonic |
+
+The **harmonics of 24 hours** are the rhythms that fit a whole number of times into a
+day: 24 h, 12 h, 8 h, 6 h, and so on. The k-th harmonic has a period of 24 / k hours
+and a frequency of k cycles per day.
+
+## Why the harmonics matter
+
+Take an animal whose day is the same every day: for example two bouts of activity,
+one in the morning and one in the late afternoon, and rest in between. This daily
+pattern is not a sine wave. But it can be rebuilt by adding sine waves together, and
+the only sine waves that are needed are the harmonics of 24 hours. This is a
+mathematical result, the Fourier series, and it holds for any pattern that repeats
+identically every day, whatever its shape.
+
+```{r fourier, fig.height = 3.6}
+hh <- seq(0, 48, by = 0.25)
+tod <- hh %% 24
+bump <- function(center, width) exp(-0.5 * ((tod - center) / width)^2)
+daily <- data.frame(h = hh, y = 2 + 9 * bump(7, 1) + 7 * bump(17, 1.2))
+rebuild <- function(k) {
+  f <- "y ~ 1"
+  for (j in seq_len(k)) f <- paste0(f, " + sin(2*pi*", j, "*h/24) + cos(2*pi*", j, "*h/24)")
+  predict(lm(as.formula(f), data = daily))
+}
+parts <- rbind(
+  data.frame(h = hh, y = rebuild(1), what = "1 harmonic (24 h)"),
+  data.frame(h = hh, y = rebuild(3), what = "3 harmonics (24, 12, 8 h)"),
+  data.frame(h = hh, y = rebuild(8), what = "8 harmonics (24 h down to 3 h)")
+)
+parts$what <- factor(parts$what, levels = unique(parts$what))
+ggplot(parts, aes(h, y)) +
+  geom_line(data = daily, aes(h, y), colour = other_col, linewidth = 1.6) +
+  geom_line(colour = harm_col, linewidth = 0.6) +
+  facet_wrap(~what, nrow = 1) +
+  scale_x_continuous(breaks = seq(0, 48, 12)) +
+  labs(x = "Hours", y = "Activity",
+       title = "A daily pattern with two bouts (grey), rebuilt from harmonics of 24 hours (blue)")
+```
+
+The 24-hour wave alone gives the contrast between the active and the quiet part of
+the day. Each further harmonic adds detail, and with eight of them the two bouts are
+reproduced. No other frequency is needed.
+
+The reverse also holds. A rhythm whose period does not divide 24 hours, such as 16.8
+hours, does not come back at the same clock time each day, so it cannot be part of a
+pattern that repeats daily. An animal that shows one is drifting against the rhythm
+of the 24-hour day: its active phase falls at a different time every day.
+
+So the periodogram sorts the activity into two kinds. Power at the harmonics is
+activity organised by the day. Power at any other frequency is activity that does
+not repeat daily. DFC and HP measure the balance between the two.
+
+## The simplest signal: one sine wave
+
+```{r one-sine}
+s1 <- make_signal(periods = 24, amps = 5)
+plot_signal(s1, title = "One rhythm of 24 hours")
+```
+
+This artificial animal is most active once a day and least active half a day later.
+Its periodogram has a single bar, at 1 cycle per day:
+
+```{r one-sine-spec}
+plot_spectrum(spectrum(s1), title = "Periodogram: all the power sits at 1 cycle per day (24 h)")
+```
+
+How to read this figure, which returns throughout the tutorial:
+
+- The horizontal axis is the frequency. Each bar is one frequency that the method
+  tested.
+- The height of a bar is the **power**: the share of the variation in the recording
+  that this rhythm explains. Here one rhythm explains everything.
+- Blue bars are harmonics of 24 hours. Grey bars are all other frequencies.
+- The dashed line is the **significance level**. A bar above it is unlikely to be
+  produced by noise alone. Bars above the line carry their period as a label.
+
+## Two rhythms
+
+```{r two-sines}
+s2 <- make_signal(periods = c(24, 12), amps = c(5, 3))
+plot_signal(s2, title = "A 24-hour rhythm plus a weaker 12-hour rhythm")
+```
+
+The shape is no longer a pure wave: there is a main peak and a smaller one each day.
+The periodogram separates the two ingredients again, and the heights reflect their
+strengths:
+
+```{r two-sines-spec}
+plot_spectrum(spectrum(s2), title = "Two bars: 24 h and 12 h")
+```
+
+## Adding noise
+
+Real activity is never this clean. Below, random noise is added to the same two
+rhythms.
+
+```{r noisy}
+s3 <- make_signal(periods = c(24, 12), amps = c(5, 3), noise = 4)
+plot_signal(s3, title = "The same two rhythms, with noise")
+```
+
+```{r noisy-spec}
+sp3 <- spectrum(s3)
+plot_spectrum(sp3, title = "The two rhythms still stand out; the noise is spread thinly over all frequencies")
+```
+
+Two things happened. The two bars are lower, because the rhythms now explain a
+smaller share of a more variable recording. And every other frequency received a
+little power. Notice the very small bars along the bottom of the figure, far below
+the dashed line: they correspond to the noise. That thin layer, present at all
+frequencies, is what noise looks like in a periodogram. It is the key to understanding the harmonic part and the harmonic
+cutoff later on.
+
+## What noise alone looks like, and the significance line
+
+```{r noise-only}
+s0 <- make_signal(periods = 24, amps = 0, noise = 4)
+plot_spectrum(spectrum(s0), title = "Noise only: many small bars, none clearly above the dashed line")
+```
+
+With no rhythm at all, the periodogram is a lawn of small bars. Some are higher than
+others by chance. The dashed line says how high a bar must be before chance becomes
+an unlikely explanation. The package computes it with the method of Baluev (2008),
+and the argument `alpha` sets how strict it is (0.05 by default in `dfc()`).
+
+# Why the Lomb-Scargle periodogram
+
+There are several ways to compute a periodogram. The classical one, the Fourier
+transform, needs samples at perfectly regular times with none missing. The
+**Lomb-Scargle periodogram** (LSP) does not: it fits a sine wave of each frequency to
+the samples that exist, at the times they were really taken.
+
+The figure below shows the idea on three days of a noisy recording. A sine wave of
+24 hours can be laid through the points and follows them well. A sine wave of 16.8
+hours cannot: whatever its height and position, it misses most of the pattern. The
+**power** of a frequency is the share of the variation that the best sine wave of
+that frequency explains.
+
+```{r fit-idea, fig.height = 3.4}
+fit_data <- make_signal(days = 3, periods = 24, amps = 5, noise = 3)
+set.seed(8)
+fit_data <- fit_data[sort(sample(nrow(fit_data), 160)), ]
+fit_data$h <- as.numeric(difftime(fit_data$datetime, min(fit_data$datetime), units = "hours"))
+fit_sine <- function(period) {
+  m <- lm(activity ~ sin(2 * pi * h / period) + cos(2 * pi * h / period), data = fit_data)
+  list(curve = data.frame(h = seq(0, 72, 0.1)), model = m, r2 = summary(m)$r.squared)
+}
+f24 <- fit_sine(24); f17 <- fit_sine(16.8)
+f24$curve$y <- predict(f24$model, f24$curve); f17$curve$y <- predict(f17$model, f17$curve)
+ggplot(fit_data, aes(h, activity)) +
+  geom_point(size = 0.8, colour = other_col) +
+  geom_line(data = f24$curve, aes(h, y, colour = "Best sine of 24 h"), linewidth = 0.8) +
+  geom_line(data = f17$curve, aes(h, y, colour = "Best sine of 16.8 h"), linewidth = 0.8) +
+  scale_colour_manual(values = c("Best sine of 24 h" = harm_col, "Best sine of 16.8 h" = warn_col)) +
+  scale_x_continuous(breaks = seq(0, 72, 12)) +
+  labs(x = "Hours", y = "Activity",
+       title = "Unevenly spaced samples of a 24-hour rhythm, and the best sine wave of two periods")
+```
+
+Here the sine wave of 24 hours explains `r round(100 * f24$r2)`% of the variation and
+the one of 16.8 hours explains `r round(100 * f17$r2)`%. Note that the points are not
+evenly spaced: the method does not need them to be.
+
+For a complete, regular recording the Fourier transform and the Lomb-Scargle
+periodogram give essentially the same picture. The difference appears when samples
+are missing.
+
+```{r gaps-data}
+full <- make_signal(periods = c(24, 12), amps = c(5, 3), noise = 2)
+set.seed(3)
+scattered <- full[sort(sample(nrow(full), 0.8 * nrow(full))), ]
+day4 <- as.Date(full$datetime) == unique(as.Date(full$datetime))[4]
+no_day <- full[!day4, ]
+sp_full <- spectrum(full); sp_scat <- spectrum(scattered); sp_day <- spectrum(no_day)
+hp_of <- function(s) {
+  d <- s$data[s$data$cpd <= 12.01, ]
+  sum(d$power[d$power >= s$level & d$kind == "Harmonic of 24 h"]) / sum(d$power)
+}
+```
+
+```{r gaps-plot, fig.height = 6.2}
+gridExtra_ok <- requireNamespace("gridExtra", quietly = TRUE)
+p1 <- plot_spectrum(sp_full, title = "Complete recording")
+p2 <- plot_spectrum(sp_scat, title = "One sample in five missing, scattered at random")
+p3 <- plot_spectrum(sp_day, title = "One whole day missing")
+if (gridExtra_ok) gridExtra::grid.arrange(p1, p2, p3, ncol = 1) else { print(p1); print(p2); print(p3) }
+```
+
+| Recording | Harmonic part (cutoff 12) |
+|---|---|
+| Complete | `r round(hp_of(sp_full), 3)` |
+| 20% of the samples missing at random | `r round(hp_of(sp_scat), 3)` |
+| One whole day missing | `r round(hp_of(sp_day), 3)` |
+
+With scattered missing samples the two rhythms keep their place and their height,
+without any filling in of the holes. This is the strength of the method, and the
+reason the package uses it. The harmonic part falls somewhat, here from
+`r round(hp_of(sp_full), 2)` to `r round(hp_of(sp_scat), 2)`, because with fewer samples
+the noise weighs more.
+
+A whole missing day lowers it further, to `r round(hp_of(sp_day), 2)`, and for a
+different reason. It is not uneven sampling but a hole in the observation. The hole
+spreads part of the power of the daily rhythm onto the neighbouring frequencies,
+which are not harmonics (the small grey bars next to 1 cycle per day in the third
+panel). The animal did not change, the window of observation did. This is why `dfc()` does not silently compute windows that
+lack a day (see the chapter on missing data).
+
+# Sampling: how far the periodogram can see
+
+## The limit
+
+A sensor that reports every 15 minutes cannot show a rhythm that repeats every 10
+minutes. The rule, known as the sampling theorem, is simple:
+
+> The shortest period that can be seen is **twice the sampling period**.
+
+| Sampling period | Shortest visible period | Highest frequency | Highest harmonic |
+|---|---|---|---|
+| 15 minutes | 30 minutes | 48 cycles per day | 48th |
+| 30 minutes | 1 hour | 24 cycles per day | 24th |
+| 60 minutes | 2 hours | 12 cycles per day | 12th |
+
+The package gives this limit with `highest_possible_harm_cutoff()`:
+
+```{r limit, echo = TRUE}
+sapply(c(15, 30, 60), highest_possible_harm_cutoff)
+```
+
+## The same signal, sampled three ways
+
+The signal below has a 24-hour rhythm and a fast rhythm of 1.5 hours (16 cycles per
+day). It is sampled every 15, 30 and 60 minutes.
+
+```{r sampling-data}
+fast15 <- make_signal(sampling = 15, periods = c(24, 1.5), amps = c(5, 3), noise = 0.5)
+fast30 <- make_signal(sampling = 30, periods = c(24, 1.5), amps = c(5, 3), noise = 0.5)
+fast60 <- make_signal(sampling = 60, periods = c(24, 1.5), amps = c(5, 3), noise = 0.5)
+f15 <- spectrum(fast15, cutoff = 48, sampling = 15)
+f30 <- spectrum(fast30, cutoff = 24, sampling = 30)
+f60 <- spectrum(fast60, cutoff = 12, sampling = 60)
+```
+
+```{r sampling-plot, fig.height = 6.4}
+lim <- function(p) p + coord_cartesian(xlim = c(0, 48))
+q1 <- lim(plot_spectrum(f15, max_cpd = 48, title = "Sampled every 15 minutes: the spectrum reaches 48 cycles per day"))
+q2 <- lim(plot_spectrum(f30, max_cpd = 48, title = "Sampled every 30 minutes: it stops at 24"))
+q3 <- lim(plot_spectrum(f60, max_cpd = 48, title = "Sampled every 60 minutes: it stops at 12, and a false rhythm appears"))
+if (gridExtra_ok) gridExtra::grid.arrange(q1, q2, q3, ncol = 1) else { print(q1); print(q2); print(q3) }
+```
+
+```{r alias-time, fig.height = 3}
+fine <- data.frame(h = seq(0, 12, 0.01))
+fine$fast <- sin(2 * pi * fine$h / 1.5)
+fine$alias <- -sin(2 * pi * fine$h / 3)
+pts <- data.frame(h = 0:12, y = sin(2 * pi * (0:12) / 1.5))
+ggplot(fine, aes(h)) +
+  geom_line(aes(y = fast, colour = "True rhythm of 1.5 h"), linewidth = 0.5) +
+  geom_line(aes(y = alias, colour = "Rhythm of 3 h through the same points"), linewidth = 0.7, linetype = "dashed") +
+  geom_point(data = pts, aes(h, y), size = 1.8, colour = ink) +
+  scale_colour_manual(values = c("True rhythm of 1.5 h" = other_col, "Rhythm of 3 h through the same points" = warn_col)) +
+  scale_x_continuous(breaks = 0:12) +
+  labs(x = "Hours", y = NULL, title = "Why it happens: one sample per hour (dots) of a 1.5-hour rhythm")
+```
+
+With 15 and 30 minutes, the fast rhythm appears where it belongs, at 16 cycles per
+day (1.5 h). With 60 minutes, 16 cycles per day is beyond the limit of 12. The rhythm
+does not vanish. It reappears at 8 cycles per day, as a rhythm of 3 hours that does
+not exist in the animal. The last figure shows why: sampled once per hour, the dots
+of the 1.5-hour rhythm lie exactly on a slower wave of 3 hours. This effect is called **aliasing**. Worse, 8 cycles per day
+is a harmonic of 24 hours, so the false rhythm would be counted as a harmonic.
+
+Two practical lessons:
+
+- The sampling period decides how much of the spectrum exists. A statement such as
+  "the full spectrum" means something different for 15-minute and for hourly data.
+- Rhythms faster than the limit can contaminate the frequencies below it. Sensors
+  that add up the activity over each interval, as most activity sensors do, soften
+  this effect because the adding smooths fast rhythms, but they do not remove it.
+
+## The length of the record: how fine the periodogram is
+
+The sampling period sets how **far** the periodogram reaches. The length of the
+record sets how **fine** it is: the bars are spaced by one over the length of the
+record.
+
+| Length of the record | Spacing of the bars |
+|---|---|
+| 12 hours | 2 cycles per day |
+| 1 day | 1 cycle per day |
+| 2 days | 0.5 cycle per day |
+| 7 days | 1/7 cycle per day |
+
+```{r length-plot, fig.height = 6.2}
+base <- make_signal(days = 7, periods = c(24, 12), amps = c(5, 3), noise = 2)
+cut_rec <- function(hours) base[base$datetime < base$datetime[1] + hours * 3600, ]
+l1 <- plot_spectrum(spectrum(cut_rec(12)), title = "12 hours of data: one bar every 2 cycles per day", labels = FALSE)
+l2 <- plot_spectrum(spectrum(cut_rec(48)), title = "2 days of data: one bar every 0.5 cycle per day")
+l3 <- plot_spectrum(spectrum(base), title = "7 days of data: one bar every 1/7 cycle per day")
+same_x <- function(p) p + coord_cartesian(xlim = c(0, 13))
+l1 <- same_x(l1); l2 <- same_x(l2); l3 <- same_x(l3)
+if (gridExtra_ok) gridExtra::grid.arrange(l1, l2, l3, ncol = 1) else { print(l1); print(l2); print(l3) }
+```
+
+The signal is the same in the three panels: a 24-hour and a 12-hour rhythm with
+noise. With 7 days each harmonic has its own bar, with six other bars between two
+neighbouring harmonics. With 2 days the harmonics are still separated. With 12 hours
+there are only six bars up to 12 cycles per day and none at 1 cycle per day. Each of
+them stands for two or three neighbouring harmonics at once: the record is simply
+too short to tell a 24-hour rhythm from a 12-hour one.
+
+The function `lomb_scargle_periodogram()` accepts any record, short ones included,
+so that it can be used freely for trials like this one. The rules that make a result
+interpretable are enforced one level up, in `dfc()`: it needs at least two days, it
+uses a window of several days (7 by default), and it leaves out windows with missing
+data (chapter 8).
+
+# From the periodogram to DFC and HP
+
+## Three sums
+
+For one window of the recording, the package computes the periodogram and then three
+sums of power:
+
+- **SUMALL**: the power of all frequencies up to the harmonic cutoff.
+- **SUMSIG**: the power of the frequencies that are **significant** (above the dashed
+  line).
+- **SSH**: the power of the frequencies that are significant **and harmonic**.
+
+The two measures are ratios of these sums:
+
+> **DFC = SSH / SUMSIG**, the share of the significant rhythms that are harmonics of
+> 24 hours.
+>
+> **HP = SSH / SUMALL**, the share of all the power that sits in significant
+> harmonics.
+
+Both run from 0 to 1. DFC asks: of the rhythms the animal clearly has, how many are
+in step with the day? HP asks: how much of all the variation, noise included, is
+explained by rhythms in step with the day?
+
+## A worked example
+
+The signal below has a 24-hour rhythm and an equally strong rhythm of 16.8 hours,
+which is not a harmonic.
+
+```{r worked}
+w <- make_signal(periods = c(24, 16.8), amps = c(5, 5), noise = 1)
+sw <- spectrum(w)
+plot_spectrum(sw, title = "One harmonic rhythm (24 h) and one that is not (16.8 h)")
+d <- sw$data[sw$data$cpd <= 12.01, ]
+sig <- d$power >= sw$level
+ssh <- sum(d$power[sig & d$kind == "Harmonic of 24 h"])
+sumsig <- sum(d$power[sig]); sumall <- sum(d$power)
+res_w <- run_dfc(w, harm_cutoff = 12)$data
+```
+
+Reading the three sums off this periodogram, with a harmonic cutoff of 12:
+
+| Quantity | Value |
+|---|---|
+| SSH, significant and harmonic | `r round(ssh, 3)` |
+| SUMSIG, significant | `r round(sumsig, 3)` |
+| SUMALL, everything up to the cutoff | `r round(sumall, 3)` |
+| DFC = SSH / SUMSIG | `r round(ssh / sumsig, 3)` |
+| HP = SSH / SUMALL | `r round(ssh / sumall, 3)` |
+
+The function `dfc()` gives the same values for this window:
+DFC = `r round(res_w$dfc[1], 3)` and HP = `r round(res_w$hp[1], 3)`.
+Half of what this animal clearly does is in step with the day, and half is not.
+
+For comparison, the two-rhythm signal with noise from chapter 2 has only harmonic
+rhythms. Its DFC is `r round(run_dfc(s3, harm_cutoff = 12)$data$dfc[1], 3)`, while
+its HP is `r round(run_dfc(s3, harm_cutoff = 12)$data$hp[1], 3)`: the noise lowers HP
+but leaves DFC untouched, because noise is not significant.
+
+## When nothing is significant
+
+If no bar rises above the line, SUMSIG is zero and DFC cannot be computed. The
+package then returns `NA` for DFC and sets the column `calculable` to `FALSE`. HP is 0
+in that case.
+
+# The harmonic cutoff
+
+## What it is
+
+The argument `harm_cutoff` of `dfc()` says how far the periodogram is used. With
+`harm_cutoff = 12`:
+
+- the three sums include the frequencies up to 12 cycles per day, and
+- the harmonics 1 to 12 (periods from 24 hours down to 2 hours) count as harmonic.
+
+Everything faster than 2 hours is left out of the sums.
+
+## The spectrum of a real week
+
+```{r real-spec}
+wk <- lubridate::date(cow$datetime)
+week <- cow[wk >= as.Date("2020-05-22") & wk <= as.Date("2020-05-28"), c("datetime", "Motion.Index")]
+rs <- spectrum(week, cutoff = 48)
+is_sig <- rs$data$power >= rs$level
+n_sig <- sum(is_sig)
+n_sig_tail <- sum(is_sig & rs$data$cpd > 12.01)
+n_tail <- sum(rs$data$cpd > 12.01)
+share_tail <- sum(rs$data$power[rs$data$cpd > 12.01]) / sum(rs$data$power)
+ggplot(rs$data, aes(cpd, power, fill = kind)) +
+  annotate("rect", xmin = 0, xmax = 12, ymin = -Inf, ymax = Inf, fill = harm_col, alpha = 0.07) +
+  geom_col(width = 0.1) +
+  geom_hline(yintercept = rs$level, linetype = "dashed", colour = warn_col, linewidth = 0.4) +
+  geom_vline(xintercept = 12, colour = harm_col, linewidth = 0.4) +
+  annotate("text", x = 12.4, y = max(rs$data$power) * 0.9, label = "cutoff 12", hjust = 0, size = 3, colour = harm_col) +
+  scale_fill_manual(values = c("Harmonic of 24 h" = harm_col, "Other frequency" = other_col)) +
+  scale_x_continuous(breaks = seq(0, 48, 4)) +
+  labs(x = "Frequency (cycles per day)", y = "Power",
+       title = "One week of the cow df516b_2 (22 to 28 May 2020): the full spectrum, up to 48 cycles per day")
+```
+
+This is one 7-day window of the example cow, with the whole spectrum that a
+15-minute sampling allows. In this week `r n_sig` frequencies are significant. Of the
+`r n_tail` frequencies above 12 cycles per day, `r n_sig_tail` are significant. That
+part of the spectrum is a long tail of small bars, much like the noise-only figure of
+chapter 2, and yet it holds `r round(100 * share_tail)`% of all the power.
+
+That tail is the whole story of the cutoff:
+
+- It contains few or no significant bars, so it adds little or nothing to SSH and
+  SUMSIG. **DFC hardly changes** whether the tail is included or not.
+- It contains many small bars, so it adds a lot to SUMALL. **HP falls** as more of
+  the tail is included.
+
+## HP against the cutoff
+
+```{r cutoff-curve}
+cuts <- c(2, 4, 6, 8, 10, 12, 13, 16, 20, 24, 32, 40, 48)
+by_cut <- do.call(rbind, lapply(cuts, function(k) {
+  d <- run_dfc(cow, "Motion.Index", harm_cutoff = k)$data
+  data.frame(cutoff = k, DFC = mean(d$dfc, na.rm = TRUE), HP = mean(d$hp, na.rm = TRUE))
+}))
+long <- rbind(
+  data.frame(cutoff = by_cut$cutoff, measure = "DFC", value = by_cut$DFC),
+  data.frame(cutoff = by_cut$cutoff, measure = "HP", value = by_cut$HP)
+)
+ggplot(long, aes(cutoff, value, colour = measure)) +
+  geom_line(linewidth = 0.6) + geom_point(size = 1.6) +
+  geom_vline(xintercept = c(12, 13, 48), linetype = "dotted", colour = ink, linewidth = 0.3) +
+  scale_colour_manual(values = c(DFC = warn_col, HP = harm_col)) +
+  scale_x_continuous(breaks = c(2, 6, 12, 24, 36, 48)) +
+  annotate("text", x = 13.4, y = 0.08, label = "13", size = 2.8, colour = ink, hjust = 0) +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(x = "Harmonic cutoff", y = "Mean over all windows",
+       title = "Cow df516b_2: DFC and HP for different harmonic cutoffs")
+pick <- function(k, m) round(by_cut[by_cut$cutoff == k, m], 3)
+```
+
+| Harmonic cutoff | Shortest period included | Mean DFC | Mean HP |
+|---|---|---|---|
+| 6 | 4 h | `r pick(6, "DFC")` | `r pick(6, "HP")` |
+| 12 | 2 h | `r pick(12, "DFC")` | `r pick(12, "HP")` |
+| 13 | 1.85 h | `r pick(13, "DFC")` | `r pick(13, "HP")` |
+| 24 | 1 h | `r pick(24, "DFC")` | `r pick(24, "HP")` |
+| 48 (full spectrum) | 30 min | `r pick(48, "DFC")` | `r pick(48, "HP")` |
+
+On these data, HP with the full spectrum is about half of HP with a cutoff of 12,
+while DFC is stable once the cutoff is high enough to include the significant
+rhythms.
+
+**An HP value means nothing without its cutoff.** Two studies can only compare HP if
+they used the same one.
+
+## What the literature did
+
+- **Scheibe et al. (1999) and Berger et al. (2003)**, who introduced the method, used
+  the whole spectrum of an evenly sampled series, with no cutoff.
+- **Fuchs et al. (2022)** considered harmonics down to a period of 24/13 = 1.85
+  hours, that is a cutoff of 13.
+- **Nasser et al. (2025)**, the article that describes this package, used a cutoff of
+  12.
+
+No published derivation says that 12 or 13 is the right number. It is a choice.
+
+## What the package does
+
+Since version 3.0.0 the default is the method of the original authors: the full
+spectrum, up to the limit of the sampling. A message says which cutoff was used:
+
+```{r default-message, echo = TRUE, message = TRUE, results = "hide", collapse = TRUE}
+res_default <- dfc(cow, "Motion.Index",
+                   plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+```
+
+To use another definition, state it:
+
+```{r explicit, echo = TRUE, results = "hide"}
+res_12 <- dfc(cow, "Motion.Index", harm_cutoff = 12,
+              plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+```
+
+## Why would someone stop at the 12th harmonic?
+
+There are good reasons to choose a cutoff below the limit of the sampling, and 12 is
+a natural candidate.
+
+**1. The question is about rhythms of 2 hours and longer.** A cutoff is a statement
+about which rhythms matter for the study. With 12, the analysis covers the daily
+rhythm and its harmonics down to 2 hours. If faster rhythms are not part of the
+question, including them only adds noise to HP.
+
+**2. It is the highest cutoff that every common sampling can reach.** Hourly data
+cannot go beyond the 12th harmonic (chapter 4). With a cutoff of 12, recordings made
+every 15, 30 and 60 minutes are analysed over the same range of frequencies. With the
+full spectrum, they are not: the range is 48, 24 or 12 depending on the sensor.
+
+**3. HP becomes a measure of the rhythms, not of the noise floor.** With the full
+spectrum, three quarters of the frequencies summed on 15-minute data lie between 12
+and 48 cycles per day, where there is mostly noise. HP then depends a lot on how
+noisy the sensor is.
+
+There are also reasons not to:
+
+- A cutoff hides whatever is faster. A significant rhythm at, say, 20 cycles per day
+  that is not a harmonic would lower DFC with the full spectrum, and is ignored with
+  a cutoff of 12.
+- It is a departure from the original definition, and it has to be reported.
+
+A simple way to decide:
+
+| If you want to | Use |
+|---|---|
+| follow the original method of Scheibe and Berger | the default (full spectrum) |
+| compare with results published with digiRhythm before version 3.0.0, or with Nasser et al. (2025) | `harm_cutoff = 12` |
+| compare with Fuchs et al. (2022) | `harm_cutoff = 13` |
+| compare recordings with different sampling periods | a fixed cutoff that all of them can reach, at most 12 if one of them is hourly |
+
+Whatever the choice, report it next to every DFC and HP value.
+
+# The rolling window
+
+DFC and HP are not computed once for the whole recording but on a **rolling
+window**, 7 days by default: days 1 to 7, then days 2 to 8, and so on. A recording of
+N days gives N - 6 windows. Each window gives one DFC and one HP, so the result is a
+curve over time.
+
+```{r rolling, fig.height = 3.4}
+r12 <- res_12$data
+ggplot(r12, aes(from)) +
+  geom_line(aes(y = dfc, colour = "DFC"), linewidth = 0.6) +
+  geom_line(aes(y = hp, colour = "HP (cutoff 12)"), linewidth = 0.6) +
+  geom_line(data = res_default$data, aes(y = hp, colour = "HP (full spectrum)"), linewidth = 0.6) +
+  scale_colour_manual(values = c("DFC" = warn_col, "HP (cutoff 12)" = harm_col, "HP (full spectrum)" = "#56B4E9")) +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(x = "First day of the 7-day window", y = "Ratio",
+       title = "Cow df516b_2: DFC and HP over the recording")
+```
+
+The recording has `r length(unique(as.Date(cow$datetime, tz = "Europe/Zurich")))` days
+and gives `r nrow(r12)` windows. DFC stays close to 1 for most of the recording: the
+significant rhythms of this cow are almost all harmonics of 24 hours. The two HP
+curves have the same shape at different levels, which is the effect of the cutoff
+seen in the previous chapter.
+
+The result of `dfc()` is a plot object that carries its data:
+
+```{r result-table, echo = TRUE}
+head(res_12$data, 4)
+```
+
+`from` and `to` are the first and last day of the window. `samples` and `coverage`
+say how much data the window had. The spectrum of every window is in `res_12$spec`.
+
+A longer window gives a finer periodogram and a smoother curve, but reacts more
+slowly to a change in the animal. A shorter window does the opposite. The original
+method used 7 days.
+
+# Missing data and clock changes
+
+## Missing data
+
+By default a window is computed only if it is complete. Below, the eighth day is
+removed from the first 15 days of the cow.
+
+```{r missing, echo = TRUE}
+days <- lubridate::date(cow$datetime)
+part <- cow[days <= unique(days)[15] & days != unique(days)[8], ]
+gap <- suppressWarnings(
+  dfc(part, "Motion.Index", harm_cutoff = 12,
+      plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+)
+gap$data[, c("from", "to", "dfc", "hp", "samples", "coverage")]
+```
+
+The windows that contain the missing day have `NA`, and `coverage` shows why: they
+hold six sevenths of the expected samples. The windows before and after are
+unaffected.
+
+Two arguments relax this, when the user decides that it is acceptable:
+
+- `min_coverage`, 1 by default, is the share of the expected samples that the days of
+  a window must contain. Lower it, for example to 0.95, to accept windows with a few
+  scattered missing samples, which the Lomb-Scargle periodogram handles well
+  (chapter 3).
+- `allow_missing_days = TRUE` computes a window that lacks a whole day from its other
+  days, with a warning. Its values are not comparable with those of complete windows
+  (chapter 3).
+
+## Clock changes
+
+Days are counted in the time zone of the data. On the day of a daylight saving
+change, a day has 23 or 25 hours. The package knows this: such a day counts as
+complete with 92 or 100 samples at 15 minutes.
+
+The change itself is part of the data. Feeding and milking follow the clock, so the
+routine of the animals moves by one hour against the elapsed time, and a window that
+contains the change can show a slightly lower HP. To avoid this, work in UTC.
+
+# A complete analysis of the example data
+
+This chapter runs the usual steps on the cow `df516b_2`.
+
+## Check the data
+
+```{r check, echo = TRUE}
+is_dgm_friendly(cow)
+head(cow, 3)
+```
+
+The data must have a date-time column first and numeric activity columns after it.
+Raw files are brought into this shape with `import_raw_activity_data()`, and the
+sampling period can be widened with `resample_dgm()`.
+
+## Look at it: the actogram
+
+```{r actogram, fig.height = 4.2}
+invisible(utils::capture.output(
+  a <- actogram(cow, "Motion.Index", "Motion index", "2020-05-01", "2020-06-14")
+))
+```
+
+Each row is a day, each column a time of day, and darker means more active. A daily
+rhythm appears as vertical bands: this cow is quiet in the early night and active at
+about the same times every day.
+
+## The average day
+
+```{r daily-average, fig.height = 3}
+invisible(utils::capture.output(
+  b <- daily_average_activity(cow, "Motion.Index", "motion index", "2020-05-01", "2020-06-14")
+))
+```
+
+The mean activity at each time of day, over the whole recording.
+
+## DFC and HP
+
+They were computed in the previous chapters. With a cutoff of 12, the mean DFC of
+this cow is `r round(mean(r12$dfc, na.rm = TRUE), 3)` and the mean HP is
+`r round(mean(r12$hp, na.rm = TRUE), 3)`. With the full spectrum the mean HP is
+`r round(mean(res_default$data$hp, na.rm = TRUE), 3)`.
+
+## Day against night: the diurnality index
+
+```{r diurnality, fig.height = 3}
+invisible(utils::capture.output(di <- diurnality(cow, "Motion.Index")))
+```
+
+The diurnality index compares the mean activity of the day (06:30 to 16:30 by
+default) with the mean activity of the night that follows (18:00 to 05:00). It runs
+from 1, active only by day, to -1, active only by night. For this cow it is positive
+on `r sum(di$data$diurnality > 0)` of `r nrow(di$data)` days, with a mean of
+`r round(mean(di$data$diurnality), 2)`. The last day of a recording has no value,
+because its night is not complete.
+
+# Summary
+
+- A periodogram is the computed spectrum of a recording: the power of each
+  frequency. Noise appears as a thin layer at every frequency.
+- A pattern that repeats every day is made of harmonics of 24 hours and of nothing
+  else. That is why the harmonics are singled out.
+- The sampling period sets how far the periodogram reaches: twice the sampling period
+  is the shortest visible rhythm. The length of the record sets how fine it is.
+- The periodogram can be run on any record for trials. `dfc()` holds the rules: at
+  least two days, and complete windows unless the user decides otherwise.
+- DFC is the share of the significant rhythms that are harmonics of 24 hours. HP is
+  the share of all the power that is in significant harmonics.
+- The harmonic cutoff decides how much of the noise layer enters HP. DFC is hardly
+  affected, HP strongly.
+- The package uses the full spectrum by default, as the original authors did.
+  Choosing 12 or 13 is legitimate, for the reasons given in chapter 6, and must be
+  reported.
+- Windows with missing data are not computed unless the user asks for it.
+
+# References
+
+Baluev, R. V. (2008). Assessing the statistical significance of periodogram peaks.
+*Monthly Notices of the Royal Astronomical Society*, 385(3), 1279-1285.
+
+Berger, A., Scheibe, K.-M., Michaelis, S., & Streich, W. J. (2003). Evaluation of
+living conditions of free-ranging animals by automated chronobiological analysis of
+behavior. *Behavior Research Methods, Instruments, & Computers*, 35(3), 458-466.
+
+Fuchs, P., Adrion, F., Shafiullah, A. Z. M., Bruckmaier, R. M., & Umstätter, C.
+(2022). Detecting ultra- and circadian activity rhythms of dairy cows in automatic
+milking systems using the degree of functional coupling: a pilot study. *Frontiers in
+Animal Science*, 3, 839906.
+
+Nasser, H.-R., Cockburn, M., & Schneider, M. (2025). DigiRhythm: An R package for
+evaluating circadian rhythmicity in animals using the degree of functional coupling.
+*SoftwareX*, 30, 102184.
+
+Scheibe, K.-M., Berger, A., Langbein, J., Streich, W. J., & Eichhorn, K. (1999).
+Comparative analysis of ultradian and circadian behavioural rhythms for diagnosis of
+biorhythmic state of animals. *Biological Rhythm Research*, 30(2), 216-233.

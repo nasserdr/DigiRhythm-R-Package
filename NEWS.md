@@ -56,3 +56,39 @@ Version 3.0.0 corrects the computation of DFC and HP and several other functions
 * `diurnality()`: each night sample is assigned to its night by the clock. Before, the timestamps were moved back by a fixed duration, so on the day of the spring clock change the first hour of the night fell on the previous date and was lost.
 * `diurnality_customTimes()` no longer stops when a day is missing in the data.
 * `resample_dgm()`: a `NULL` sampling gives a clear error, and data sampled in hours can be resampled. The current sampling was read as 1 minute for hourly data.
+
+# digiRhythm 2.5
+
+Never released on CRAN. Date handling in `dfc()` changed after an update of lubridate. This version computed each window on 6 days instead of 7, which version 3.0.0 corrects.
+
+# digiRhythm 2.4
+
+Correction of a build problem on one of the CRAN check systems.
+
+# digiRhythm 2.3
+
+`sliding_DI()` renamed `diurnality_customTimes()`.
+
+# digiRhythm 2.2
+
+`dfc()` passed the default sampling to the periodogram whatever the user gave. Corrected.
+
+# digiRhythm 2.1
+
+Correction in the periodogram plot. Code restyled.
+
+# digiRhythm 2.0
+
+Rolling window of any length from 2 days in `dfc()`, no longer fixed at 7.
+
+# digiRhythm 1.2
+
+Maintainer and build updates.
+
+# digiRhythm 1.1
+
+Updates for a new version of R. Fonts and colours of the plots.
+
+# digiRhythm 1.0
+
+First release on CRAN.
