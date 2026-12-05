@@ -113,6 +113,9 @@ lomb_scargle_periodogram <- function(data,
   f.max <- floor(0.5 * n * ofac) * step
 
   freq <- seq(fr.d, f.max, by = step)
+  used_harmonic_cutoff <- min(
+    used_harmonic_cutoff, floor((f.max + step / 2) * 86400)
+  )
 
   # Replace the frequencies that are the nearest to the harmonic corresponding
   # frequencies by the actual harmonic frequencies. #24h,12h, 8h, ....

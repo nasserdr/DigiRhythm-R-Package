@@ -67,3 +67,13 @@ test_that("a small sine component at the Nyquist frequency is kept", {
 test_that("the periodogram prints nothing", {
   expect_output(lomb_scargle_periodogram(make_signal(days = 7), plot = FALSE), NA)
 })
+
+test_that("harmonics beyond the grid of gappy data are not labelled", {
+  set.seed(1)
+  data <- make_signal(days = 3)
+  data <- data[c(1, sort(sample(2:(nrow(data) - 1), 194)), nrow(data)), ]
+  res <- suppressMessages(run_lsp(data))$lsp_data
+  cpd <- res$frequency_hz[res$status_harmonic == "Harmonic"] * 86400
+  expect_equal(cpd, seq_along(cpd))
+  expect_lt(max(cpd), 48)
+})

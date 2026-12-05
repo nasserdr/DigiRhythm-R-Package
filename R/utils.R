@@ -164,7 +164,7 @@ levopt <- function(Z, alpha, fmax, tm) {
 #' @export
 
 highest_possible_harm_cutoff <- function(sampling_period_in_minutes) {
-  harmonics <- seq(1, 1000)
+  harmonics <- seq(1, floor(24 * 60 / (2 * sampling_period_in_minutes)))
   harmonic_periods <- 24 * 60 / harmonics
   all_reachable_harmonic_period <- harmonics[harmonic_periods >=
     2 * sampling_period_in_minutes]
