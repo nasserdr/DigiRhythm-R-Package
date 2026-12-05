@@ -627,9 +627,10 @@ The lower end of the span depends on the length of the window, because the bars 
 spaced by one over that length (chapter 4): a 3-day window holds 36 frequencies up
 to 12 cycles per day, a 7-day window 84, a 10-day window 120.
 
-Before version 3.0.0 the span was not tied to the cutoff: the sums covered the first
-96 frequencies of the spectrum whatever `harm_cutoff` said, which reached 13.7 cycles
-per day for a 7-day window, 32 for 3 days and 9.6 for 10 days.
+Before version 3.0.0 the span was not tied to the cutoff: the sums covered as many
+frequencies as there are samples in one day, whatever `harm_cutoff` said. With
+15-minute sampling that is the first 96 frequencies, which reached 13.7 cycles per
+day for a 7-day window, 32 for 3 days and 9.6 for 10 days.
 
 ## HP against the cutoff
 
