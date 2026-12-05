@@ -81,12 +81,7 @@ diurnality <- function(data,
   hms_day_end <- lubridate::hms(day_time[2])
 
   hms_night_start <- lubridate::hms(night_time[1])
-  hms_midnight <- lubridate::hms("00:00:00")
-  hms_24t <- lubridate::hms("24:00:00")
   hms_night_end <- lubridate::hms(night_time[2])
-  night_length <- lubridate::period_to_seconds(
-    hms_24t - hms_night_start + hms_night_end - hms_midnight
-  )
 
   # Check conditions about the day and night time (overlapping, misplacement)
   if (hms_day_end > hms_night_start) {
@@ -110,18 +105,13 @@ diurnality <- function(data,
   X_night <- X_night[night_range]
   X_night <- X[night_range]
 
-  offset <- lubridate::period_to_seconds(hms_night_start)
-  zoo::index(X_night) <- zoo::index(X_night) - offset
-  shifted_night_range <- sprintf(
-    "T00:00:00/T%02d:%02d:%02d", night_length %/% 3600,
-    night_length %% 3600 %/% 60, night_length %% 60
-  )
-  X_night <- X_night[shifted_night_range]
-  night_val <- xts::period.apply(X_night, xts::endpoints(X_night, "days"), function(x) mean(x))
+  night_date <- lubridate::date(zoo::index(X_night)) -
+    (format(zoo::index(X_night), "%H:%M:%S") < substr(start_night, 2, 9))
+  night_mean <- tapply(as.numeric(X_night), format(night_date), mean)
+  night_val <- xts::xts(as.numeric(night_mean), order.by = as.Date(names(night_mean)))
 
   # Putting indices in date format to account for missing days
   zoo::index(day_val) <- lubridate::date(zoo::index(day_val))
-  zoo::index(night_val) <- lubridate::date(zoo::index(night_val))
 
   common_dates_series <- xts::merge.xts(day_val, night_val, join = "inner")
 

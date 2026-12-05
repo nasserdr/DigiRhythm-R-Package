@@ -106,11 +106,11 @@ dfc <- function(
               to = data[nrow(data), index_col_date],
               by = 1)
 
-  midnight <- as.POSIXct(format(c(days, days[length(days)] + 1)),
-                         tz = lubridate::tz(data[, 1]))
-  day_expected <- diff(ceiling(round(
-    as.numeric(difftime(midnight, data[1, 1], units = "mins")) / sampling, 6
-  )))
+  step <- sampling * 60
+  grid <- seq(data[1, 1] - ceiling(172800 / step) * step,
+              data[nrow(data), 1] + 172800, by = step)
+  day_expected <- as.numeric(table(factor(format(lubridate::date(grid)),
+                                          levels = format(days))))
   data <- data[!is.na(data[, activity]), ]
   day_samples <- as.numeric(table(factor(
     format(data[!duplicated(data[, 1]), index_col_date]),
