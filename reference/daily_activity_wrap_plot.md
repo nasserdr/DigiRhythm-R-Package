@@ -42,17 +42,17 @@ daily_activity_wrap_plot(
 
 - sampling_rate:
 
-  the sampling rate of the data.
+  the sampling period of the data in minutes.
 
 - ncols:
 
-  the number of columns to spread the graphs on. be the name of the
-  saved image. it should contain the path and name without the
-  extension.
+  the number of columns to spread the graphs on.
 
 - save:
 
-  if NULL, the image is not saved. Otherwise, this parameter will
+  if NULL, the image is not saved. Otherwise, this parameter will be the
+  name of the saved image. it should contain the path and name without
+  the extension.
 
 ## Value
 

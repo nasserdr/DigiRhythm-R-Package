@@ -56,12 +56,12 @@ lomb_scargle_periodogram(
 
 ## Value
 
-a list that contains a dataframe (detailed below), the significance
-level and significance (for the record). The dataframe contains the
-power the frequency, the frequency in HZ, the p values according to
-Baluev 2008, the period that corresponds to the frequency in seconds and
-in hours and finally, a boolean to tell whether the frequency is
-harmonic or not.
+A list with three elements. `lsp_data` is a data frame with one row per
+frequency and the columns `power`, `frequency_hz`, `p_values` (Baluev,
+2008), `period_seconds`, `period_hours` and `status_harmonic`
+("Harmonic" or "Non-Harmonic"). `sig.level.power` is the power above
+which a frequency is significant. `alpha` is the significance level that
+was used.
 
 ## Examples
 

@@ -1,12 +1,8 @@
 # Further options of visualization in DigiRhythm
 
-DigiRhythm additionally contains some deeper visualization
-possibilities. - the function daily_activity_wrap_plot could be used to
-visualize the activity over time per day - the function plot_quadro is a
-possibility to combine different forms of visualizing activity
-(actogram, average activity, DFC and HP and daily activity) - the
-function plot_actogram_avg_activity will show what happens, if Hassan
-wrote the code
+DigiRhythm additionally contains a deeper visualization possibility: the
+function daily_activity_wrap_plot could be used to visualize the
+activity over time per day.
 
 First, we start by loading a dataset, removing the outliers, resample it
 to 15 min and choose the activity to study.
@@ -36,10 +32,10 @@ number of day-plots. User has to define the activity to plot.
 Additionally, user has to define the activity_alias, similar to the
 actogram. Start and end date have to be defined by the user, using the
 format “%Y-%m-%d”. Afterwards, sampling_rate of the data has to be
-defined. The sample size has to be bigger or equal to the sample size of
-the dataset. With “n_cols”, the user is able to decide how many
-graphs/days should be shown in a row of the plot. User has the
-possibility to save the plot directly, using this function.
+defined: it is the sampling period of the dataset in minutes. With
+“n_cols”, the user is able to decide how many graphs/days should be
+shown in a row of the plot. User has the possibility to save the plot
+directly, using the save argument. By default nothing is saved.
 
 ``` r
 

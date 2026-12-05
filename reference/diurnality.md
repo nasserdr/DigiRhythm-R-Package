@@ -22,7 +22,7 @@ diurnality(
 
 - activity:
 
-  The number of non-useful lines to skip (lines to header)
+  The name of the activity column.
 
 - day_time:
 
@@ -43,7 +43,8 @@ diurnality(
 ## Value
 
 A ggplot2 object that contains the diurnality plot in addition to a
-dataframe with 2 col: date and diurnality index
+dataframe with 2 col: date and diurnality index. A day is reported when
+its following night is in the data, so the last day is not.
 
 ## Examples
 

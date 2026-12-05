@@ -57,7 +57,10 @@ problems, namely the following:
 - If the date and time are in two separate columns.
 - If the user wants to change the timezone of the data (by using the
   arguments original_tz and target_tz).
-- If the user wants to change the sampling period directly.
+- If the user wants to change the sampling period directly. Each sample
+  of the result is stamped with the start of its interval: with a
+  sampling of 15 minutes, the minutes 00:00 to 00:14 form the sample
+  00:00, so a complete day runs from 00:00 to 23:45.
 - If the user wants to remove the dates that do not contains a whole day
   recording by using trim_first_day or trim_last_day or
   trim_middle_days. If one of these arguments is TRUE, then the function
@@ -78,15 +81,15 @@ data <- import_raw_activity_data(destination,
   date_format = "%d.%m.%Y",
   time_format = "%H:%M:%S",
   sep = ",",
-  original_tz = "CET",
-  target_tz = "CET",
+  original_tz = "Europe/Zurich",
+  target_tz = "Europe/Zurich",
   sampling = 15,
   trim_first_day = TRUE,
   trim_middle_days = TRUE,
   trim_last_day = TRUE,
   verbose = TRUE
 )
-#> [1] "Reading the CSV file /tmp/RtmpO7dMjZ/516b_2.csv"
+#> [1] "Reading the CSV file /tmp/RtmpfFntPx/516b_2.csv"
 #> Removing the following columns because they are not numeric
 #> [1] "First data points ... "
 #>              datetime Motion.Index Steps
@@ -109,7 +112,7 @@ output: Minimum Required number of samples per day 76. The 76 is
 obtained by computing 80% of the hypothetical data samples. In fact, if
 the sampling period is 15 min, then we are supposed to have 96 samples
 per day. 80% of the 96 samples is equal to 76, therefore, days with less
-than 96 data points are removed.
+than 76 data points are removed.
 
 ## Checking if the data is digiRhythm friendly
 
@@ -118,11 +121,12 @@ to avoid future possible errors that might happen when user use the
 library. A digiRhythm friendly dataset has the following properties: -
 It has at least two columns. - The first column should be of a POSIX
 format (datetime). - All other columns should be numeric. - The dataset
-should contains data for 7 consecutive days at least (7 days are
-required to compute the DFC).
+should contain at least 2 days. With less, the function gives a warning:
+the DFC cannot be computed, but the other functions work. The DFC itself
+needs as many days as its rolling window, 7 by default.
 
-The function \[dgm_friendly()\] returns a boolean. If verbose is set to
-TRUE, it will output details about why or why not the data is not
+The function \[is_dgm_friendly()\] returns a boolean. If verbose is set
+to TRUE, it will output details about why or why not the data is not
 considered digiRhythm friendly.
 
 ``` r
@@ -142,8 +146,10 @@ Sometimes, we may have outliers and want to remove them. Although the
 outlier removal routine is not complicated, but providing an
 off-the-shelve function for DGM friendly data is useful and might save
 time. The \[remove_activity_outliers()\] (available inside utils.R) will
-remove the outliers in all the non-POSIX columns. All data points that
-lie out of the 2.5 and 97.5 percentiles are considered outliers.
+remove the outliers in all the non-POSIX columns. A data point is an
+outlier when it lies more than 1.5 times the interquartile range below
+the first quartile or above the third quartile. It is replaced by the
+mean of the values that are not outliers. Missing values are kept.
 
 ``` r
 

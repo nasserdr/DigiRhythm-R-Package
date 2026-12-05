@@ -38,11 +38,13 @@
     <li><a class="dropdown-item" href="../articles/Visualisation.html">Further options of visualization in DigiRhythm</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/nasserdr/DigiRhythm-R-Package/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -62,7 +64,7 @@ Nasser and Marie Schneider</h4>
             
             <h4 data-toc-skip class="date">2026-12-05</h4>
       
-
+      <small class="dont-index">Source: <a href="https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/vignettes/Loading_and_preprocessing_data_in_DigiRhythm.Rmd" class="external-link"><code>vignettes/Loading_and_preprocessing_data_in_DigiRhythm.Rmd</code></a></small>
       <div class="d-none name"><code>Loading_and_preprocessing_data_in_DigiRhythm.Rmd</code></div>
     </div>
 
@@ -89,7 +91,7 @@ why.</li>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html" class="external-link">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span>echo <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://nasserdr.github.io/digiRhythm/">digiRhythm</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/nasserdr/DigiRhythm-R-Package" class="external-link">digiRhythm</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># A sample dataset could be found here</span></span>
 <span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/nasserdr/digiRhythm_sample_datasets/main/516b_2.csv"</span></span>
@@ -124,7 +126,10 @@ problems, namely the following:</p>
 <li>If the date and time are in two separate columns.</li>
 <li>If the user wants to change the timezone of the data (by using the
 arguments original_tz and target_tz).</li>
-<li>If the user wants to change the sampling period directly.</li>
+<li>If the user wants to change the sampling period directly. Each
+sample of the result is stamped with the start of its interval: with a
+sampling of 15 minutes, the minutes 00:00 to 00:14 form the sample
+00:00, so a complete day runs from 00:00 to 23:45.</li>
 <li>If the user wants to remove the dates that do not contains a whole
 day recording by using trim_first_day or trim_last_day or
 trim_middle_days. If one of these arguments is TRUE, then the function
@@ -143,15 +148,15 @@ less than 80% of data.</p>
 <span>  date_format <span class="op">=</span> <span class="st">"%d.%m.%Y"</span>,</span>
 <span>  time_format <span class="op">=</span> <span class="st">"%H:%M:%S"</span>,</span>
 <span>  sep <span class="op">=</span> <span class="st">","</span>,</span>
-<span>  original_tz <span class="op">=</span> <span class="st">"CET"</span>,</span>
-<span>  target_tz <span class="op">=</span> <span class="st">"CET"</span>,</span>
+<span>  original_tz <span class="op">=</span> <span class="st">"Europe/Zurich"</span>,</span>
+<span>  target_tz <span class="op">=</span> <span class="st">"Europe/Zurich"</span>,</span>
 <span>  sampling <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  trim_first_day <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  trim_middle_days <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  trim_last_day <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Reading the CSV file /tmp/RtmpO7dMjZ/516b_2.csv"</span></span>
+<span><span class="co">#&gt; [1] "Reading the CSV file /tmp/RtmpfFntPx/516b_2.csv"</span></span>
 <span><span class="co">#&gt; Removing the following columns because they are not numeric</span></span>
 <span><span class="co">#&gt; [1] "First data points ... "</span></span>
 <span><span class="co">#&gt;              datetime Motion.Index Steps</span></span>
@@ -172,7 +177,7 @@ output: Minimum Required number of samples per day 76. The 76 is
 obtained by computing 80% of the hypothetical data samples. In fact, if
 the sampling period is 15 min, then we are supposed to have 96 samples
 per day. 80% of the 96 samples is equal to 76, therefore, days with less
-than 96 data points are removed.</p>
+than 76 data points are removed.</p>
 </div>
 <div class="section level2">
 <h2 id="checking-if-the-data-is-digirhythm-friendly">Checking if the data is digiRhythm friendly<a class="anchor" aria-label="anchor" href="#checking-if-the-data-is-digirhythm-friendly"></a>
@@ -182,10 +187,11 @@ wanted to avoid future possible errors that might happen when user use
 the library. A digiRhythm friendly dataset has the following properties:
 - It has at least two columns. - The first column should be of a POSIX
 format (datetime). - All other columns should be numeric. - The dataset
-should contains data for 7 consecutive days at least (7 days are
-required to compute the DFC).</p>
-<p>The function [dgm_friendly()] returns a boolean. If verbose is set to
-TRUE, it will output details about why or why not the data is not
+should contain at least 2 days. With less, the function gives a warning:
+the DFC cannot be computed, but the other functions work. The DFC itself
+needs as many days as its rolling window, 7 by default.</p>
+<p>The function [is_dgm_friendly()] returns a boolean. If verbose is set
+to TRUE, it will output details about why or why not the data is not
 considered digiRhythm friendly.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_dgm_friendly.html">is_dgm_friendly</a></span><span class="op">(</span><span class="va">data</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -203,8 +209,10 @@ considered digiRhythm friendly.</p>
 outlier removal routine is not complicated, but providing an
 off-the-shelve function for DGM friendly data is useful and might save
 time. The [remove_activity_outliers()] (available inside utils.R) will
-remove the outliers in all the non-POSIX columns. All data points that
-lie out of the 2.5 and 97.5 percentiles are considered outliers.</p>
+remove the outliers in all the non-POSIX columns. A data point is an
+outlier when it lies more than 1.5 times the interquartile range below
+the first quartile or above the third quartile. It is replaced by the
+mean of the values that are not outliers. Missing values are kept.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_without_outliers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/remove_activity_outliers.html">remove_activity_outliers</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data_without_outliers</span><span class="op">)</span></span>

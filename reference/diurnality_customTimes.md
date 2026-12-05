@@ -17,7 +17,7 @@ diurnality_customTimes(data, activity, timedata, save = NULL)
 
 - activity:
 
-  The number of non-useful lines to skip (lines to header)
+  The name of the activity column.
 
 - timedata:
 

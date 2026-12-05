@@ -39,8 +39,10 @@ to: https://cran.r-project.org/web/packages/lomb/"></head><body>
     <li><a class="dropdown-item" href="../articles/Loading_and_preprocessing_data_in_DigiRhythm.html">Loading and preprocessing data in DigiRhythm</a></li>
     <li><a class="dropdown-item" href="../articles/Visualisation.html">Further options of visualization in DigiRhythm</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/nasserdr/DigiRhythm-R-Package/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -50,7 +52,7 @@ to: https://cran.r-project.org/web/packages/lomb/"></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Computes the Lomb Scargle Periodogram and returns the information needed for computing the DFC and HP. A plot visualizing the Harmonic Frequencies presence in the spectrum is possible. The function is inspired from the Lomb library in a great part, with modifications to fit the requirements of harmonic powers and computation of the DFC. This function is inspired by the lsp function from the lomb package and adapted to add different colors for harmonic and non harmonic frequencies in the signal. For more information about lomb::lsp, please refer to: https://cran.r-project.org/web/packages/lomb/</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/R/lomb_scargle_periodogram.R" class="external-link"><code>R/lomb_scargle_periodogram.R</code></a></small>
       <div class="d-none name"><code>lomb_scargle_periodogram.Rd</code></div>
     </div>
 
@@ -112,11 +114,12 @@ limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>a list that contains a dataframe (detailed below), the significance
-level and significance (for the record). The dataframe contains the power the
-frequency, the frequency in HZ, the p values according to Baluev 2008, the
-period that corresponds to the frequency in seconds and in hours and finally,
-a boolean to tell whether the frequency is harmonic or not.</p>
+    <p>A list with three elements. <code>lsp_data</code> is a data frame with one row per
+frequency and the columns <code>power</code>, <code>frequency_hz</code>, <code>p_values</code>
+(Baluev, 2008), <code>period_seconds</code>, <code>period_hours</code> and
+<code>status_harmonic</code> ("Harmonic" or "Non-Harmonic").
+<code>sig.level.power</code> is the power above which a frequency is significant.
+<code>alpha</code> is the significance level that was used.</p>
     </div>
 
     <div class="section level2">

@@ -1,0 +1,184 @@
+# Changelog
+
+## digiRhythm 3.0.0
+
+Version 3.0.0 corrects the computation of DFC and HP and several other
+functions, after an audit of
+[`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md) by Abu
+Zar Shafiullah (Thünen Institute, 11 November 2026). Several results
+change: each entry gives the size of the change where it was measured.
+The package now has a test suite and requires R 4.2.0 or later.
+
+### The harmonic cutoff in `dfc()`
+
+- `harm_cutoff` is now the frequency ceiling of the sums behind DFC and
+  HP: they include the frequencies up to `harm_cutoff` cycles per day.
+  Before, the first 96 bins were summed whatever the cutoff, so the
+  range depended on the window and the sampling: up to 13.7 cycles per
+  day for a 7-day window, 9.6 for 10 days and 32 for 3 days. With the
+  default of 12, the 13th harmonic was inside the sums and counted as
+  non-harmonic (reported by Abu Zar Shafiullah).
+- The default is the full spectrum, as in Scheibe et al. (1999) and
+  Berger et al. (2003): `harm_cutoff = NULL` uses the highest harmonic
+  that the sampling allows (48 for 15 minutes, 24 for 30 minutes, 12 for
+  60 minutes). A message states the cutoff used. Set `harm_cutoff = 12`
+  for the definition of Nasser et al. (2025), or 13 for Fuchs et
+  al. (2022).
+- HP depends strongly on the cutoff. On the example data `df516b_2`,
+  mean HP is 0.234 with the full spectrum, 0.443 with a cutoff of 13 and
+  0.462 with 12. With the first 96 bins and 12 harmonics, as before this
+  change, it was 0.427. Mean DFC is 0.987 at every cutoff, against 0.973
+  before.
+- The plot of
+  [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md)
+  labels the first 12 harmonics only.
+- With missing samples the spectrum ends below the limit of the
+  sampling. Only the harmonics that the spectrum reaches are labelled as
+  harmonic.
+- [`highest_possible_harm_cutoff()`](https://nasserdr.github.io/digiRhythm/reference/highest_possible_harm_cutoff.md)
+  is no longer capped at harmonic 1000, which was too low for samplings
+  under one minute.
+
+### Missing data in `dfc()`
+
+- The result has two new columns, `samples` and `coverage`: the number
+  of samples of each window and its share of the expected number. The
+  expected number follows the clock, so a day shortened or lengthened by
+  a clock change counts as complete.
+- New argument `min_coverage`, default 1. A window with any missing
+  sample gets `NA` for DFC and HP, with one warning that gives the
+  number of windows left out and the lowest coverage. Lower
+  `min_coverage` to compute windows with scattered missing samples.
+- A window that lacks a whole day gets `NA`. In earlier versions it was
+  computed without notice, which lowered HP. With the new argument
+  `allow_missing_days = TRUE` it is computed from its other days, with a
+  warning that names the missing days.
+- An incomplete first or last day of the data is dropped, with a
+  message.
+
+### Output of `dfc()`
+
+- The spectrum returned in `$spec` has named columns: `fromtodate`,
+  `sample`, `freq`, `power`, `pvalue`. `freq` is the frequency in cycles
+  per day. Before, the columns had no names and the frequency was the
+  bin number divided by 7 whatever the window length (reported by Abu
+  Zar Shafiullah).
+- New column `calculable`. When no frequency is significant, DFC is `NA`
+  and `calculable` is `FALSE` (reported by Abu Zar Shafiullah).
+- The y axis of the plot is labelled “Ratio” instead of “Percentage”:
+  DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).
+- With `verbose = FALSE` nothing is printed.
+
+### Changes in `import_raw_activity_data()`
+
+- Each bin is stamped with its start instead of its end: the minutes
+  00:00 to 00:14 are the sample 00:00, no longer 00:15. A complete day
+  now has all its samples, from 00:00 to 23:45. Before, the first day of
+  every import lacked one sample. Timestamps of imported data are
+  therefore 15 minutes earlier than before (for the default sampling).
+- The default of `original_tz` and `target_tz` is “Europe/Zurich”
+  instead of “CET”. Both follow the same clock, but “CET” is not known
+  on every system.
+- `trim_first_day = FALSE` and `trim_last_day = FALSE` are respected:
+  `trim_middle_days` no longer removes the first and the last day.
+
+### Changes in the plot functions
+
+- `save = NULL` is the default in
+  [`actogram()`](https://nasserdr.github.io/digiRhythm/reference/actogram.md),
+  [`daily_average_activity()`](https://nasserdr.github.io/digiRhythm/reference/daily_average_activity.md),
+  [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md),
+  [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md)
+  and
+  [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md):
+  no file is written unless a name is given. Before,
+  [`actogram()`](https://nasserdr.github.io/digiRhythm/reference/actogram.md)
+  wrote “actogram.tiff” on every call and
+  [`daily_average_activity()`](https://nasserdr.github.io/digiRhythm/reference/daily_average_activity.md)
+  had no default.
+- [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md)
+  saves the plot when `save` is given. Before, the argument was ignored.
+- [`actogram()`](https://nasserdr.github.io/digiRhythm/reference/actogram.md)
+  and
+  [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md)
+  show the times in the time zone of the data instead of CET.
+- [`daily_activity_wrap_plot()`](https://nasserdr.github.io/digiRhythm/reference/daily_activity_wrap_plot.md)
+  places each sample by its time of day. Before, it assumed 96 samples
+  in every day, so the days after a clock change or a gap were drawn
+  shifted.
+- [`daily_average_activity()`](https://nasserdr.github.io/digiRhythm/reference/daily_average_activity.md)
+  selects the days in the time zone of the data instead of UTC.
+
+### Corrections
+
+- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): a
+  rolling window now contains all its days. In version 2.5 on GitHub the
+  last day of each window contributed only its first sample, so DFC and
+  HP were computed on 6 days. Values computed with 2.5 change.
+- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): one
+  window per possible start day. The last two windows were missing: 15
+  days with a 7-day window gave 7 windows instead of 9 (reported by Abu
+  Zar Shafiullah).
+- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): the
+  rows of the input are sorted by time first. Data in reverse order
+  stopped with an error (reported by Abu Zar Shafiullah). Rows without a
+  timestamp are dropped.
+- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md) and
+  [`df_act_info()`](https://nasserdr.github.io/digiRhythm/reference/df_act_info.md):
+  days are counted in the time zone of the data instead of UTC. Data in
+  local time no longer start one day early.
+- [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md): the
+  expected number of samples per day is counted on the sampling grid,
+  which does not depend on how the system converts a local midnight that
+  a clock change removes.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md):
+  the time offset of the periodogram used the frequency where the
+  Lomb-Scargle formula uses twice the frequency, so the power depended
+  on the starting date and time of the data. The same line is in `lsp()`
+  of the lomb package (2.5.0), from which the function was adapted.
+  Powers change slightly, and HP with them.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md):
+  at the Nyquist frequency (`harm_cutoff = 48` with 15-minute data) the
+  sine term is left out when its denominator is no larger than the
+  rounding error.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/digiRhythm/reference/lomb_scargle_periodogram.md)
+  no longer prints the data check on every call.
+- [`is_dgm_friendly()`](https://nasserdr.github.io/digiRhythm/reference/is_dgm_friendly.md):
+  returns `FALSE` instead of stopping with an error when the first
+  column is not a datetime, and returns `FALSE` when a column after the
+  first is not numeric. Data with less than 2 days are accepted with a
+  warning, so the functions other than
+  [`dfc()`](https://nasserdr.github.io/digiRhythm/reference/dfc.md) work
+  on them. Data without any day are rejected. Days are counted in the
+  time zone of the data.
+- [`remove_activity_outliers()`](https://nasserdr.github.io/digiRhythm/reference/remove_activity_outliers.md):
+  an outlier is replaced by the mean of the values that are not
+  outliers. Before, the mean included the outliers themselves. Missing
+  values no longer stop the function and are kept.
+- [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md)
+  and
+  [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md):
+  day and night activity are the mean of the samples of each period.
+  Before, the sum was divided by a theoretical number of samples that
+  did not match the samples selected, so constant activity gave 0.0011
+  instead of 0. On the example data the values change by up to 0.0011
+  for
+  [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md)
+  and up to 0.015 for
+  [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md).
+- [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md):
+  the last day of the data is no longer reported, because its night
+  lacks the following morning. On the example data that value was 0.446,
+  against 0.11 the day before. Minutes in `night_time` are taken into
+  account.
+- [`diurnality()`](https://nasserdr.github.io/digiRhythm/reference/diurnality.md):
+  each night sample is assigned to its night by the clock. Before, the
+  timestamps were moved back by a fixed duration, so on the day of the
+  spring clock change the first hour of the night fell on the previous
+  date and was lost.
+- [`diurnality_customTimes()`](https://nasserdr.github.io/digiRhythm/reference/diurnality_customTimes.md)
+  no longer stops when a day is missing in the data.
+- [`resample_dgm()`](https://nasserdr.github.io/digiRhythm/reference/resample_dgm.md):
+  a `NULL` sampling gives a clear error, and data sampled in hours can
+  be resampled. The current sampling was read as 1 minute for hourly
+  data.

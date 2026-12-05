@@ -56,7 +56,8 @@ my_actogram <- actogram(df, activity, activity_alias, start, end,
 #> Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
 #> ℹ Please use the `linewidth` argument instead.
 #> ℹ The deprecated feature was likely used in the digiRhythm package.
-#>   Please report the issue to the authors.
+#>   Please report the issue at
+#>   <https://github.com/nasserdr/DigiRhythm-R-Package/issues>.
 
 print(my_actogram)
 ```

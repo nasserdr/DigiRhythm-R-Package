@@ -71,7 +71,8 @@ my_actogram <- actogram(data, activity, activity_alias, start, end, save = NULL)
 #> Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
 #> ℹ Please use the `linewidth` argument instead.
 #> ℹ The deprecated feature was likely used in the digiRhythm package.
-#>   Please report the issue to the authors.
+#>   Please report the issue at
+#>   <https://github.com/nasserdr/DigiRhythm-R-Package/issues>.
 #> This warning is displayed once per session.
 #> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 #> generated.
@@ -110,9 +111,13 @@ occurred from 18:00 to 05:00. The user can adapt the time to lighttime
 or exclude some management times of the animals. Management times are
 periods when humans influence the activity of the animal, so that it is
 not possible to realize their own activity (for excample milking time in
-dairy cows). As the actogram function it offers the possibility to save
-the graph directly or using the ggplot object to configurate a different
-plot or work on the calculated data.
+dairy cows). The index of a day compares the mean activity of its day
+period with the mean activity of the night that follows it, which runs
+over midnight. A day is therefore reported only when the following night
+is in the data, so the last day of the data has no value. As the
+actogram function it offers the possibility to save the graph directly
+or using the ggplot object to configurate a different plot or work on
+the calculated data.
 
 ``` r
 

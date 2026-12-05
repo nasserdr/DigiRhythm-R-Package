@@ -38,11 +38,13 @@
     <li><a class="dropdown-item" href="../articles/Visualisation.html">Further options of visualization in DigiRhythm</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/nasserdr/DigiRhythm-R-Package/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -62,23 +64,19 @@ Nasser and Marie Schneider</h4>
             
             <h4 data-toc-skip class="date">2026-12-05</h4>
       
-
+      <small class="dont-index">Source: <a href="https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/vignettes/Visualisation.Rmd" class="external-link"><code>vignettes/Visualisation.Rmd</code></a></small>
       <div class="d-none name"><code>Visualisation.Rmd</code></div>
     </div>
 
     
     
-<p>DigiRhythm additionally contains some deeper visualization
-possibilities. - the function daily_activity_wrap_plot could be used to
-visualize the activity over time per day - the function plot_quadro is a
-possibility to combine different forms of visualizing activity
-(actogram, average activity, DFC and HP and daily activity) - the
-function plot_actogram_avg_activity will show what happens, if Hassan
-wrote the code</p>
+<p>DigiRhythm additionally contains a deeper visualization possibility:
+the function daily_activity_wrap_plot could be used to visualize the
+activity over time per day.</p>
 <p>First, we start by loading a dataset, removing the outliers, resample
 it to 15 min and choose the activity to study.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://nasserdr.github.io/digiRhythm/">digiRhythm</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/nasserdr/DigiRhythm-R-Package" class="external-link">digiRhythm</a></span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">digiRhythm</span><span class="fu">::</span><span class="va"><a href="../reference/df691b_1.html">df691b_1</a></span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/remove_activity_outliers.html">remove_activity_outliers</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/resample_dgm.html">resample_dgm</a></span><span class="op">(</span><span class="va">data</span>, <span class="fl">15</span><span class="op">)</span></span>
@@ -100,10 +98,10 @@ including a number of day-plots. User has to define the activity to
 plot. Additionally, user has to define the activity_alias, similar to
 the actogram. Start and end date have to be defined by the user, using
 the format “%Y-%m-%d”. Afterwards, sampling_rate of the data has to be
-defined. The sample size has to be bigger or equal to the sample size of
-the dataset. With “n_cols”, the user is able to decide how many
-graphs/days should be shown in a row of the plot. User has the
-possibility to save the plot directly, using this function.</p>
+defined: it is the sampling period of the dataset in minutes. With
+“n_cols”, the user is able to decide how many graphs/days should be
+shown in a row of the plot. User has the possibility to save the plot
+directly, using the save argument. By default nothing is saved.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">activity_alias</span> <span class="op">&lt;-</span> <span class="st">"Motion Index"</span></span>
 <span><span class="va">start</span> <span class="op">&lt;-</span> <span class="st">"2020-08-25"</span> <span class="co"># year-month-day</span></span>
