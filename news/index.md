@@ -71,6 +71,9 @@ later.
   DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).
 - With `verbose = FALSE` the data preview and the progress of the
   windows are no longer printed.
+- `plot_lsp = FALSE` suppresses the periodogram plots. From version 1.1
+  to 2.4 they were drawn whatever the argument (reported by Abu Zar
+  Shafiullah).
 
 ### Changes in `import_raw_activity_data()`
 
@@ -189,60 +192,138 @@ later.
 
 ## digiRhythm 2.5
 
-Never released on CRAN. Date handling in
-[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
-changed after an update of lubridate. This version computed each window
-on 6 days instead of 7, which version 3.0.0 corrects.
+Never released on CRAN. Changes of 19 December 2024, in this repository
+only.
+
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  the dates are handled with base R functions, after an update of
+  lubridate changed their behaviour.
+- [`daily_average_activity()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_average_activity.md):
+  less dependence on lubridate, and a correction in the naming of a
+  column.
+- Known error of this version, corrected in 3.0.0: each window of
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  held 6 days and the first sample of the seventh, and the days were
+  counted in UTC.
 
 ## digiRhythm 2.4
 
 CRAN release: 2024-12-19
 
-Correction of a build problem on one of the CRAN check systems.
+Published on CRAN on 19 December 2024.
+
+- [`daily_average_activity()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/daily_average_activity.md):
+  change required by the checks of one of the CRAN build systems (Debian
+  with gcc).
 
 ## digiRhythm 2.3
 
 CRAN release: 2024-11-07
 
-`sliding_DI()` renamed
-[`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md).
+Published on CRAN on 7 November 2024.
+
+- `sliding_DI()` is renamed
+  [`diurnality_customTimes()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality_customTimes.md).
+- [`resample_dgm()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/resample_dgm.md):
+  correction of the problem reported in issue 2 of the repository.
+- Web links written in the form required by CRAN.
 
 ## digiRhythm 2.2
 
 CRAN release: 2024-07-31
 
-[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
-passed the default sampling to the periodogram whatever the user gave.
-Corrected.
+Published on CRAN on 31 July 2024.
+
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  the `sampling` argument is passed to the periodogram. Before, the
+  periodogram always ran with the default of 15 minutes.
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  a harmonic cutoff above the limit of the sampling gives a warning, as
+  it already did in
+  [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md).
+- New exported function
+  [`highest_possible_harm_cutoff()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/highest_possible_harm_cutoff.md).
+- Vignettes and README updated.
 
 ## digiRhythm 2.1
 
 CRAN release: 2024-07-25
 
-Correction in the periodogram plot. Code restyled.
+Published on CRAN on 25 July 2024.
+
+- Correction in the periodogram plot drawn for each window of
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md).
+- New look of the DFC and HP plot. Its y axis is labelled “Percentage”
+  from this version on, corrected in 3.0.0.
+- The example of
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  uses a short synthetic signal, because the example on real data took
+  too long for the CRAN checks.
+- Code restyled with the styler package.
 
 ## digiRhythm 2.0
 
 CRAN release: 2024-07-16
 
-Rolling window of any length from 2 days in
-[`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md),
-no longer fixed at 7.
+Published on CRAN on 17 July 2024.
+
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  and
+  [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md):
+  the rolling window can have any length from 2 days. Before, it was
+  fixed at 7 days.
+- The returned value is documented for every function.
+- [`actogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/actogram.md):
+  new display of the dates on the y axis.
+- Known errors of this version, corrected in 3.0.0: the last two windows
+  of
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  were missing, and the sums behind DFC and HP used the first 96
+  frequencies whatever the harmonic cutoff and the length of the window.
 
 ## digiRhythm 1.2
 
 CRAN release: 2024-04-04
 
-Maintainer and build updates.
+Published on CRAN on 5 April 2024.
+
+- New function `sliding_DI()`: the diurnality index with day and night
+  times that differ from day to day.
+- Correction in
+  [`actogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/actogram.md).
+- Correction in the vignettes. Maintainer details updated.
 
 ## digiRhythm 1.1
 
 CRAN release: 2022-11-15
 
-Updates for a new version of R. Fonts and colours of the plots.
+Published on CRAN on 15 November 2022.
+
+- [`is_dgm_friendly()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/is_dgm_friendly.md):
+  correction of the number of days when the data have a gap.
+- [`dgm_periodicity()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dgm_periodicity.md):
+  correction for data that cross a daylight saving change.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md):
+  new argument `extra_info_plot`.
+- [`diurnality()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/diurnality.md):
+  correction of the plot.
+- All plots: text in black, size 15.
+- [`levopt()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/levopt.md),
+  [`pbaluev()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/pbaluev.md)
+  and
+  [`print_v()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/print_v.md)
+  are no longer exported.
+- Updates for a new version of R.
+- Known error from this version on, corrected in 3.0.0:
+  `plot_lsp = FALSE` in
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  did not suppress the periodogram plots.
 
 ## digiRhythm 1.0
 
 CRAN release: 2022-08-12
 
-First release on CRAN.
+First release, published on CRAN on 12 August 2022: import of raw
+activity data, check and resampling of the data, removal of outliers,
+Lomb-Scargle periodogram, DFC and HP, diurnality index, actogram, daily
+average activity and daily activity plots.

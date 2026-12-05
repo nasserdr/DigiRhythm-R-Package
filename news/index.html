@@ -69,6 +69,8 @@
 <li>New column <code>calculable</code>. When no frequency is significant, DFC is <code>NA</code> and <code>calculable</code> is <code>FALSE</code> (reported by Abu Zar Shafiullah).</li>
 <li>The y axis of the plot is labelled “Ratio” instead of “Percentage”: DFC and HP run from 0 to 1 (reported by Abu Zar Shafiullah).</li>
 <li>With <code>verbose = FALSE</code> the data preview and the progress of the windows are no longer printed.</li>
+<li>
+<code>plot_lsp = FALSE</code> suppresses the periodogram plots. From version 1.1 to 2.4 they were drawn whatever the argument (reported by Abu Zar Shafiullah).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-in-import_raw_activity_data-3-0-0">Changes in <code>import_raw_activity_data()</code>
@@ -127,39 +129,83 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.5" id="digirhythm-25">digiRhythm 2.5<a class="anchor" aria-label="anchor" href="#digirhythm-25"></a></h2>
-<p>Never released on CRAN. Date handling in <code><a href="../reference/dfc.html">dfc()</a></code> changed after an update of lubridate. This version computed each window on 6 days instead of 7, which version 3.0.0 corrects.</p>
-</div>
+<p>Never released on CRAN. Changes of 19 December 2024, in this repository only.</p>
+<ul><li>
+<code><a href="../reference/dfc.html">dfc()</a></code>: the dates are handled with base R functions, after an update of lubridate changed their behaviour.</li>
+<li>
+<code><a href="../reference/daily_average_activity.html">daily_average_activity()</a></code>: less dependence on lubridate, and a correction in the naming of a column.</li>
+<li>Known error of this version, corrected in 3.0.0: each window of <code><a href="../reference/dfc.html">dfc()</a></code> held 6 days and the first sample of the seventh, and the days were counted in UTC.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.4" id="digirhythm-24">digiRhythm 2.4<a class="anchor" aria-label="anchor" href="#digirhythm-24"></a></h2><p class="text-muted">CRAN release: 2024-12-19</p>
-<p>Correction of a build problem on one of the CRAN check systems.</p>
-</div>
+<p>Published on CRAN on 19 December 2024.</p>
+<ul><li>
+<code><a href="../reference/daily_average_activity.html">daily_average_activity()</a></code>: change required by the checks of one of the CRAN build systems (Debian with gcc).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.3" id="digirhythm-23">digiRhythm 2.3<a class="anchor" aria-label="anchor" href="#digirhythm-23"></a></h2><p class="text-muted">CRAN release: 2024-11-07</p>
-<p><code>sliding_DI()</code> renamed <code><a href="../reference/diurnality_customTimes.html">diurnality_customTimes()</a></code>.</p>
-</div>
+<p>Published on CRAN on 7 November 2024.</p>
+<ul><li>
+<code>sliding_DI()</code> is renamed <code><a href="../reference/diurnality_customTimes.html">diurnality_customTimes()</a></code>.</li>
+<li>
+<code><a href="../reference/resample_dgm.html">resample_dgm()</a></code>: correction of the problem reported in issue 2 of the repository.</li>
+<li>Web links written in the form required by CRAN.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.2" id="digirhythm-22">digiRhythm 2.2<a class="anchor" aria-label="anchor" href="#digirhythm-22"></a></h2><p class="text-muted">CRAN release: 2024-07-31</p>
-<p><code><a href="../reference/dfc.html">dfc()</a></code> passed the default sampling to the periodogram whatever the user gave. Corrected.</p>
-</div>
+<p>Published on CRAN on 31 July 2024.</p>
+<ul><li>
+<code><a href="../reference/dfc.html">dfc()</a></code>: the <code>sampling</code> argument is passed to the periodogram. Before, the periodogram always ran with the default of 15 minutes.</li>
+<li>
+<code><a href="../reference/dfc.html">dfc()</a></code>: a harmonic cutoff above the limit of the sampling gives a warning, as it already did in <code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code>.</li>
+<li>New exported function <code><a href="../reference/highest_possible_harm_cutoff.html">highest_possible_harm_cutoff()</a></code>.</li>
+<li>Vignettes and README updated.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1" id="digirhythm-21">digiRhythm 2.1<a class="anchor" aria-label="anchor" href="#digirhythm-21"></a></h2><p class="text-muted">CRAN release: 2024-07-25</p>
-<p>Correction in the periodogram plot. Code restyled.</p>
-</div>
+<p>Published on CRAN on 25 July 2024.</p>
+<ul><li>Correction in the periodogram plot drawn for each window of <code><a href="../reference/dfc.html">dfc()</a></code>.</li>
+<li>New look of the DFC and HP plot. Its y axis is labelled “Percentage” from this version on, corrected in 3.0.0.</li>
+<li>The example of <code><a href="../reference/dfc.html">dfc()</a></code> uses a short synthetic signal, because the example on real data took too long for the CRAN checks.</li>
+<li>Code restyled with the styler package.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0" id="digirhythm-20">digiRhythm 2.0<a class="anchor" aria-label="anchor" href="#digirhythm-20"></a></h2><p class="text-muted">CRAN release: 2024-07-16</p>
-<p>Rolling window of any length from 2 days in <code><a href="../reference/dfc.html">dfc()</a></code>, no longer fixed at 7.</p>
-</div>
+<p>Published on CRAN on 17 July 2024.</p>
+<ul><li>
+<code><a href="../reference/dfc.html">dfc()</a></code> and <code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code>: the rolling window can have any length from 2 days. Before, it was fixed at 7 days.</li>
+<li>The returned value is documented for every function.</li>
+<li>
+<code><a href="../reference/actogram.html">actogram()</a></code>: new display of the dates on the y axis.</li>
+<li>Known errors of this version, corrected in 3.0.0: the last two windows of <code><a href="../reference/dfc.html">dfc()</a></code> were missing, and the sums behind DFC and HP used the first 96 frequencies whatever the harmonic cutoff and the length of the window.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2" id="digirhythm-12">digiRhythm 1.2<a class="anchor" aria-label="anchor" href="#digirhythm-12"></a></h2><p class="text-muted">CRAN release: 2024-04-04</p>
-<p>Maintainer and build updates.</p>
-</div>
+<p>Published on CRAN on 5 April 2024.</p>
+<ul><li>New function <code>sliding_DI()</code>: the diurnality index with day and night times that differ from day to day.</li>
+<li>Correction in <code><a href="../reference/actogram.html">actogram()</a></code>.</li>
+<li>Correction in the vignettes. Maintainer details updated.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1" id="digirhythm-11">digiRhythm 1.1<a class="anchor" aria-label="anchor" href="#digirhythm-11"></a></h2><p class="text-muted">CRAN release: 2022-11-15</p>
-<p>Updates for a new version of R. Fonts and colours of the plots.</p>
-</div>
+<p>Published on CRAN on 15 November 2022.</p>
+<ul><li>
+<code><a href="../reference/is_dgm_friendly.html">is_dgm_friendly()</a></code>: correction of the number of days when the data have a gap.</li>
+<li>
+<code><a href="../reference/dgm_periodicity.html">dgm_periodicity()</a></code>: correction for data that cross a daylight saving change.</li>
+<li>
+<code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code>: new argument <code>extra_info_plot</code>.</li>
+<li>
+<code><a href="../reference/diurnality.html">diurnality()</a></code>: correction of the plot.</li>
+<li>All plots: text in black, size 15.</li>
+<li>
+<code><a href="../reference/levopt.html">levopt()</a></code>, <code><a href="../reference/pbaluev.html">pbaluev()</a></code> and <code><a href="../reference/print_v.html">print_v()</a></code> are no longer exported.</li>
+<li>Updates for a new version of R.</li>
+<li>Known error from this version on, corrected in 3.0.0: <code>plot_lsp = FALSE</code> in <code><a href="../reference/dfc.html">dfc()</a></code> did not suppress the periodogram plots.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0" id="digirhythm-10">digiRhythm 1.0<a class="anchor" aria-label="anchor" href="#digirhythm-10"></a></h2><p class="text-muted">CRAN release: 2022-08-12</p>
-<p>First release on CRAN.</p>
+<p>First release, published on CRAN on 12 August 2022: import of raw activity data, check and resampling of the data, removal of outliers, Lomb-Scargle periodogram, DFC and HP, diurnality index, actogram, daily average activity and daily activity plots.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

@@ -218,7 +218,7 @@
 <td>2.5</td>
 <td>19 Dec 2024</td>
 <td>this repository only, never on CRAN</td>
-<td>Date handling in <code><a href="reference/dfc.html">dfc()</a></code> changed after an update of lubridate. This version computed each window on 6 days instead of 7, corrected in 3.0.0.</td>
+<td>Dates in <code><a href="reference/dfc.html">dfc()</a></code> handled with base R after an update of lubridate; correction in <code><a href="reference/daily_average_activity.html">daily_average_activity()</a></code>. Each window held 6 days instead of 7, corrected in 3.0.0.</td>
 </tr>
 <tr>
 <td>2.4</td>
@@ -231,48 +231,48 @@
 <td>7 Nov 2024</td>
 <td>CRAN</td>
 <td>
-<code>sliding_DI()</code> renamed <code><a href="reference/diurnality_customTimes.html">diurnality_customTimes()</a></code>.</td>
+<code>sliding_DI()</code> renamed <code><a href="reference/diurnality_customTimes.html">diurnality_customTimes()</a></code>. Correction in <code><a href="reference/resample_dgm.html">resample_dgm()</a></code>.</td>
 </tr>
 <tr>
 <td>2.2</td>
 <td>31 Jul 2024</td>
 <td>CRAN</td>
 <td>
-<code><a href="reference/dfc.html">dfc()</a></code> passed the default sampling to the periodogram whatever the user gave. Corrected.</td>
+<code><a href="reference/dfc.html">dfc()</a></code> passes the <code>sampling</code> argument to the periodogram. Warning for a harmonic cutoff above the limit of the sampling. New function <code><a href="reference/highest_possible_harm_cutoff.html">highest_possible_harm_cutoff()</a></code>.</td>
 </tr>
 <tr>
 <td>2.1</td>
 <td>25 Jul 2024</td>
 <td>CRAN</td>
-<td>Correction in the periodogram plot. Code restyled.</td>
+<td>Correction in the periodogram plot, new look of the DFC and HP plot, shorter example for <code><a href="reference/dfc.html">dfc()</a></code>, code restyled.</td>
 </tr>
 <tr>
 <td>2.0</td>
 <td>17 Jul 2024</td>
 <td>CRAN</td>
-<td>Rolling window of any length from 2 days, no longer fixed at 7.</td>
+<td>Rolling window of any length from 2 days, no longer fixed at 7. Returned values documented. This version introduced the window count and frequency range errors corrected in 3.0.0.</td>
 </tr>
 <tr>
 <td>1.2</td>
 <td>5 Apr 2024</td>
 <td>CRAN</td>
-<td>Maintainer and build updates.</td>
+<td>New function <code>sliding_DI()</code> for day and night times that differ from day to day. Correction in <code><a href="reference/actogram.html">actogram()</a></code>.</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>15 Nov 2022</td>
 <td>CRAN</td>
-<td>Updates for a new version of R. Fonts and colours of the plots.</td>
+<td>Corrections in <code><a href="reference/is_dgm_friendly.html">is_dgm_friendly()</a></code>, <code><a href="reference/dgm_periodicity.html">dgm_periodicity()</a></code> and the diurnality plot. New look of all plots. Updates for a new version of R.</td>
 </tr>
 <tr>
 <td>1.0</td>
 <td>12 Aug 2022</td>
 <td>CRAN</td>
-<td>First release.</td>
+<td>First release: import, checks, periodogram, DFC and HP, diurnality, actogram and activity plots.</td>
 </tr>
 </tbody>
 </table>
-<p>The dates are those of publication on CRAN, and for 2.5 the date of the commit. <a href="NEWS.html">NEWS.md</a> lists every change of version 3.0.0 with its size.</p>
+<p>The dates are those of publication on CRAN, and for 2.5 the date of the commit. <a href="NEWS.html">NEWS.md</a> gives the details of every version, and for 3.0.0 the size of each change.</p>
 </div>
 <div class="section level2">
 <h2 id="how-to-cite">How to cite<a class="anchor" aria-label="anchor" href="#how-to-cite"></a>
