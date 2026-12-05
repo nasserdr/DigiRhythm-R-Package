@@ -49,6 +49,25 @@ remove_activity_outliers <- function(df) {
 }
 
 
+#' Message shown when the harmonic cutoff is left to its default
+#'
+#' @param cutoff the harmonic cutoff that is used
+#' @param sampling the sampling period in minutes
+#'
+#' @return No return value.
+#' @noRd
+
+full_spectrum_message <- function(cutoff, sampling) {
+  message(
+    "harm_cutoff not set: using the full spectrum up to harmonic ", cutoff,
+    ", the limit for a sampling of ", sampling, " minutes, as in Scheibe et ",
+    "al. (1999) and Berger et al. (2003). Other studies stop earlier: ",
+    "harm_cutoff = 13 in Fuchs et al. (2022) and harm_cutoff = 12 in Nasser ",
+    "et al. (2025). HP depends strongly on this choice. Set harm_cutoff to ",
+    "compare with them."
+  )
+}
+
 #' Print if Verbose is true
 #'
 #' @param string The string to print
@@ -145,7 +164,7 @@ levopt <- function(Z, alpha, fmax, tm) {
 #' @export
 
 highest_possible_harm_cutoff <- function(sampling_period_in_minutes) {
-  harmonics <- seq(1, 1000)
+  harmonics <- seq(1, floor(24 * 60 / (2 * sampling_period_in_minutes)))
   harmonic_periods <- 24 * 60 / harmonics
   all_reachable_harmonic_period <- harmonics[harmonic_periods >=
     2 * sampling_period_in_minutes]

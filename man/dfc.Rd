@@ -11,7 +11,7 @@ dfc(
   activity,
   sampling = 15,
   alpha = 0.05,
-  harm_cutoff = 12,
+  harm_cutoff = NULL,
   rolling_window = 7,
   plot = TRUE,
   plot_harmonic_part = TRUE,
@@ -32,8 +32,12 @@ the Lomb Scargle Periodogram is computed.}
 \item{alpha}{The significance level that should be used to determine the
 significant frequency component.}
 
-\item{harm_cutoff}{the order of the highest harmonic needed to be considered.
-An integer equal to 1, 2, 3, ... Default is 12.}
+\item{harm_cutoff}{The highest harmonic of 24 hours that is taken into
+account: the sums behind DFC and HP include the frequencies up to
+harm_cutoff cycles per day. Default is NULL: the full spectrum up to the
+limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
+(1999) and Berger et al. (2003), with a message. Fuchs et al. (2022) used
+13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.}
 
 \item{rolling_window}{The rolling window used to compute the LSP. Default is
 7 days.}
@@ -87,6 +91,26 @@ as follows:
 \details{
 DFC <- SSH / SUMSIG
 HP <- SSH / SUMALL
+}
+\references{
+Scheibe, K.-M., Berger, A., Langbein, J., Streich, W. J., & Eichhorn, K.
+(1999). Comparative analysis of ultradian and circadian behavioural rhythms
+for diagnosis of biorhythmic state of animals. Biological Rhythm Research,
+30(2), 216-233.
+
+Berger, A., Scheibe, K.-M., Michaelis, S., & Streich, W. J. (2003).
+Evaluation of living conditions of free-ranging animals by automated
+chronobiological analysis of behavior. Behavior Research Methods,
+Instruments, & Computers, 35(3), 458-466.
+
+Fuchs, P., Adrion, F., Shafiullah, A. Z. M., Bruckmaier, R. M., &
+Umstätter, C. (2022). Detecting ultra- and circadian activity rhythms of
+dairy cows in automatic milking systems using the degree of functional
+coupling: a pilot study. Frontiers in Animal Science, 3, 839906.
+
+Nasser, H.-R., Cockburn, M., & Schneider, M. (2025). DigiRhythm: An R
+package for evaluating circadian rhythmicity in animals using the degree of
+functional coupling. SoftwareX, 30, 102184.
 }
 \examples{
 sampling_period <- 15 * 60 # seconds

@@ -2,6 +2,7 @@ test_that("the highest harmonic follows the sampling period", {
   expect_equal(highest_possible_harm_cutoff(15), 48)
   expect_equal(highest_possible_harm_cutoff(30), 24)
   expect_equal(highest_possible_harm_cutoff(60), 12)
+  expect_equal(highest_possible_harm_cutoff(0.5), 1440)
 })
 
 test_that("the sampling period is detected", {
