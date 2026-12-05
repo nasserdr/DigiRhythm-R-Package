@@ -27,13 +27,13 @@ shown on the graph.}
 
 \item{end}{The end day (in "\%Y-\%m-\%d" format).}
 
-\item{sampling_rate}{the sampling rate of the data.}
+\item{sampling_rate}{the sampling period of the data in minutes.}
 
-\item{ncols}{the number of columns to spread the graphs on.
+\item{ncols}{the number of columns to spread the graphs on.}
+
+\item{save}{if NULL, the image is not saved. Otherwise, this parameter will
 be the name of the saved image. it should contain the path and name without
 the extension.}
-
-\item{save}{if NULL, the image is not saved. Otherwise, this parameter will}
 }
 \value{
 A ggplot2 object that contains the daily average activity plot
