@@ -9,7 +9,6 @@ output: github_document
 [![R-CMD-check](https://github.com/nasserdr/DigiRhythm-R-Package/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/nasserdr/DigiRhythm-R-Package/actions/workflows/R-CMD-check.yaml)
 [![License: GPL-3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Article](https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2025.102184-orange.svg)](https://doi.org/10.1016/j.softx.2025.102184)
-[![Method](https://img.shields.io/badge/method-10.1076%2Fbrhm.30.2.216.1420-lightgrey.svg)](https://doi.org/10.1076/brhm.30.2.216.1420)
 
 digiRhythm is an R package developed at Agroscope. It analyzes and visualizes
 the rhythmic behavior of animals from activity data. Its main outputs are the
