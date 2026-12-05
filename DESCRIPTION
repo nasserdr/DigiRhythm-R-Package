@@ -44,4 +44,5 @@ Suggests: knitr,
     usethis
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-URL: https://nasserdr.github.io/digiRhythm/
+URL: https://github.com/nasserdr/DigiRhythm-R-Package
+BugReports: https://github.com/nasserdr/DigiRhythm-R-Package/issues

@@ -59,18 +59,18 @@ first and the last day of the data are kept.}
 computed from its other days, with a warning. Default is FALSE: it gets NA.}
 }
 \value{
-A list containing 2 dataframe. DFC dataframe that contain the
-results of a DFC computation and SPEC Dataframe that contains the result of
-spectrum computation.
-The DFC contains 3 columns:
-** The date in format YYYY-MM-DD.
-** The DFC computed using a @rolling_window days.
-** The Harmonic Part (ratio).
-Data are supposed to sampled with a specific smpling rate. It should be the
-same sampling rate
-as in the given argument @sampling
-Missing days are not permitted. If you have data with half day, it should be
-removed.
+A ggplot object that shows the DFC and HP of each window. Its \code{data}
+element is a data frame with one row per window and the columns \code{from}
+and \code{to} (first and last day of the window), \code{dfc}, \code{hp},
+\code{samples} (number of samples in the window), \code{coverage} (samples
+divided by the expected number) and \code{calculable} (FALSE when no
+frequency is significant, in which case \code{dfc} is NA; NA for a window
+that was not computed). A window with missing data has NA for \code{dfc} and
+\code{hp}, see \code{min_coverage} and \code{allow_missing_days}. The
+element \code{spec} holds the spectrum of each computed window, with the
+columns \code{fromtodate}, \code{sample}, \code{freq} (cycles per day),
+\code{power} and \code{pvalue}. Days are taken in the time zone of the data,
+and a day shortened or lengthened by a clock change counts as complete.
 }
 \description{
 The computation of DFC/HP/LSP parameters is done using a rolling window. If
@@ -84,9 +84,9 @@ be denominated as SUMSIG. Among all the available frequencies, some are
 harmonic (those that correspond to waves of period 24h, 12h, 24h/3, 24h/4,
 ...). As a result, we will have frequency components that are significant and
 harmonic, whose powers' summation is called SSH (sum significant and
-harmonic). The summation of all frequency components up to a frequency
-reflecting a 24h period is called SUMALL. Therefore, DFC and HP are computed
-as follows:
+harmonic). The summation of all frequency components is called SUMALL. The
+three sums include the frequencies up to harm_cutoff cycles per day.
+Therefore, DFC and HP are computed as follows:
 }
 \details{
 DFC <- SSH / SUMSIG

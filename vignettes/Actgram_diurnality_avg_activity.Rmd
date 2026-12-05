@@ -75,6 +75,7 @@ The diurnality index could be computed and plotted using the diurnality function
 The user has the opportunity to change day- and night-time. The default daytime is 06:30 to 16:30. Default night-time occurred from 18:00 to 05:00. 
 The user can adapt the time to lighttime or exclude some management times of the animals. 
 Management times are periods when humans influence the activity of the animal, so that it is not possible to realize their own activity  (for excample milking time in dairy cows).
+The index of a day compares the mean activity of its day period with the mean activity of the night that follows it, which runs over midnight. A day is therefore reported only when the following night is in the data, so the last day of the data has no value.
 As the actogram function it offers the possibility to save the graph directly or using the ggplot object to configurate a different plot or work on the calculated data.
 
 ```{r diurnality}

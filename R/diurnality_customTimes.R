@@ -2,7 +2,7 @@
 #' each day and night, based on an activity dataframe
 #'
 #' @param data a digiRhythm-friendly dataset
-#' @param activity The number of non-useful lines to skip (lines to header)
+#' @param activity The name of the activity column.
 #' @param timedata a dataset, including 4 columns of POSIXct format, including
 #' date and time "day_start", "day_end", "night_start", "night_end"
 #' @param save if NULL, the image is not saved. Otherwise, this parameter will

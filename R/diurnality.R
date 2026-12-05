@@ -1,7 +1,7 @@
 #' Computes the diurnality index based on an activity dataframe
 #'
 #' @param data a digiRhythm-friendly dataset
-#' @param activity The number of non-useful lines to skip (lines to header)
+#' @param activity The name of the activity column.
 #' @param day_time an array containing the start and end of the day period.
 #' Default: c("06:30:00", "16:30:00").
 #' @param night_time an array containing the start and end of the night period.
@@ -11,7 +11,8 @@
 #' the extension.
 #'
 #' @return A ggplot2 object that contains the diurnality plot in addition to a
-#' dataframe with 2 col: date and diurnality index
+#' dataframe with 2 col: date and diurnality index. A day is reported when its
+#' following night is in the data, so the last day is not.
 #'
 #' @import ggplot2
 #'

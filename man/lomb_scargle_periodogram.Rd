@@ -39,11 +39,12 @@ limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
 \item{extra_info_plot}{if True, extra information will be shown on the plot}
 }
 \value{
-a list that contains a dataframe (detailed below), the significance
-level and significance (for the record). The dataframe contains the power the
-frequency, the frequency in HZ, the p values according to Baluev 2008, the
-period that corresponds to the frequency in seconds and in hours and finally,
-a boolean to tell whether the frequency is harmonic or not.
+A list with three elements. \code{lsp_data} is a data frame with one row per
+frequency and the columns \code{power}, \code{frequency_hz}, \code{p_values}
+(Baluev, 2008), \code{period_seconds}, \code{period_hours} and
+\code{status_harmonic} ("Harmonic" or "Non-Harmonic").
+\code{sig.level.power} is the power above which a frequency is significant.
+\code{alpha} is the significance level that was used.
 }
 \description{
 Computes the Lomb Scargle Periodogram and returns the information needed for

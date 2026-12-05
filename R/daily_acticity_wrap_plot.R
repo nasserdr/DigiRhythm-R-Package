@@ -8,9 +8,9 @@
 #' shown on the graph.
 #' @param start The start day (in "%Y-%m-%d" format).
 #' @param end The end day (in "%Y-%m-%d" format).
-#' @param save if NULL, the image is not saved. Otherwise, this parameter will
-#' @param sampling_rate the sampling rate of the data.
+#' @param sampling_rate the sampling period of the data in minutes.
 #' @param ncols the number of columns to spread the graphs on.
+#' @param save if NULL, the image is not saved. Otherwise, this parameter will
 #' be the name of the saved image. it should contain the path and name without
 #' the extension.
 #'

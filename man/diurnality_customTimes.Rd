@@ -10,7 +10,7 @@ diurnality_customTimes(data, activity, timedata, save = NULL)
 \arguments{
 \item{data}{a digiRhythm-friendly dataset}
 
-\item{activity}{The number of non-useful lines to skip (lines to header)}
+\item{activity}{The name of the activity column.}
 
 \item{timedata}{a dataset, including 4 columns of POSIXct format, including
 date and time "day_start", "day_end", "night_start", "night_end"}
