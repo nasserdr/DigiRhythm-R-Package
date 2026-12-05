@@ -6,7 +6,6 @@ output: github_document
 # digiRhythm <a href="https://nasserdr.github.io/DigiRhythm-R-Package/"><img src="man/figures/readme-spectrum.png" align="right" width="330" alt="Spectrum of one week of activity, harmonics of 24 hours highlighted" /></a>
 
 [![CRAN version](https://www.r-pkg.org/badges/version/digiRhythm)](https://cran.r-project.org/package=digiRhythm)
-[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/digiRhythm)](https://cran.r-project.org/package=digiRhythm)
 [![R-CMD-check](https://github.com/nasserdr/DigiRhythm-R-Package/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/nasserdr/DigiRhythm-R-Package/actions/workflows/R-CMD-check.yaml)
 [![License: GPL-3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Article](https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2025.102184-orange.svg)](https://doi.org/10.1016/j.softx.2025.102184)
