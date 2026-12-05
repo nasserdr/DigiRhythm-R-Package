@@ -201,7 +201,9 @@ lomb_scargle_periodogram <- function(data,
   index_freq_cutoff_plus_one <- which.min(abs(24 / used_harmonic_cutoff -
                                                 lsp_data$period_hours))
 
-  lsp_data <- lsp_data[1:index_freq_cutoff_plus_one, ]
+  if (used_harmonic_cutoff > 0) {
+    lsp_data <- lsp_data[1:index_freq_cutoff_plus_one, ]
+  }
 
   hdata <- lsp_data %>%
     filter(status_harmonic == "Harmonic") %>%
