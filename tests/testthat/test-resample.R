@@ -11,6 +11,12 @@ test_that("invalid samplings are rejected", {
   data <- make_signal(days = 2)
   expect_error(resample_dgm(data, 20), "multiple")
   expect_error(resample_dgm(data, 5))
+  expect_error(resample_dgm(data, 30 - 1e-9), "whole number")
+  seconds <- data.frame(
+    datetime = seq(as.POSIXct("2024-01-01", tz = "UTC"), by = 1, length.out = 600),
+    activity = 1
+  )
+  expect_error(resample_dgm(seconds, 1.5), "whole number")
 })
 
 test_that("a NULL sampling gives a clear error", {

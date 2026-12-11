@@ -10,7 +10,7 @@ resample_dgm(data, new_sampling)
 \item{data}{The dataframe containing the activity data}
 
 \item{new_sampling}{The new sampling (multiple of current sampling) in
-minutes}
+whole minutes}
 }
 \value{
 A digiRhythm friendly dataset with the new sampling
