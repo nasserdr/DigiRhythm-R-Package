@@ -56,7 +56,7 @@ Version 3.0.0 corrects the computation of DFC and HP and several other functions
 * `diurnality()`: the last day of the data is no longer reported, because its night lacks the following morning. On the example data that value was 0.446, against 0.11 the day before. Minutes in `night_time` are taken into account.
 * `diurnality()`: each night sample is assigned to its night by the clock. Before, the timestamps were moved back by a fixed duration, so on the day of the spring clock change the first hour of the night fell on the previous date and was lost.
 * `diurnality_customTimes()` no longer stops when a day is missing in the data.
-* `resample_dgm()`: a `NULL` sampling gives a clear error, and data sampled in hours can be resampled. The current sampling was read as 1 minute for hourly data.
+* `resample_dgm()`: a `NULL` sampling gives a clear error, and data sampled in hours can be resampled. The current sampling was read as 1 minute for hourly data. Data sampled in seconds can be resampled too.
 
 # digiRhythm 2.5
 
