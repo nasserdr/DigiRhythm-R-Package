@@ -18,7 +18,7 @@ resample_dgm(data, new_sampling)
 
 - new_sampling:
 
-  The new sampling (multiple of current sampling) in minutes
+  The new sampling (multiple of current sampling) in whole minutes
 
 ## Value
 

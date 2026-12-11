@@ -188,7 +188,7 @@ later.
 - [`resample_dgm()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/resample_dgm.md):
   a `NULL` sampling gives a clear error, and data sampled in hours can
   be resampled. The current sampling was read as 1 minute for hourly
-  data.
+  data. Data sampled in seconds can be resampled too.
 
 ## digiRhythm 2.5
 
