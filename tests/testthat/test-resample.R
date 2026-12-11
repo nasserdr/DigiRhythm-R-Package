@@ -21,3 +21,16 @@ test_that("hourly data can be resampled", {
   hourly <- resample_dgm(make_signal(days = 2), 60)
   expect_equal(nrow(resample_dgm(hourly, 120)), nrow(hourly) / 2)
 })
+
+test_that("data sampled in seconds can be resampled", {
+  for (seconds in c(1, 2, 5, 10)) {
+    data <- data.frame(
+      datetime = seq(as.POSIXct("2024-01-01", tz = "UTC"),
+        by = seconds, length.out = 7200 / seconds
+      ),
+      activity = 1
+    )
+    res <- resample_dgm(data, 15)
+    expect_equal(res$activity, rep(900 / seconds, 8))
+  }
+})

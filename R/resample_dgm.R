@@ -34,7 +34,8 @@ resample_dgm <- function(data, new_sampling) {
     units = "mins"
   )
 
-  if ((new_sampling %% original_sampling) != 0) {
+  ratio <- new_sampling / original_sampling
+  if (abs(ratio - round(ratio)) > 1e-8) {
     stop("The new sampling should be a multiple of the current sampling in
          minutes")
   }
