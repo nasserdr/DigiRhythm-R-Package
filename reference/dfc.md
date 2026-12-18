@@ -26,8 +26,8 @@ dfc(
   alpha = 0.05,
   harm_cutoff = NULL,
   rolling_window = 7,
-  plot = TRUE,
-  plot_harmonic_part = TRUE,
+  plot_dfc = TRUE,
+  plot_hp = TRUE,
   verbose = TRUE,
   plot_lsp = TRUE,
   min_coverage = 1,
@@ -68,13 +68,14 @@ dfc(
 
   The rolling window used to compute the LSP. Default is 7 days.
 
-- plot:
+- plot_dfc:
 
-  if TRUE, the DFC/HP plot will be shown.
+  if TRUE, the DFC of all windows is plotted.
 
-- plot_harmonic_part:
+- plot_hp:
 
-  if TRUE, it shows the harmonic part in the DFC plot
+  if TRUE, the HP of all windows is plotted, in the same figure as the
+  DFC when both are TRUE.
 
 - verbose:
 
@@ -82,7 +83,8 @@ dfc(
 
 - plot_lsp:
 
-  if TRUE, the LSP of each sliding week will be plotted
+  if TRUE, the periodogram of each window is plotted, up to harm_cutoff.
+  This does not depend on plot_dfc and plot_hp.
 
 - min_coverage:
 
@@ -98,7 +100,8 @@ dfc(
 
 ## Value
 
-A ggplot object that shows the DFC and HP of each window. Its `data`
+A ggplot object with the curves chosen by `plot_dfc` and `plot_hp`, or
+with both curves when both are FALSE and nothing is drawn. Its `data`
 element is a data frame with one row per window and the columns `from`
 and `to` (first and last day of the window), `dfc`, `hp`, `samples`
 (number of samples in the window), `coverage` (samples divided by the
@@ -157,7 +160,7 @@ print(str(df))
 #>  $ datetime: POSIXct, format: "1970-01-01 00:00:00" "1970-01-01 00:15:00" ...
 #>  $ activity: num  -2.8 1.23 -3.45 2.11 4.04 ...
 #> NULL
-my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
+my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12)
 #>              datetime  activity
 #> 1 1970-01-01 00:00:00 -2.800087
 #> 2 1970-01-01 00:15:00  1.229228

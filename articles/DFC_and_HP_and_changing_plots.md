@@ -59,7 +59,7 @@ function and its output, then we go to the dfc function.
 ``` r
 
 df <- data[1:672, c("datetime", activity)]
-my_lsp <- lomb_scargle_periodogram(df, alpha = 0.01, harm_cutoff = 12, plot = TRUE)
+my_lsp <- lomb_scargle_periodogram(df, harm_cutoff = 12)
 #> Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
 #> ℹ Please use the `linewidth` argument instead.
 #> ℹ The deprecated feature was likely used in the digiRhythm package.
@@ -75,18 +75,19 @@ my_lsp <- lomb_scargle_periodogram(df, alpha = 0.01, harm_cutoff = 12, plot = TR
 In the above plot, we see plenty of information. First, we have the
 whole periodogram for the dataframe df visualized. Second, we can
 distinguish between harmonic and non harmonic frequencies. Harmonic
-frequencies are plotted in blue, and the first 12 are tagged with the
-time period they correspond to. For instance, we can check the power of
-the 24h cycles, 12h cycles, 6h cycles and so on. Third, we have a dotted
-horizontal line that makes it easy to visually check which frequencies
-are considered to originated from noise rather than from a actual
-signal. Frequency bars that make it above this line are considered to be
-originated from a real activity. The probability of this event is
-calculated using the method of Baluev (2008). The plot also shows, as
-title, the activity time span used for the computation. The function
-computes the periodogram of the data it is given, here the first 7 days.
-The dfc function computes one periodogram for each rolling window; with
-`plot_lsp = TRUE` it draws each of them.
+frequencies are plotted in blue. Every significant frequency, harmonic
+or not, is tagged with the time period it corresponds to. Third, we have
+a dotted horizontal line that makes it easy to visually check which
+frequencies are considered to originated from noise rather than from a
+actual signal. Frequency bars that make it above this line are
+considered to be originated from a real activity. The probability of
+this event is calculated using the method of Baluev (2008). The plot
+also shows, as title, the activity time span used for the computation.
+The plot and the returned table stop at `harm_cutoff`: set a lower
+cutoff for a narrower plot. In the dfc function, this also changes HP.
+The function computes the periodogram of the data it is given, here the
+first 7 days. The dfc function computes one periodogram for each rolling
+window; with `plot_lsp = TRUE` it draws each of them.
 
 Now, to the DFC. The below plot shows the DFC and HP in the same graph.
 Both variables are ratios between 0 and 1.
@@ -98,72 +99,16 @@ my_dfc <- dfc(data, # The dataset
   sampling = 15, # the sampling frequency of my dataset is 15
   alpha = 0.05, # significance level
   harm_cutoff = 12, # up till the harmonic 24/12 which is two hours
-  plot = FALSE, verbose = FALSE
+  plot_dfc = FALSE, # do not draw the DFC curve
+  plot_hp = FALSE, # do not draw the HP curve
+  plot_lsp = FALSE, # do not draw the periodogram of each window (like the one above)
+  verbose = FALSE
 )
 #> Dropped incomplete day: 2020-08-24, 2020-10-11
-```
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png)
-
-    #> Warning: Removed 1 row containing missing values or values outside the scale range
-    #> (`geom_hline()`).
-
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png)![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png)
-
-``` r
-
-# Setting plot to TRUE will visualize all the LSP plots (like the one above)
-# during each sliding window. Rather used for deeper investigation and
-# debugging.
 print(my_dfc)
 ```
 
-![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png) \#
+![](DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png) \#
 Accessing output data and changing the plots using DigiRhythm
 
 The DFC function returns a object of type ggplot:
@@ -240,7 +185,7 @@ default, and with a cutoff of 12.
 
 ``` r
 
-full <- dfc(data, activity = activity, plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+full <- dfc(data, activity = activity, plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE)
 #> harm_cutoff not set: using the full spectrum up to harmonic 48, the limit for a sampling of 15 minutes, as in Scheibe et al. (1999) and Berger et al. (2003). Other studies stop earlier: harm_cutoff = 13 in Fuchs et al. (2022) and harm_cutoff = 12 in Nasser et al. (2025). HP depends strongly on this choice. Set harm_cutoff to compare with them.
 #> Dropped incomplete day: 2020-08-24, 2020-10-11
 c(

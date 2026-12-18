@@ -62,7 +62,7 @@
                         <h4 data-toc-skip class="author">Hassan-Roland
 Nasser and Marie Schneider</h4>
             
-            <h4 data-toc-skip class="date">2026-12-11</h4>
+            <h4 data-toc-skip class="date">2026-12-18</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/nasserdr/DigiRhythm-R-Package/blob/main/vignettes/DFC_and_HP_and_changing_plots.Rmd" class="external-link"><code>vignettes/DFC_and_HP_and_changing_plots.Rmd</code></a></small>
       <div class="d-none name"><code>DFC_and_HP_and_changing_plots.Rmd</code></div>
@@ -125,7 +125,7 @@ activity a little bit deeper. We preview the lomb_scargle_periodogram
 function and its output, then we go to the dfc function.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">672</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="va">activity</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="va">my_lsp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram</a></span><span class="op">(</span><span class="va">df</span>, alpha <span class="op">=</span> <span class="fl">0.01</span>, harm_cutoff <span class="op">=</span> <span class="fl">12</span>, plot <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">my_lsp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram</a></span><span class="op">(</span><span class="va">df</span>, harm_cutoff <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use the `linewidth` argument instead.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">digiRhythm</span> package.</span></span>
@@ -138,18 +138,20 @@ function and its output, then we go to the dfc function.</p>
 <p>In the above plot, we see plenty of information. First, we have the
 whole periodogram for the dataframe df visualized. Second, we can
 distinguish between harmonic and non harmonic frequencies. Harmonic
-frequencies are plotted in blue, and the first 12 are tagged with the
-time period they correspond to. For instance, we can check the power of
-the 24h cycles, 12h cycles, 6h cycles and so on. Third, we have a dotted
-horizontal line that makes it easy to visually check which frequencies
-are considered to originated from noise rather than from a actual
-signal. Frequency bars that make it above this line are considered to be
-originated from a real activity. The probability of this event is
-calculated using the method of Baluev (2008). The plot also shows, as
-title, the activity time span used for the computation. The function
-computes the periodogram of the data it is given, here the first 7 days.
-The dfc function computes one periodogram for each rolling window; with
-<code>plot_lsp = TRUE</code> it draws each of them.</p>
+frequencies are plotted in blue. Every significant frequency, harmonic
+or not, is tagged with the time period it corresponds to. Third, we have
+a dotted horizontal line that makes it easy to visually check which
+frequencies are considered to originated from noise rather than from a
+actual signal. Frequency bars that make it above this line are
+considered to be originated from a real activity. The probability of
+this event is calculated using the method of Baluev (2008). The plot
+also shows, as title, the activity time span used for the computation.
+The plot and the returned table stop at <code>harm_cutoff</code>: set a
+lower cutoff for a narrower plot. In the dfc function, this also changes
+HP. The function computes the periodogram of the data it is given, here
+the first 7 days. The dfc function computes one periodogram for each
+rolling window; with <code>plot_lsp = TRUE</code> it draws each of
+them.</p>
 <p>Now, to the DFC. The below plot shows the DFC and HP in the same
 graph. Both variables are ratios between 0 and 1.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -158,49 +160,17 @@ graph. Both variables are ratios between 0 and 1.</p>
 <span>  sampling <span class="op">=</span> <span class="fl">15</span>, <span class="co"># the sampling frequency of my dataset is 15</span></span>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span>, <span class="co"># significance level</span></span>
 <span>  harm_cutoff <span class="op">=</span> <span class="fl">12</span>, <span class="co"># up till the harmonic 24/12 which is two hours</span></span>
-<span>  plot <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  plot_dfc <span class="op">=</span> <span class="cn">FALSE</span>, <span class="co"># do not draw the DFC curve</span></span>
+<span>  plot_hp <span class="op">=</span> <span class="cn">FALSE</span>, <span class="co"># do not draw the HP curve</span></span>
+<span>  plot_lsp <span class="op">=</span> <span class="cn">FALSE</span>, <span class="co"># do not draw the periodogram of each window (like the one above)</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Dropped incomplete day: 2020-08-24, 2020-10-11</span></span></code></pre></div>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-2.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-3.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-4.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-5.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-6.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-7.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-8.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-9.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-10.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-11.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-12.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-13.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-14.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-15.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-16.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-17.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-18.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-19.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-20.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-21.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-22.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-23.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-24.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-25.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-26.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-27.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-28.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-29.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-30.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-31.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-32.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-33.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-34.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-35.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-36.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-37.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-38.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-39.png" class="r-plt" alt="" width="672"></p>
-<pre><code><span><span class="co">#&gt; Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">#&gt; (`geom_hline()`).</span></span></code></pre>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-40.png" class="r-plt" alt="" width="672"><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-41.png" class="r-plt" alt="" width="672"></p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Setting plot to TRUE will visualize all the LSP plots (like the one above)</span></span>
-<span><span class="co"># during each sliding window. Rather used for deeper investigation and</span></span>
-<span><span class="co"># debugging.</span></span>
+<span><span class="co">#&gt; Dropped incomplete day: 2020-08-24, 2020-10-11</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">)</span></span></code></pre></div>
-<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-42.png" class="r-plt" alt="" width="672">
+<p><img src="DFC_and_HP_and_changing_plots_files/figure-html/dfc_hp-1.png" class="r-plt" alt="" width="672">
 # Accessing output data and changing the plots using DigiRhythm</p>
 <p>The DFC function returns a object of type ggplot:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "ggplot2::ggplot" "ggplot"          "ggplot2::gg"     "S7_object"      </span></span>
 <span><span class="co">#&gt; [5] "gg"</span></span></code></pre></div>
@@ -209,7 +179,7 @@ Access the data of DFC or HP directly from the returned object. - Add
 aesthetics layer to the plot as needed.</p>
 <p>To access the data, user has to use the <em>data</em> component of
 the DFC object. We illustrate this in the below code:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         from         to dfc        hp samples coverage calculable</span></span>
 <span><span class="co">#&gt; 1 2020-08-25 2020-08-31   1 0.2252476     672        1       TRUE</span></span>
@@ -228,14 +198,14 @@ further studies such as modelling.</p>
 <p>Users can also change the aesthetics of the plot directly if they
 wish. This is possible by adding a ggplot layer to the returned DFC
 object. For instance, this is the original plot returned by the DFC:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">my_dfc</span><span class="op">)</span></span></code></pre></div>
 <p><img src="DFC_and_HP_and_changing_plots_files/figure-html/og_plot-1.png" class="r-plt" alt="" width="672">
 As an illustrative example, in the below code we add a new aesthetic
 layer to the ggplot object. This layer does nothing but increasing the
 width of the x-axis. Users can add any other aesthetic layer as they
 wish; the immagination is the only limit.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="va">new_plot</span> <span class="op">&lt;-</span> <span class="va">my_dfc</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
@@ -253,8 +223,8 @@ added to the sums adds its power to the denominator of HP, while
 harmonics above the significance line are rare beyond the first ones.
 The code below computes the same data with the full spectrum, which is
 the default, and with a cutoff of 12.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">full</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dfc.html">dfc</a></span><span class="op">(</span><span class="va">data</span>, activity <span class="op">=</span> <span class="va">activity</span>, plot <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span>, plot_lsp <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">full</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dfc.html">dfc</a></span><span class="op">(</span><span class="va">data</span>, activity <span class="op">=</span> <span class="va">activity</span>, plot_dfc <span class="op">=</span> <span class="cn">FALSE</span>, plot_hp <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span>, plot_lsp <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; harm_cutoff not set: using the full spectrum up to harmonic 48, the limit for a sampling of 15 minutes, as in Scheibe et al. (1999) and Berger et al. (2003). Other studies stop earlier: harm_cutoff = 13 in Fuchs et al. (2022) and harm_cutoff = 12 in Nasser et al. (2025). HP depends strongly on this choice. Set harm_cutoff to compare with them.</span></span>
 <span><span class="co">#&gt; Dropped incomplete day: 2020-08-24, 2020-10-11</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>

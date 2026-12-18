@@ -30,15 +30,39 @@ later.
   0.462 with 12. With the first 96 bins and 12 harmonics, as before this
   change, it was 0.427. Mean DFC is 0.987 at every cutoff, against 0.973
   before.
-- The plot of
+- The table returned by
   [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md)
-  labels the first 12 harmonics only.
+  stops at `harm_cutoff`, like its plot. Before, it went up to the limit
+  of the sampling, with the harmonics above the cutoff marked
+  “Non-Harmonic”.
+- A cutoff above the limit of the sampling gives one warning that names
+  the cutoff used. Before, the warning was repeated for each window, and
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md)
+  could add one frequency above the limit to the sums: on `df516b_2`
+  with a cutoff of 60, mean HP was 0.2338 instead of 0.2343.
 - With missing samples the spectrum ends below the limit of the
   sampling. Only the harmonics that the spectrum reaches are labelled as
   harmonic.
 - [`highest_possible_harm_cutoff()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/highest_possible_harm_cutoff.md)
   is no longer capped at harmonic 1000, which was too low for samplings
   under one minute.
+
+### Arguments and plots of `dfc()` and `lomb_scargle_periodogram()`
+
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  the arguments `plot` and `plot_harmonic_part` are replaced by
+  `plot_dfc` and `plot_hp`, so HP can be drawn alone. Scripts that use
+  the old names stop with an error. Replace `plot = FALSE` by
+  `plot_dfc = FALSE, plot_hp = FALSE`, and `plot_harmonic_part = FALSE`
+  by `plot_hp = FALSE`.
+- [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md):
+  the y axis of the plot always runs from 0 to 1.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md):
+  the plot labels the period of every significant frequency, harmonic or
+  not, instead of every harmonic.
+- [`lomb_scargle_periodogram()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/lomb_scargle_periodogram.md):
+  the default of `alpha` is 0.05 instead of 0.01, as in
+  [`dfc()`](https://nasserdr.github.io/DigiRhythm-R-Package/reference/dfc.md).
 
 ### Missing data in `dfc()`
 

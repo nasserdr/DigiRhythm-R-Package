@@ -124,7 +124,8 @@
 <span></span>
 <span><span class="co"># DFC and HP on a rolling window of 7 days</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/dfc.html">dfc</a></span><span class="op">(</span><span class="va">df516b_2</span>, activity <span class="op">=</span> <span class="st">"Motion.Index"</span>, harm_cutoff <span class="op">=</span> <span class="fl">12</span>,</span>
-<span>           plot <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span>, plot_lsp <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>           plot_dfc <span class="op">=</span> <span class="cn">FALSE</span>, plot_hp <span class="op">=</span> <span class="cn">FALSE</span>, plot_lsp <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>           verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">data</span><span class="op">)</span>   <span class="co"># one row per window: from, to, dfc, hp, samples, coverage, calculable</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">spec</span><span class="op">)</span>   <span class="co"># the spectrum of each window</span></span>
 <span></span>

@@ -49,10 +49,23 @@
 <code>harm_cutoff</code> is now the frequency ceiling of the sums behind DFC and HP: they include the frequencies up to <code>harm_cutoff</code> cycles per day. Before, the first 96 bins were summed whatever the cutoff, so the range depended on the window and the sampling: up to 13.7 cycles per day for a 7-day window, 9.6 for 10 days and 32 for 3 days. With the default of 12, the 13th harmonic was inside the sums and counted as non-harmonic (reported by Abu Zar Shafiullah).</li>
 <li>The default is the full spectrum, as in Scheibe et al. (1999) and Berger et al. (2003): <code>harm_cutoff = NULL</code> uses the highest harmonic that the sampling allows (48 for 15 minutes, 24 for 30 minutes, 12 for 60 minutes). A message states the cutoff used. Set <code>harm_cutoff = 12</code> for the definition of Nasser et al. (2025), or 13 for Fuchs et al. (2022).</li>
 <li>HP depends strongly on the cutoff. On the example data <code>df516b_2</code>, mean HP is 0.234 with the full spectrum, 0.443 with a cutoff of 13 and 0.462 with 12. With the first 96 bins and 12 harmonics, as before this change, it was 0.427. Mean DFC is 0.987 at every cutoff, against 0.973 before.</li>
-<li>The plot of <code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code> labels the first 12 harmonics only.</li>
+<li>The table returned by <code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code> stops at <code>harm_cutoff</code>, like its plot. Before, it went up to the limit of the sampling, with the harmonics above the cutoff marked “Non-Harmonic”.</li>
+<li>A cutoff above the limit of the sampling gives one warning that names the cutoff used. Before, the warning was repeated for each window, and <code><a href="../reference/dfc.html">dfc()</a></code> could add one frequency above the limit to the sums: on <code>df516b_2</code> with a cutoff of 60, mean HP was 0.2338 instead of 0.2343.</li>
 <li>With missing samples the spectrum ends below the limit of the sampling. Only the harmonics that the spectrum reaches are labelled as harmonic.</li>
 <li>
 <code><a href="../reference/highest_possible_harm_cutoff.html">highest_possible_harm_cutoff()</a></code> is no longer capped at harmonic 1000, which was too low for samplings under one minute.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="arguments-and-plots-of-dfc-and-lomb_scargle_periodogram-3-0-0">Arguments and plots of <code>dfc()</code> and <code>lomb_scargle_periodogram()</code>
+<a class="anchor" aria-label="anchor" href="#arguments-and-plots-of-dfc-and-lomb_scargle_periodogram-3-0-0"></a></h3>
+<ul><li>
+<code><a href="../reference/dfc.html">dfc()</a></code>: the arguments <code>plot</code> and <code>plot_harmonic_part</code> are replaced by <code>plot_dfc</code> and <code>plot_hp</code>, so HP can be drawn alone. Scripts that use the old names stop with an error. Replace <code>plot = FALSE</code> by <code>plot_dfc = FALSE, plot_hp = FALSE</code>, and <code>plot_harmonic_part = FALSE</code> by <code>plot_hp = FALSE</code>.</li>
+<li>
+<code><a href="../reference/dfc.html">dfc()</a></code>: the y axis of the plot always runs from 0 to 1.</li>
+<li>
+<code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code>: the plot labels the period of every significant frequency, harmonic or not, instead of every harmonic.</li>
+<li>
+<code><a href="../reference/lomb_scargle_periodogram.html">lomb_scargle_periodogram()</a></code>: the default of <code>alpha</code> is 0.05 instead of 0.01, as in <code><a href="../reference/dfc.html">dfc()</a></code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="missing-data-in-dfc-3-0-0">Missing data in <code>dfc()</code>
