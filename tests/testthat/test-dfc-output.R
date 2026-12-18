@@ -36,7 +36,7 @@ curves <- function(...) {
   res <- quiet_plot(suppressMessages(
     dfc(make_signal(days = 10), "activity", verbose = FALSE, plot_lsp = FALSE, ...)
   ))
-  unname(sapply(res$layers, function(l) rlang::as_label(l$mapping$y)))
+  unname(sapply(res$layers, function(l) all.vars(l$mapping$y)))
 }
 
 test_that("each curve has its own argument", {
