@@ -1,7 +1,7 @@
 test_that("complete data give no warning", {
   expect_no_warning(
     dfc(make_signal(days = 10, amplitudes = c(0, 0)), "activity",
-      plot = FALSE, verbose = FALSE, plot_lsp = FALSE
+      plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE
     )
   )
 })
@@ -26,7 +26,7 @@ test_that("allow_missing_days computes windows with a missing day and warns", {
   data <- drop_days(make_signal(days = 15), 8)
   expect_warning(
     res <- dfc(data, "activity",
-      plot = FALSE, verbose = FALSE, plot_lsp = FALSE, allow_missing_days = TRUE
+      plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE, allow_missing_days = TRUE
     ),
     "missing day"
   )
@@ -38,7 +38,7 @@ test_that("an incomplete first day is dropped with a message", {
   second_day <- unique(day_of(data))[2]
   data <- data[day_of(data) >= second_day | format(data$datetime, "%H") >= "14", ]
   expect_message(
-    res <- dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
+    res <- dfc(data, "activity", plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE),
     "incomplete"
   )
   expect_equal(res$data$from[1], second_day)
@@ -49,7 +49,7 @@ test_that("windows with missing samples are left out unless min_coverage allows 
   data <- make_signal(days = 10)
   data <- data[sort(sample(nrow(data), 0.7 * nrow(data))), ]
   expect_warning(
-    res <- dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
+    res <- dfc(data, "activity", plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE),
     "coverage"
   )
   expect_true(all(is.na(res$data$dfc)))
@@ -98,7 +98,7 @@ test_that("a first day without activity values is dropped with a message", {
   data <- make_signal(days = 10)
   data$activity[day_of(data) == min(day_of(data))] <- NA
   expect_message(
-    res <- dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
+    res <- dfc(data, "activity", plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE),
     "incomplete"
   )
   expect_equal(res$data$from[1], unique(day_of(data))[2])

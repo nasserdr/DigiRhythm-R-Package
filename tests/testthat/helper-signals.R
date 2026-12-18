@@ -32,7 +32,7 @@ quiet <- function(expr) {
 }
 
 run_dfc <- function(data, ...) {
-  quiet(dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE, ...))
+  quiet(dfc(data, "activity", plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE, ...))
 }
 
 quiet_plot <- function(expr) {

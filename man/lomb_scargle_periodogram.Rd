@@ -14,7 +14,7 @@ to: https://cran.r-project.org/web/packages/lomb/}
 \usage{
 lomb_scargle_periodogram(
   data,
-  alpha = 0.01,
+  alpha = 0.05,
   harm_cutoff = NULL,
   sampling = 15,
   plot = TRUE,
@@ -27,14 +27,16 @@ lomb_scargle_periodogram(
 \item{alpha}{the statistical significance for the false alarm}
 
 \item{harm_cutoff}{The highest harmonic of 24 hours that is taken into
-account: harmonics up to it are labelled as harmonic. Default is NULL: the full spectrum up to the
+account: the plot and \code{lsp_data} stop at this frequency. Set a lower cutoff for
+a narrower plot; in \code{dfc()} this also changes HP. Default is NULL: the full spectrum up to the
 limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
 (1999) and Berger et al. (2003), with a message. Fuchs et al. (2022) used
 13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.}
 
 \item{sampling}{the sampling period in minutes. default = 15 min.}
 
-\item{plot}{if TRUE, the LSP will be plotted}
+\item{plot}{if TRUE, the LSP will be plotted. The significant frequencies are
+labelled with their period.}
 
 \item{extra_info_plot}{if True, extra information will be shown on the plot}
 }
@@ -60,6 +62,6 @@ to: https://cran.r-project.org/web/packages/lomb/
 \examples{
 data("df516b_2", package = "digiRhythm")
 data <- df516b_2[1:672, c(1, 2)]
-lomb_scargle_periodogram(data, alpha = 0.01, harm_cutof = 12, plot = TRUE)
+lomb_scargle_periodogram(data, harm_cutoff = 12)
 
 }

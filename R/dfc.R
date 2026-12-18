@@ -35,10 +35,12 @@
 #' 13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.
 #' @param rolling_window The rolling window used to compute the LSP. Default is
 #' 7 days.
-#' @param plot if TRUE, the DFC/HP plot will be shown.
+#' @param plot_dfc if TRUE, the DFC of all windows is plotted.
+#' @param plot_hp if TRUE, the HP of all windows is plotted, in the same figure
+#' as the DFC when both are TRUE.
 #' @param verbose if TRUE, print weekly progress.
-#' @param plot_harmonic_part if TRUE, it shows the harmonic part in the DFC plot
-#' @param plot_lsp if TRUE, the LSP of each sliding week will be plotted
+#' @param plot_lsp if TRUE, the periodogram of each window is plotted, up to
+#' harm_cutoff. This does not depend on plot_dfc and plot_hp.
 #' @param min_coverage The share of the expected samples that the days of a
 #' window must contain for the window to be computed. Default is 1: a window
 #' with any missing sample gets NA. The same threshold decides whether the
@@ -46,7 +48,8 @@
 #' @param allow_missing_days if TRUE, a window that lacks a whole day is
 #' computed from its other days, with a warning. Default is FALSE: it gets NA.
 #'
-#' @return A ggplot object that shows the DFC and HP of each window. Its `data` element
+#' @return A ggplot object with the curves chosen by `plot_dfc` and `plot_hp`, or with
+#' both curves when both are FALSE and nothing is drawn. Its `data` element
 #' is a data frame with one row per window and the columns `from` and `to`
 #' (first and last day of the window), `dfc`, `hp`, `samples` (number of
 #' samples in the window), `coverage` (samples divided by the expected number)
@@ -97,7 +100,7 @@
 #' df <- data.frame(time = time_posix, value = data)
 #' names(df) <- c("datetime", "activity")
 #' print(str(df))
-#' my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
+#' my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12)
 #######################################################
 dfc <- function(
     data,
@@ -106,17 +109,14 @@ dfc <- function(
     alpha = 0.05,
     harm_cutoff = NULL,
     rolling_window = 7,
-    plot = TRUE,
-    plot_harmonic_part = TRUE,
+    plot_dfc = TRUE,
+    plot_hp = TRUE,
     verbose = TRUE,
     plot_lsp = TRUE,
     min_coverage = 1,
     allow_missing_days = FALSE) {
 
-  if (is.null(harm_cutoff)) {
-    harm_cutoff <- highest_possible_harm_cutoff(sampling)
-    full_spectrum_message(harm_cutoff, sampling)
-  }
+  harm_cutoff <- resolve_harm_cutoff(harm_cutoff, sampling)
 
   data <- as.data.frame(data, row.names = NULL)
 
@@ -240,9 +240,8 @@ dfc <- function(
     # p = [1.0 - pow(1.0 - math.exp(-x), 2.0 * nout / ofac) for x in py]
 
 
-    len <- sum(lsp$lsp_data$frequency_hz * 86400 <= harm_cutoff + 1e-8)
-
-    lsp_data <- lsp$lsp_data[1:len, ]
+    lsp_data <- lsp$lsp_data
+    len <- nrow(lsp_data)
     harm_power <- lsp_data$power[
       lsp_data$status_harmonic == "Harmonic"
     ] # The harmonic powers
@@ -297,45 +296,32 @@ dfc <- function(
     )
   }
 
-  if (plot_harmonic_part) {
-    dfc_plot <- ggplot(dfc, aes(x = from)) +
-      geom_line(aes(y = dfc, linetype = "Degree of functional coupling")) +
-      geom_line(aes(y = hp, linetype = "Harmonic part")) +
-      ylab("Ratio") +
-      xlab("Date") +
-      theme(
-        axis.text.x = element_text(size = rel(1), color = "black"),
-        axis.text.y = element_text(size = rel(1), color = "black"),
-        panel.background = element_rect(fill = "white"),
-        axis.line = element_line(size = 0.5),
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(0.5, "cm"),
-        legend.justification = "left",
-        legend.key.size = unit(10, "pt"),
-        legend.title = element_blank(),
-        legend.position = c(0.7, 0.75),
-        plot.margin = margin(0.5, 0.5, 0.5, 0.5, "cm")
-      )
-  } else {
-    dfc_plot <- ggplot(dfc, aes(x = from)) +
-      geom_line(aes(y = dfc, linetype = "Degree of functional coupling")) +
-      ylab("Ratio") +
-      xlab("Date") +
-      theme(
-        axis.text.x = element_text(size = rel(1), color = "black"),
-        axis.text.y = element_text(size = rel(1), color = "black"),
-        panel.background = element_rect(fill = "white"),
-        axis.line = element_line(size = 0.5),
-        legend.key = element_rect(fill = "white"),
-        legend.key.width = unit(0.5, "cm"),
-        legend.justification = "left",
-        legend.key.size = unit(10, "pt"),
-        legend.title = element_blank(),
-        legend.position = c(0.7, 0.75),
-        plot.margin = margin(0.5, 0.5, 0.5, 0.5, "cm")
-      )
+  dfc_plot <- ggplot(dfc, aes(x = from)) +
+    ylim(0, 1) +
+    ylab("Ratio") +
+    xlab("Date") +
+    theme(
+      axis.text.x = element_text(size = rel(1), color = "black"),
+      axis.text.y = element_text(size = rel(1), color = "black"),
+      panel.background = element_rect(fill = "white"),
+      axis.line = element_line(size = 0.5),
+      legend.key = element_rect(fill = "white"),
+      legend.key.width = unit(0.5, "cm"),
+      legend.justification = "left",
+      legend.key.size = unit(10, "pt"),
+      legend.title = element_blank(),
+      legend.position = "top",
+      plot.margin = margin(0.5, 0.5, 0.5, 0.5, "cm")
+    )
+  if (plot_dfc || !plot_hp) {
+    dfc_plot <- dfc_plot +
+      geom_line(aes(y = dfc, linetype = "Degree of functional coupling"))
   }
-  if (plot) {
+  if (plot_hp || !plot_dfc) {
+    dfc_plot <- dfc_plot +
+      geom_line(aes(y = hp, linetype = "Harmonic part"))
+  }
+  if (plot_dfc || plot_hp) {
     print(dfc_plot)
   }
 

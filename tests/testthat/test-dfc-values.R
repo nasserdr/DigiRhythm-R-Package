@@ -45,12 +45,12 @@ test_that("the same data in local time and in UTC give the same result", {
 test_that("the full spectrum is used by default, with a message", {
   data <- make_signal(days = 8)
   expect_message(
-    res <- dfc(data, "activity", plot = FALSE, verbose = FALSE, plot_lsp = FALSE),
+    res <- dfc(data, "activity", plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE),
     "harmonic 48.*Scheibe"
   )
   expect_equal(max(res$spec$freq), 48)
   expect_no_message(
-    dfc(data, "activity", harm_cutoff = 12, plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+    dfc(data, "activity", harm_cutoff = 12, plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE)
   )
 })
 

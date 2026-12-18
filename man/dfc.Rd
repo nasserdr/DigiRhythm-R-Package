@@ -13,8 +13,8 @@ dfc(
   alpha = 0.05,
   harm_cutoff = NULL,
   rolling_window = 7,
-  plot = TRUE,
-  plot_harmonic_part = TRUE,
+  plot_dfc = TRUE,
+  plot_hp = TRUE,
   verbose = TRUE,
   plot_lsp = TRUE,
   min_coverage = 1,
@@ -42,13 +42,15 @@ limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
 \item{rolling_window}{The rolling window used to compute the LSP. Default is
 7 days.}
 
-\item{plot}{if TRUE, the DFC/HP plot will be shown.}
+\item{plot_dfc}{if TRUE, the DFC of all windows is plotted.}
 
-\item{plot_harmonic_part}{if TRUE, it shows the harmonic part in the DFC plot}
+\item{plot_hp}{if TRUE, the HP of all windows is plotted, in the same figure
+as the DFC when both are TRUE.}
 
 \item{verbose}{if TRUE, print weekly progress.}
 
-\item{plot_lsp}{if TRUE, the LSP of each sliding week will be plotted}
+\item{plot_lsp}{if TRUE, the periodogram of each window is plotted, up to
+harm_cutoff. This does not depend on plot_dfc and plot_hp.}
 
 \item{min_coverage}{The share of the expected samples that the days of a
 window must contain for the window to be computed. Default is 1: a window
@@ -59,7 +61,8 @@ first and the last day of the data are kept.}
 computed from its other days, with a warning. Default is FALSE: it gets NA.}
 }
 \value{
-A ggplot object that shows the DFC and HP of each window. Its \code{data}
+A ggplot object with the curves chosen by \code{plot_dfc} and \code{plot_hp},
+or with both curves when both are FALSE and nothing is drawn. Its \code{data}
 element is a data frame with one row per window and the columns \code{from}
 and \code{to} (first and last day of the window), \code{dfc}, \code{hp},
 \code{samples} (number of samples in the window), \code{coverage} (samples
@@ -127,5 +130,5 @@ data <- sine_24h + sine_12h + noise
 df <- data.frame(time = time_posix, value = data)
 names(df) <- c("datetime", "activity")
 print(str(df))
-my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12, plot = TRUE)
+my_lsp <- dfc(df, "activity", alpha = 0.05, harm_cutoff = 12)
 }

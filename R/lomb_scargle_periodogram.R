@@ -12,11 +12,13 @@
 #' @param sampling the sampling period in minutes. default = 15 min.
 #' @param alpha the statistical significance for the false alarm
 #' @param harm_cutoff The highest harmonic of 24 hours that is taken into
-#' account: harmonics up to it are labelled as harmonic. Default is NULL: the full spectrum up to the
+#' account: the plot and `lsp_data` stop at this frequency. Set a lower cutoff for
+#' a narrower plot; in `dfc()` this also changes HP. Default is NULL: the full spectrum up to the
 #' limit of the sampling (harmonic 48 for 15 minutes), as in Scheibe et al.
 #' (1999) and Berger et al. (2003), with a message. Fuchs et al. (2022) used
 #' 13 and Nasser et al. (2025) used 12. HP depends strongly on this choice.
-#' @param plot if TRUE, the LSP will be plotted
+#' @param plot if TRUE, the LSP will be plotted. The significant frequencies are
+#' labelled with their period.
 #' @param extra_info_plot if True, extra information will be shown on the plot
 #'
 #' @return A list with three elements. `lsp_data` is a data frame with one row per
@@ -32,10 +34,10 @@
 #' @examples
 #' data("df516b_2", package = "digiRhythm")
 #' data <- df516b_2[1:672, c(1, 2)]
-#' lomb_scargle_periodogram(data, alpha = 0.01, harm_cutof = 12, plot = TRUE)
+#' lomb_scargle_periodogram(data, harm_cutoff = 12)
 #'
 lomb_scargle_periodogram <- function(data,
-                                     alpha = 0.01,
+                                     alpha = 0.05,
                                      harm_cutoff = NULL,
                                      sampling = 15,
                                      plot = TRUE,
@@ -45,24 +47,7 @@ lomb_scargle_periodogram <- function(data,
          console for more information")
   }
 
-  theoretical_cutoff <- highest_possible_harm_cutoff(sampling)
-  if (is.null(harm_cutoff)) {
-    harm_cutoff <- theoretical_cutoff
-    full_spectrum_message(harm_cutoff, sampling)
-  }
-
-  # Check if the needed cutoff harmonic is bigger than the theoretical cutoff
-  if (harm_cutoff > theoretical_cutoff) {
-    warning("The sought harmonic cutoff is bigger than what is possible given
-    the sampling period. The cutoff harmonic should correspond to a period that
-       is at least 2 times the sampling period. For example, with a sampling
-       period of 15 min, the lowest possible period that can be treated is 30
-       min, which corresponds to the 48th harmonic period.")
-    print(paste0("changing the harmoinc cutoff to ", theoretical_cutoff))
-    used_harmonic_cutoff <- theoretical_cutoff
-  } else {
-    used_harmonic_cutoff <- harm_cutoff
-  }
+  harm_cutoff <- resolve_harm_cutoff(harm_cutoff, sampling)
 
   x <- data
   start <- lubridate::date(x[1, 1])
@@ -114,7 +99,7 @@ lomb_scargle_periodogram <- function(data,
 
   freq <- seq(fr.d, f.max, by = step)
   used_harmonic_cutoff <- min(
-    used_harmonic_cutoff, floor((f.max + step / 2) * 86400)
+    harm_cutoff, floor((f.max + step / 2) * 86400)
   )
 
   # Replace the frequencies that are the nearest to the harmonic corresponding
@@ -186,37 +171,23 @@ lomb_scargle_periodogram <- function(data,
   l <- unlist(l)
   lsp_data$status_harmonic <- "Non-Harmonic"
   lsp_data$status_harmonic[l] <- "Harmonic"
-
+  lsp_data <- lsp_data[lsp_data$frequency_hz * 86400 <= harm_cutoff + 1e-8, ]
 
   output <- list(lsp_data = lsp_data, sig.level.power = level, alpha = alpha)
 
   len <- 24 * 60 / sampling
 
-  # According to the cutoff harmonic, the LSP plot will be displayed only
-  # up to the frequency that corresponds to the cutoff harmonic. The graph will
-  # disregard all the frequencies that are higher than the cutoff harmonic + 1
-  # cuotff_plus_one <- used_harmonic_cutoff + 1
-  # freq_cutoff_plus_one = 24 / cuotff_plus_one
-
-  index_freq_cutoff_plus_one <- which.min(abs(24 / used_harmonic_cutoff -
-                                                lsp_data$period_hours))
-
-  if (used_harmonic_cutoff > 0) {
-    lsp_data <- lsp_data[1:index_freq_cutoff_plus_one, ]
-  }
-
   hdata <- lsp_data %>%
-    filter(status_harmonic == "Harmonic") %>%
+    filter(power >= level) %>%
     select(frequency_hz, power, period_hours) %>%
-    mutate(new_h = paste(round(period_hours, digits = 2), "h")) %>%
-    utils::head(12)
+    mutate(new_h = paste(round(period_hours, digits = 2), "h"))
 
   if (plot) {
     p <- ggplot(
       data = lsp_data,
       aes(x = frequency_hz, y = power)
     ) +
-      ylim(c(0, 1.2 * max(lsp_data$power))) +
+      ylim(c(0, 1.4 * max(lsp_data$power))) +
       geom_col(aes(fill = status_harmonic)) +
       geom_hline(yintercept = level, linetype = "dotted") +
       labs(fill = "Status", y = "Power", x = "Frequency (Hz)")

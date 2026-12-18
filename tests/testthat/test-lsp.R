@@ -38,7 +38,7 @@ test_that("noise has no significant period", {
 })
 
 test_that("a cutoff above the sampling limit gives a warning", {
-  expect_warning(run_lsp(make_signal(days = 7), harm_cutoff = 60), "harmonic cutoff")
+  expect_warning(run_lsp(make_signal(days = 7), harm_cutoff = 60), "using 48")
 })
 
 test_that("data that are not digiRhythm friendly are rejected", {
@@ -90,4 +90,26 @@ test_that("the plot keeps the whole spectrum when no harmonic is in range", {
   data <- data[round(seq(1, nrow(data), length.out = 8)), ]
   res <- quiet_plot(suppressMessages(lomb_scargle_periodogram(data, plot = TRUE)))
   expect_equal(nrow(ggplot2::last_plot()$data), nrow(res$lsp_data))
+})
+
+test_that("the table stops at the cutoff", {
+  lsp <- run_lsp(make_signal(days = 7), harm_cutoff = 12)$lsp_data
+  expect_equal(max(lsp$frequency_hz) * 86400, 12)
+})
+
+test_that("the significant frequencies are labelled", {
+  data <- add_rhythm(make_signal(days = 7), 24 / 20.3)
+  res <- quiet_plot(suppressMessages(lomb_scargle_periodogram(data)))
+  labelled <- ggplot2::last_plot()$layers[[3]]$data
+  expect_equal(labelled$period_hours, significant_periods(res))
+  expect_true(any(labelled$period_hours < 2))
+})
+
+test_that("a periodogram without significant frequency can be drawn", {
+  noise <- make_signal(days = 7, amplitudes = c(0, 0))
+  expect_no_error(quiet_plot(suppressMessages(lomb_scargle_periodogram(noise))))
+})
+
+test_that("both functions use the same significance level by default", {
+  expect_equal(formals(lomb_scargle_periodogram)$alpha, formals(dfc)$alpha)
 })

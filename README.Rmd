@@ -53,7 +53,8 @@ data("df516b_2", package = "digiRhythm")
 
 # DFC and HP on a rolling window of 7 days
 res <- dfc(df516b_2, activity = "Motion.Index", harm_cutoff = 12,
-           plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+           plot_dfc = FALSE, plot_hp = FALSE, plot_lsp = FALSE,
+           verbose = FALSE)
 head(res$data)   # one row per window: from, to, dfc, hp, samples, coverage, calculable
 head(res$spec)   # the spectrum of each window
 
