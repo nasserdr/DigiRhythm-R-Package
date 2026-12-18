@@ -171,7 +171,9 @@ lomb_scargle_periodogram <- function(data,
   l <- unlist(l)
   lsp_data$status_harmonic <- "Non-Harmonic"
   lsp_data$status_harmonic[l] <- "Harmonic"
-  lsp_data <- lsp_data[lsp_data$frequency_hz * 86400 <= harm_cutoff + 1e-8, ]
+  if (harm_cutoff > 0) {
+    lsp_data <- lsp_data[lsp_data$frequency_hz * 86400 <= harm_cutoff + 1e-8, ]
+  }
 
   output <- list(lsp_data = lsp_data, sig.level.power = level, alpha = alpha)
 

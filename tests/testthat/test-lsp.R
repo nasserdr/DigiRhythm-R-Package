@@ -113,3 +113,11 @@ test_that("a periodogram without significant frequency can be drawn", {
 test_that("both functions use the same significance level by default", {
   expect_equal(formals(lomb_scargle_periodogram)$alpha, formals(dfc)$alpha)
 })
+
+test_that("the spectrum is kept when the sampling reaches no harmonic", {
+  res <- quiet_plot(suppressMessages(
+    lomb_scargle_periodogram(make_signal(days = 7, sampling = 1440), sampling = 1440)
+  ))$lsp_data
+  expect_equal(nrow(res), 3)
+  expect_true(all(res$status_harmonic == "Non-Harmonic"))
+})
