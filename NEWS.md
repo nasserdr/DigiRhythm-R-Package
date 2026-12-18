@@ -7,9 +7,17 @@ Version 3.0.0 corrects the computation of DFC and HP and several other functions
 * `harm_cutoff` is now the frequency ceiling of the sums behind DFC and HP: they include the frequencies up to `harm_cutoff` cycles per day. Before, the first 96 bins were summed whatever the cutoff, so the range depended on the window and the sampling: up to 13.7 cycles per day for a 7-day window, 9.6 for 10 days and 32 for 3 days. With the default of 12, the 13th harmonic was inside the sums and counted as non-harmonic (reported by Abu Zar Shafiullah).
 * The default is the full spectrum, as in Scheibe et al. (1999) and Berger et al. (2003): `harm_cutoff = NULL` uses the highest harmonic that the sampling allows (48 for 15 minutes, 24 for 30 minutes, 12 for 60 minutes). A message states the cutoff used. Set `harm_cutoff = 12` for the definition of Nasser et al. (2025), or 13 for Fuchs et al. (2022).
 * HP depends strongly on the cutoff. On the example data `df516b_2`, mean HP is 0.234 with the full spectrum, 0.443 with a cutoff of 13 and 0.462 with 12. With the first 96 bins and 12 harmonics, as before this change, it was 0.427. Mean DFC is 0.987 at every cutoff, against 0.973 before.
-* The plot of `lomb_scargle_periodogram()` labels the first 12 harmonics only.
+* The table returned by `lomb_scargle_periodogram()` stops at `harm_cutoff`, like its plot. Before, it went up to the limit of the sampling, with the harmonics above the cutoff marked "Non-Harmonic".
+* A cutoff above the limit of the sampling gives one warning that names the cutoff used. Before, the warning was repeated for each window, and `dfc()` could add one frequency above the limit to the sums: on `df516b_2` with a cutoff of 60, mean HP was 0.2338 instead of 0.2343.
 * With missing samples the spectrum ends below the limit of the sampling. Only the harmonics that the spectrum reaches are labelled as harmonic.
 * `highest_possible_harm_cutoff()` is no longer capped at harmonic 1000, which was too low for samplings under one minute.
+
+## Arguments and plots of `dfc()` and `lomb_scargle_periodogram()`
+
+* `dfc()`: the arguments `plot` and `plot_harmonic_part` are replaced by `plot_dfc` and `plot_hp`, so HP can be drawn alone. Scripts that use the old names stop with an error. Replace `plot = FALSE` by `plot_dfc = FALSE, plot_hp = FALSE`, and `plot_harmonic_part = FALSE` by `plot_hp = FALSE`.
+* `dfc()`: the y axis of the plot always runs from 0 to 1.
+* `lomb_scargle_periodogram()`: the plot labels the period of every significant frequency, harmonic or not, instead of every harmonic.
+* `lomb_scargle_periodogram()`: the default of `alpha` is 0.05 instead of 0.01, as in `dfc()`.
 
 ## Missing data in `dfc()`
 

@@ -49,23 +49,37 @@ remove_activity_outliers <- function(df) {
 }
 
 
-#' Message shown when the harmonic cutoff is left to its default
+#' Harmonic cutoff to use: the limit of the sampling, with a message, when none
+#' is given, or with a warning when the given one is above it
 #'
-#' @param cutoff the harmonic cutoff that is used
+#' @param harm_cutoff the harmonic cutoff given by the user, or NULL
 #' @param sampling the sampling period in minutes
 #'
-#' @return No return value.
+#' @return The harmonic cutoff to use.
 #' @noRd
 
-full_spectrum_message <- function(cutoff, sampling) {
-  message(
-    "harm_cutoff not set: using the full spectrum up to harmonic ", cutoff,
-    ", the limit for a sampling of ", sampling, " minutes, as in Scheibe et ",
-    "al. (1999) and Berger et al. (2003). Other studies stop earlier: ",
-    "harm_cutoff = 13 in Fuchs et al. (2022) and harm_cutoff = 12 in Nasser ",
-    "et al. (2025). HP depends strongly on this choice. Set harm_cutoff to ",
-    "compare with them."
-  )
+resolve_harm_cutoff <- function(harm_cutoff, sampling) {
+  limit <- highest_possible_harm_cutoff(sampling)
+  if (is.null(harm_cutoff)) {
+    message(
+      "harm_cutoff not set: using the full spectrum up to harmonic ", limit,
+      ", the limit for a sampling of ", sampling, " minutes, as in Scheibe et ",
+      "al. (1999) and Berger et al. (2003). Other studies stop earlier: ",
+      "harm_cutoff = 13 in Fuchs et al. (2022) and harm_cutoff = 12 in Nasser ",
+      "et al. (2025). HP depends strongly on this choice. Set harm_cutoff to ",
+      "compare with them."
+    )
+    return(limit)
+  }
+  if (harm_cutoff > limit) {
+    warning(
+      "harm_cutoff = ", harm_cutoff, " is above the limit for a sampling of ",
+      sampling, " minutes: using ", limit, ".",
+      call. = FALSE
+    )
+    return(limit)
+  }
+  harm_cutoff
 }
 
 #' Print if Verbose is true

@@ -95,7 +95,7 @@ plot_spectrum <- function(s, max_cpd = 13, title = NULL, labels = TRUE) {
 run_dfc <- function(data, activity = "activity", ...) {
   r <- NULL
   utils::capture.output(r <- suppressWarnings(suppressMessages(
-    dfc(data, activity, plot = FALSE, verbose = FALSE, plot_lsp = FALSE, ...)
+    dfc(data, activity, plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE, ...)
   )))
   r
 }
@@ -689,14 +689,16 @@ spectrum, up to the limit of the sampling. A message says which cutoff was used:
 
 ```{r default-message, echo = TRUE, message = TRUE, results = "hide", collapse = TRUE}
 res_default <- dfc(cow, "Motion.Index",
-                   plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+                   plot_dfc = FALSE, plot_hp = FALSE, plot_lsp = FALSE,
+                   verbose = FALSE)
 ```
 
 To use another definition, state it:
 
 ```{r explicit, echo = TRUE, results = "hide"}
 res_12 <- dfc(cow, "Motion.Index", harm_cutoff = 12,
-              plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+              plot_dfc = FALSE, plot_hp = FALSE, plot_lsp = FALSE,
+              verbose = FALSE)
 ```
 
 ## Why would someone stop at the 12th harmonic?
@@ -787,7 +789,8 @@ days <- lubridate::date(cow$datetime)
 part <- cow[days <= unique(days)[15] & days != unique(days)[8], ]
 gap <- suppressWarnings(
   dfc(part, "Motion.Index", harm_cutoff = 12,
-      plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+      plot_dfc = FALSE, plot_hp = FALSE, plot_lsp = FALSE,
+      verbose = FALSE)
 )
 gap$data[, c("from", "to", "dfc", "hp", "samples", "coverage")]
 ```

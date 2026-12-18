@@ -40,11 +40,11 @@ is also a function call lomb_scargle_periodogram where the user can investigate 
 
 ```{r lsp}
 df <- data[1:672, c("datetime", activity)]
-my_lsp <- lomb_scargle_periodogram(df, alpha = 0.01, harm_cutoff = 12, plot = TRUE)
+my_lsp <- lomb_scargle_periodogram(df, harm_cutoff = 12)
 ```
 
 In the above plot, we see plenty of information. First, we have the whole periodogram for the dataframe df visualized. Second, we can distinguish between
-harmonic and non harmonic frequencies. Harmonic frequencies are plotted in blue, and the first 12 are tagged with the time period they correspond to. For instance, we can check the power of the 24h cycles, 12h cycles, 6h cycles and so on. Third, we have a dotted horizontal line that makes it easy to visually check which frequencies are considered to originated from noise rather than from a actual signal. Frequency bars that make it above this line are considered to be originated from a real activity. The probability of this event is calculated using the method of Baluev (2008). The plot also shows, as title, the activity time span used for the computation.
+harmonic and non harmonic frequencies. Harmonic frequencies are plotted in blue. Every significant frequency, harmonic or not, is tagged with the time period it corresponds to. Third, we have a dotted horizontal line that makes it easy to visually check which frequencies are considered to originated from noise rather than from a actual signal. Frequency bars that make it above this line are considered to be originated from a real activity. The probability of this event is calculated using the method of Baluev (2008). The plot also shows, as title, the activity time span used for the computation. The plot and the returned table stop at `harm_cutoff`: set a lower cutoff for a narrower plot. In the dfc function, this also changes HP.
 The function computes the periodogram of the data it is given, here the first 7 days. The dfc function computes one periodogram for each rolling window; with `plot_lsp = TRUE` it draws each of them.
 
 Now, to the DFC. The below plot shows the DFC and HP in the same graph. Both variables are ratios between 0 and 1.
@@ -55,11 +55,11 @@ my_dfc <- dfc(data, # The dataset
   sampling = 15, # the sampling frequency of my dataset is 15
   alpha = 0.05, # significance level
   harm_cutoff = 12, # up till the harmonic 24/12 which is two hours
-  plot = FALSE, verbose = FALSE
+  plot_dfc = FALSE, # do not draw the DFC curve
+  plot_hp = FALSE, # do not draw the HP curve
+  plot_lsp = FALSE, # do not draw the periodogram of each window (like the one above)
+  verbose = FALSE
 )
-# Setting plot to TRUE will visualize all the LSP plots (like the one above)
-# during each sliding window. Rather used for deeper investigation and
-# debugging.
 print(my_dfc)
 ```
 # Accessing output data and changing the plots using DigiRhythm
@@ -103,7 +103,7 @@ print(new_plot)
 The harmonic cutoff changes HP much more than DFC. Every frequency added to the sums adds its power to the denominator of HP, while harmonics above the significance line are rare beyond the first ones. The code below computes the same data with the full spectrum, which is the default, and with a cutoff of 12.
 
 ```{r cutoff}
-full <- dfc(data, activity = activity, plot = FALSE, verbose = FALSE, plot_lsp = FALSE)
+full <- dfc(data, activity = activity, plot_dfc = FALSE, plot_hp = FALSE, verbose = FALSE, plot_lsp = FALSE)
 c(
   dfc_full = mean(full$data$dfc, na.rm = TRUE),
   dfc_12 = mean(my_dfc$data$dfc, na.rm = TRUE),
