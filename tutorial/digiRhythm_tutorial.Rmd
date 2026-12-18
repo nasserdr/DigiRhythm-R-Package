@@ -266,7 +266,7 @@ plot_spectrum(spectrum(s0), title = "Noise only: many small bars, none clearly a
 With no rhythm at all, the periodogram is a lawn of small bars. Some are higher than
 others by chance. The dashed line says how high a bar must be before chance becomes
 an unlikely explanation. The package computes it with the method of Baluev (2008),
-and the argument `alpha` sets how strict it is (0.05 by default in `dfc()`).
+and the argument `alpha` sets how strict it is (0.05 by default).
 
 # Why the Lomb-Scargle periodogram
 
@@ -518,6 +518,54 @@ rhythms. Its DFC is `r round(run_dfc(s3, harm_cutoff = 12)$data$dfc[1], 3)`, whi
 its HP is `r round(run_dfc(s3, harm_cutoff = 12)$data$hp[1], 3)`: the noise lowers HP
 but leaves DFC untouched, because noise is not significant.
 
+## A rhythm between two tested frequencies
+
+The periodogram tests a limited number of frequencies, one every 1/7 cycle per day
+for a 7-day window (chapter 4). The package makes sure that the harmonics of 24 hours
+are among them, so a harmonic is always measured at its exact frequency. Any other
+rhythm usually falls between two tested frequencies. Part of its power then goes to
+the neighbouring bars, where it can stay below the significance line.
+
+The signal below has no noise at all. It has rhythms of 24 hours and 12 hours and a
+third one of 13.2 cycles per day, which is not a harmonic.
+
+```{r between}
+b1 <- make_signal(days = 14, periods = c(24, 12, 24 / 13.2), amps = c(5, 3, 3))
+sb <- spectrum(b1[1:672, ], cutoff = 48)
+near <- sb$data[which.min(abs(sb$data$cpd - 13.2)), ]
+rb <- run_dfc(b1)$data
+expected <- (5^2 + 3^2) / (5^2 + 3^2 + 3^2)
+zoom <- sb$data[sb$data$cpd > 12 & sb$data$cpd < 14.5, ]
+ggplot(zoom, aes(cpd, power, fill = kind)) +
+  geom_col(width = 0.05) +
+  geom_hline(yintercept = sb$level, linetype = "dashed", colour = warn_col, linewidth = 0.4) +
+  geom_vline(xintercept = 13.2, linetype = "dotted", colour = ink, linewidth = 0.4) +
+  scale_fill_manual(values = c("Harmonic of 24 h" = harm_col, "Other frequency" = other_col)) +
+  scale_x_continuous(breaks = seq(12, 14.5, 0.5)) +
+  labs(x = "Frequency (cycles per day)", y = "Power",
+       title = "Around 13.2 cycles per day (dotted line): the rhythm lies between two bars")
+```
+
+The nearest tested frequency is `r round(near$cpd, 2)` cycles per day. It catches
+`r round(100 * near$power / (9 / 43))`% of the power of this rhythm, and the rest is
+spread over bars that are not significant. The effect on the two measures:
+
+| Measure | From the strengths of the three rhythms | Given by `dfc()` |
+|---|---|---|
+| DFC | `r sprintf("%.3f", expected)` | `r sprintf("%.3f", min(rb$dfc))` to `r sprintf("%.3f", max(rb$dfc))` |
+| HP | `r sprintf("%.3f", expected)` | `r sprintf("%.3f", min(rb$hp))` to `r sprintf("%.3f", max(rb$hp))` |
+
+Three things follow:
+
+- DFC can be somewhat higher than the true share when a strong rhythm is not a
+  harmonic. HP hardly moves, because SUMALL also counts the bars that are not
+  significant.
+- DFC and HP can change slightly from one window to the next although the signal never
+  changes, because each window meets the rhythm at a different point of its cycle.
+  Changes in the third decimal have no biological meaning.
+- For the same reason HP stays just below 1 even for a signal made only of harmonics
+  and without noise.
+
 ## When nothing is significant
 
 If no bar rises above the line, SUMSIG is zero and DFC cannot be computed. The
@@ -693,6 +741,15 @@ res_default <- dfc(cow, "Motion.Index",
                    verbose = FALSE)
 ```
 
+A cutoff above the limit of the sampling cannot be used. The limit is used instead,
+and a warning gives its value:
+
+```{r above-limit, echo = TRUE, warning = TRUE, results = "hide", collapse = TRUE}
+res_60 <- dfc(cow, "Motion.Index", harm_cutoff = 60,
+              plot_dfc = FALSE, plot_hp = FALSE, plot_lsp = FALSE,
+              verbose = FALSE)
+```
+
 To use another definition, state it:
 
 ```{r explicit, echo = TRUE, results = "hide"}
@@ -737,6 +794,11 @@ A simple way to decide:
 | compare with Fuchs et al. (2022) | `harm_cutoff = 13` |
 | compare recordings with different sampling periods | a fixed cutoff that all of them can reach, at most 12 if one of them is hourly |
 
+The same cutoff applies everywhere: to the three sums, to the periodogram figures and
+to the table of frequencies that `lomb_scargle_periodogram()` returns. With fast
+sampling the full spectrum is very wide (720 cycles per day for one sample per
+minute), and a lower cutoff also makes the figures readable.
+
 Whatever the choice, report it next to every DFC and HP value.
 
 # The rolling window
@@ -772,6 +834,40 @@ head(res_12$data, 4)
 
 `from` and `to` are the first and last day of the window. `samples` and `coverage`
 say how much data the window had. The spectrum of every window is in `res_12$spec`.
+
+## The figures of `dfc()`
+
+Three arguments, all `TRUE` by default, decide what `dfc()` draws. They do not change
+the computation.
+
+| Argument | Draws |
+|---|---|
+| `plot_dfc` | the curve of DFC over time |
+| `plot_hp` | the curve of HP over time, in the same figure |
+| `plot_lsp` | the periodogram of every window, one figure each |
+
+A recording of 45 days has 39 windows, so `plot_lsp = TRUE` draws 39 periodograms.
+With the two others:
+
+```{r own-figure, echo = TRUE, results = "hide", fig.height = 2.8}
+res <- dfc(cow, "Motion.Index", harm_cutoff = 12,
+           plot_dfc = TRUE, plot_hp = TRUE, plot_lsp = FALSE,
+           verbose = FALSE)
+```
+
+The vertical axis always runs from 0 to 1, so that figures of different animals can be
+compared by eye. The periodogram of one week can be drawn directly:
+
+```{r own-lsp, echo = TRUE, results = "hide", fig.height = 3.2}
+lsp <- lomb_scargle_periodogram(week, harm_cutoff = 12, sampling = 15)
+```
+
+Every significant frequency carries its period as a label, harmonic or not.
+
+In versions before 3.0.0, `plot_dfc` was called `plot` and `plot_hp` was called
+`plot_harmonic_part`. Older scripts stop with an error until these names are changed.
+
+## The length of the window
 
 A longer window gives a finer periodogram and a smoother curve, but reacts more
 slowly to a change in the animal. A shorter window does the opposite. The original
@@ -809,6 +905,10 @@ Two arguments relax this, when the user decides that it is acceptable:
   days, with a warning. Its values are not comparable with those of complete windows
   (chapter 3).
 
+A day counts as missing when it has no sample at all. A hole of 24 hours from noon to
+noon leaves two half days instead, and then `min_coverage` decides, not
+`allow_missing_days`.
+
 ## Clock changes
 
 Days are counted in the time zone of the data. On the day of a daylight saving
@@ -832,7 +932,9 @@ head(cow, 3)
 
 The data must have a date-time column first and numeric activity columns after it.
 Raw files are brought into this shape with `import_raw_activity_data()`, and the
-sampling period can be widened with `resample_dgm()`.
+sampling period can be widened with `resample_dgm()`, also for data recorded every
+second. The new sampling must be a whole number of minutes and a multiple of the
+original one.
 
 ## Look at it: the actogram
 
@@ -888,6 +990,8 @@ because its night is not complete.
   least two days, and complete windows unless the user decides otherwise.
 - DFC is the share of the significant rhythms that are harmonics of 24 hours. HP is
   the share of all the power that is in significant harmonics.
+- A rhythm that is not a harmonic is measured less exactly than a harmonic. Small
+  differences in DFC, in the third decimal, have no meaning.
 - The harmonic cutoff decides how much of the noise layer enters HP. DFC is hardly
   affected, HP strongly.
 - The package uses the full spectrum by default, as the original authors did.
